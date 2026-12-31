@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разборы олимпиадных задач</title>
+<meta name="description" content="Видеоразборы задач Жаутыковской олимпиады по информатике: можно смотреть прямо в браузере.">
+<meta property="og:title" content="Разборы олимпиадных задач">
+<meta property="og:description" content="Жауты 2024, 2025 и 2026: видео, текст и код к каждой задаче.">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/2024-2-a.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2A55'/%3E%3Cpath d='M12 8.5v15l12-7.5z' fill='%23FFDD33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;700;800&display=swap">
+<style>
+:root { --paper: #FBFCFE; --grid: #DCE6F5; --ink: #1B2A55; --soft: #56678D; --line: #B9C6E0; --mark: #FFE98A; --blue: #2460D6; --cell: 40px; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 18px/1.45 "Shantell Sans", "Comic Sans MS", system-ui, sans-serif;
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell), linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell), var(--paper); }
+main { max-width: 1240px; margin: 0 auto; padding: 40px 20px 72px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(34px, 5.4vw, 58px); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; }
+h2 { font-size: 34px; font-weight: 800; line-height: 1.15; }
+h3 { font-size: 20px; font-weight: 700; color: var(--soft); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+#title:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.lead { margin-top: 12px; max-width: 34em; }
+.year { margin-top: 56px; }
+.day { margin-top: 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 12px; }
+.card { display: block; color: inherit; text-decoration: none; }
+.pic { position: relative; display: block; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; transition: border-color .15s; }
+.pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.time { position: absolute; right: 8px; bottom: 8px; padding: 1px 9px; border-radius: 7px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; }
+.name { display: block; margin-top: 8px; font-weight: 700; line-height: 1.3; }
+.card:hover .pic { border-color: var(--ink); }
+.card:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+
+.back { display: inline-block; padding: 6px 0; font-weight: 700; }
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px 28px; margin-top: 12px; align-items: start; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+.watch h1 { margin-top: 20px; font-size: clamp(27px, 3.6vw, 40px); }
+.where { color: var(--soft); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 16px; align-items: center; }
+.btn, .speed button, .chapters button { font: inherit; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
+.btn { padding: 7px 16px; font-weight: 700; text-decoration: none; }
+.btn:hover, .speed button:hover, .chapters button:hover { border-color: var(--ink); }
+.speed { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; align-items: center; }
+.speed legend { float: left; padding: 0 6px 0 0; color: var(--soft); }
+.speed button { min-width: 54px; min-height: 44px; padding: 4px 8px; }
+.chapters { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.chapters li { display: flex; }
+.chapters button { display: flex; gap: 12px; width: 100%; min-height: 44px; padding: 7px 14px; text-align: left; align-items: baseline; }
+.chapters time { min-width: 2.6em; color: var(--soft); font-variant-numeric: tabular-nums; }
+.speed [aria-pressed=true], .chapters [aria-current=true] { background: var(--mark); border-color: var(--ink); font-weight: 700; }
+.chapters [aria-current=true] time { color: var(--ink); }
+.side h2 { margin-bottom: 10px; font-size: 22px; }
+.fail { margin-top: 12px; padding: 10px 16px; border: 2px solid #CF2E38; border-radius: 10px; background: #fff; }
+nav.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 36px; }
+
+@media (max-width: 900px) { .watch { grid-template-columns: 1fr; } .chapters { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); } }
+@media (max-width: 820px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { body { font-size: 17px; } main { padding: 24px 16px 56px; } .cards { grid-template-columns: 1fr; } .year { margin-top: 44px; } .chapters { grid-template-columns: 1fr 1fr; } .chapters button { padding: 7px 10px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div id="list">
+    <h1>Разборы олимпиадных задач</h1>
+    <p class="lead">18 видеоразборов Жаутыковской олимпиады по информатике. Текстовые разборы и код лежат <a href="https://github.com/brover29/editorials">на GitHub</a>.</p>
+    <noscript><p class="lead">Для просмотра нужен JavaScript. Без него видео можно скачать на GitHub.</p></noscript>
+    <div id="years"></div>
+  </div>
+
+  <div id="player" hidden>
+    <a class="back" href="#">← Все разборы</a>
+    <div class="watch">
+      <div>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <p class="fail" id="fail" hidden>Видео не загрузилось. <a id="raw" href="#">Открыть файл</a></p>
+        <h1 id="title" tabindex="-1"></h1>
+        <p class="where" id="where"></p>
+        <div class="row">
+          <a class="btn" id="text">Текстовый разбор</a>
+          <a class="btn" id="code">Код на C++</a>
+          <fieldset class="speed" id="speed"><legend>Скорость</legend></fieldset>
+        </div>
+      </div>
+      <div class="side"><h2>Главы</h2><ol class="chapters" id="chapters"></ol></div>
+    </div>
+    <nav class="next" aria-label="Соседние задачи"><a class="btn" id="prev"></a><a class="btn" id="next"></a></nav>
+  </div>
+</main>
+<script>
+// id, год, день, буква, название, длина в секундах, главы [начало, название]
+const VIDEOS = [
+  {"id": "2026-1-a", "y": 2026, "d": 1, "l": "A", "t": "Маленький Эфнеш и Монитор", "dur": 300, "ch": [[10.9, "Условие"], [36.3, "Трафарет"], [66.5, "С конца"], [101.5, "Пример"], [147.3, "Жадность"], [177.5, "Время"], [190.5, "Таблица"], [219.6, "Подмаски"], [251.9, "Код"], [281.1, "Итог"]]},
+  {"id": "2026-1-b", "y": 2026, "d": 1, "l": "B", "t": "Зафиксированный тур", "dur": 273, "ch": [[14.1, "Условие"], [48.7, "Путь"], [80.8, "Центроид"], [106.2, "Up и down"], [142.3, "Ключ"], [164.5, "Проходы"], [198.3, "Рекурсия"], [222.2, "Код"], [252.3, "Итог"]]},
+  {"id": "2026-1-c", "y": 2026, "d": 1, "l": "C", "t": "Игра", "dur": 275, "ch": [[12.4, "Условие"], [47.2, "Боб"], [75.1, "Оценка"], [105.9, "План"], [127.2, "Правила"], [177.3, "Партия"], [215.4, "Почему"], [237.2, "Код"], [254.1, "Итог"]]},
+  {"id": "2026-2-a", "y": 2026, "d": 2, "l": "A", "t": "Жадный массив", "dur": 323, "ch": [[14.3, "Условие"], [47.2, "Сколько"], [77.0, "Полоска"], [113.1, "Период"], [143.2, "Рост"], [160.0, "Сдвиги"], [193.1, "Уровни"], [219.7, "Поиск t"], [247.6, "Время"], [273.6, "Код"], [300.4, "Итог"]]},
+  {"id": "2026-2-b", "y": 2026, "d": 2, "l": "B", "t": "Ловушки для черепахи", "dur": 415, "ch": [[12.2, "Условие"], [48.5, "Время"], [64.0, "Включение"], [113.2, "Стены"], [126.1, "Проход"], [181.6, "Цепочка"], [236.9, "Дейкстра"], [283.9, "Ускорение"], [340.8, "Код"], [381.2, "Итог"]]},
+  {"id": "2026-2-c", "y": 2026, "d": 2, "l": "C", "t": "Лампочки", "dur": 277, "ch": [[12.1, "Условие"], [44.1, "Центр"], [76.1, "Уровни"], [100.9, "Два бита"], [143.7, "Порядок"], [162.1, "Близнецы"], [202.8, "Тройка"], [228.4, "Код"], [253.6, "Итог"]]},
+  {"id": "2025-1-a", "y": 2025, "d": 1, "l": "A", "t": "Передатчик", "dur": 176, "ch": [[11.2, "Условие"], [35.4, "По одной"], [55.6, "Столбики"], [80.9, "Номера"], [99.9, "Пример"], [123.1, "Оценка"], [142.1, "Код"], [157.9, "Итог"]]},
+  {"id": "2025-1-b", "y": 2025, "d": 1, "l": "B", "t": "Ёлка", "dur": 231, "ch": [[12.3, "Условие"], [42.3, "Состояния"], [64.6, "Половины"], [88.3, "Переход"], [111.8, "Сортировка"], [141.1, "Запреты"], [161.6, "Склейка"], [189.8, "Код"], [205.6, "Итог"]]},
+  {"id": "2025-1-c", "y": 2025, "d": 1, "l": "C", "t": "Максимизация стиля", "dur": 210, "ch": [[12.5, "Условие"], [41.8, "Предел"], [60.5, "Группы"], [95.0, "Полосы"], [121.9, "Граф"], [143.1, "Скорость"], [167.7, "Код"], [188.8, "Итог"]]},
+  {"id": "2025-2-a", "y": 2025, "d": 2, "l": "A", "t": "Страусы", "dur": 217, "ch": [[13.6, "Условие"], [42.4, "Вопрос"], [59.3, "Высокие"], [81.4, "Выигрыш"], [102.3, "Жадность"], [121.0, "Передумать"], [149.1, "По шагам"], [172.6, "Код"], [192.9, "Итог"]]},
+  {"id": "2025-2-b", "y": 2025, "d": 2, "l": "B", "t": "Горные туристы", "dur": 202, "ch": [[9.9, "Условие"], [39.6, "Фишки"], [59.0, "Встречи"], [86.5, "Номера"], [105.3, "Кто вышел"], [128.1, "Отрезки"], [149.8, "Событие"], [166.7, "Код"], [180.8, "Итог"]]},
+  {"id": "2025-2-c", "y": 2025, "d": 2, "l": "C", "t": "Приближение", "dur": 193, "ch": [[10.0, "Условие"], [33.6, "Половина"], [54.8, "Почему"], [84.8, "Дальняя"], [107.8, "Наклоны"], [136.6, "Площадь"], [153.2, "Код"], [170.1, "Итог"]]},
+  {"id": "2024-1-a", "y": 2024, "d": 1, "l": "A", "t": "Урок физкультуры", "dur": 175, "ch": [[10.7, "Условие"], [38.7, "Тропинка"], [51.0, "Высота"], [75.8, "Ступеньки"], [98.9, "Маршрут"], [126.9, "Пример"], [145.6, "Код"], [154.9, "Итог"]]},
+  {"id": "2024-1-b", "y": 2024, "d": 1, "l": "B", "t": "Батыр I и Тима Великий", "dur": 180, "ch": [[11.9, "Условие"], [41.9, "Группы"], [70.2, "Кольца"], [85.4, "Дерево"], [103.1, "Запрос"], [130.2, "Обход"], [148.5, "Код"], [160.9, "Итог"]]},
+  {"id": "2024-1-c", "y": 2024, "d": 1, "l": "C", "t": "Ленивый, но честный", "dur": 185, "ch": [[11.5, "Условие"], [34.5, "Границы"], [55.0, "Динамика"], [78.4, "Лестница"], [98.4, "Срезаем"], [128.7, "Пример"], [147.5, "Код"], [167.6, "Итог"]]},
+  {"id": "2024-2-a", "y": 2024, "d": 2, "l": "A", "t": "Арбузы", "dur": 188, "ch": [[10.6, "Условие"], [40.2, "Проверка"], [58.8, "Раздача"], [76.8, "Почему"], [98.7, "Покупка"], [128.0, "Пример"], [150.2, "Код"], [164.3, "Итог"]]},
+  {"id": "2024-2-b", "y": 2024, "d": 2, "l": "B", "t": "Конфеты", "dur": 178, "ch": [[10.0, "Условие"], [33.5, "Жадность"], [54.2, "Пополам"], [77.7, "Заранее"], [105.0, "Один проход"], [130.7, "Виды"], [146.1, "Код"], [160.0, "Итог"]]},
+  {"id": "2024-2-c", "y": 2024, "d": 2, "l": "C", "t": "Алихан и учёба", "dur": 176, "ch": [[9.6, "Условие"], [45.1, "Домик"], [69.5, "K-й сверху"], [99.9, "Сумма"], [123.4, "Пример"], [135.1, "Код"], [155.4, "Итог"]]}
+];
+const GITHUB = 'https://github.com/brover29/editorials/blob/main/';
+const $ = (id) => document.getElementById(id), video = $('video');
+const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const folder = (v) => `Жауты ${v.y}/День ${v.d}/${v.l}. ${v.t}/`, url = (p) => p.split('/').map(encodeURIComponent).join('/');
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+for (const y of [...new Set(VIDEOS.map((v) => v.y))]) {
+  const year = el('section', { className: 'year' }, el('h2', { textContent: 'Жауты ' + y }));
+  for (const d of [...new Set(VIDEOS.filter((v) => v.y === y).map((v) => v.d))]) {
+    const cards = el('div', { className: 'cards' });
+    for (const v of VIDEOS.filter((v) => v.y === y && v.d === d)) {
+      cards.append(el('a', { className: 'card', href: '#' + v.id },
+        el('span', { className: 'pic' }, el('img', { src: `site/${v.id}.webp`, alt: '', loading: 'lazy', width: 800, height: 450 }), el('span', { className: 'time', textContent: mmss(v.dur) })),
+        el('span', { className: 'name', textContent: `${v.l}. ${v.t}` })));
+    }
+    year.append(el('div', { className: 'day' }, el('h3', { textContent: 'День ' + d }), cards));
+  }
+  $('years').append(year);
+}
+
+let current = null, scroll = 0, opened = false;
+for (const s of [1, 1.25, 1.5, 2]) {
+  const b = el('button', { type: 'button', textContent: String(s).replace('.', ',') + '×' });
+  b.onclick = () => { video.playbackRate = s; };
+  b.dataset.s = s;
+  $('speed').append(b);
+}
+// defaultPlaybackRate сохраняет выбранную скорость для следующего видео
+const showSpeed = () => { const s = video.defaultPlaybackRate = video.playbackRate; for (const b of $('speed').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.s === s); };
+video.addEventListener('ratechange', showSpeed);
+showSpeed();
+video.addEventListener('error', () => { $('fail').hidden = !current; });
+video.addEventListener('timeupdate', markChapter);
+function markChapter() {
+  let on = -1;
+  if (current) current.ch.forEach(([t], i) => { if (video.currentTime >= t - .05) on = i; });
+  [...$('chapters').querySelectorAll('button')].forEach((b, i) => { if (i === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+
+function open() {
+  const i = VIDEOS.findIndex((v) => '#' + v.id === location.hash), v = VIDEOS[i];
+  if (!current && !$('list').hidden) scroll = window.scrollY;
+  current = v || null;
+  $('list').hidden = !!v;
+  $('player').hidden = !v;
+  $('fail').hidden = true;
+  video.pause();
+  video.replaceChildren();
+  if (!v) {
+    video.removeAttribute('src');
+    video.load();
+    document.title = 'Разборы олимпиадных задач';
+    window.scrollTo(0, scroll);
+    return;
+  }
+  const dir = folder(v), name = `${v.l}. ${v.t}`;
+  document.title = name + ' — разбор';
+  $('title').textContent = name;
+  $('where').textContent = `Жауты ${v.y}, день ${v.d}`;
+  $('text').href = GITHUB + url(dir + '2. Текстовый разбор.md');
+  $('code').href = GITHUB + url(dir + '3. Код.cpp');
+  $('raw').href = video.src = url(dir + '1. Видеоразбор.mp4');
+  video.poster = `site/${v.id}.webp`;
+  video.append(el('track', { kind: 'subtitles', srclang: 'ru', label: 'Русские', src: `site/${v.id}.vtt` }));
+  $('chapters').replaceChildren(...v.ch.map(([t, s]) => {
+    const b = el('button', { type: 'button' }, el('time', { textContent: mmss(t) }), el('span', { textContent: s }));
+    b.onclick = () => { video.currentTime = t; video.play().catch(() => {}); };
+    return el('li', {}, b);
+  }));
+  for (const [id, w, s] of [['prev', VIDEOS[i - 1], (n) => '← ' + n], ['next', VIDEOS[i + 1], (n) => n + ' →']]) {
+    $(id).hidden = !w;
+    if (w) { $(id).href = '#' + w.id; $(id).textContent = s(`${w.l}. ${w.t}`); }
+  }
+  window.scrollTo(0, 0);
+  if (opened) { $('title').focus({ preventScroll: true }); video.play().catch(() => {}); }
+}
+window.addEventListener('hashchange', open);
+open();
+opened = true;
+</script>
+</body>
+</html>
