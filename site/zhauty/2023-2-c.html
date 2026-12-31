@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Исследователи — Жауты 2023, разбор</title>
+<meta name="description" content="Есть n городов и m дорог. Дорога между городами a и b работала только с года c по год d включительно. Дано q вопросов: в скольких годах с l по r от города x можно было доехать до города y? Числа…">
+<meta property="og:title" content="C. Исследователи — Жауты 2023, разбор">
+<meta property="og:description" content="Есть n городов и m дорог. Дорога между городами a и b работала только с года c по год d включительно. Дано q вопросов: в скольких годах с l по r от города x можно было доехать до города y? Числа…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2023-2-c.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2023-2-c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">C</span><div>
+<h1><span class="sr">C. </span>Исследователи</h1>
+<p><a href="../../#zhauty-2023">Жауты 2023</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%202/C.%20%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B8/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2023-2-c.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2023-2-c.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%202/C.%20%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B8/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="47.1"><time>0:47</time> Простое решение</button></li><li><button type="button" data-at="97.9"><time>1:37</time> Отрезок лет</button></li><li><button type="button" data-at="152.2"><time>2:32</time> Пример</button></li><li><button type="button" data-at="166.2"><time>2:46</time> Одинаковые вопросы</button></li><li><button type="button" data-at="231.4"><time>3:51</time> Две детали</button></li><li><button type="button" data-at="280.3"><time>4:40</time> Код</button></li><li><button type="button" data-at="326.3"><time>5:26</time> Мораль</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Есть n городов и m дорог. Дорога между городами a и b работала только с года c по год d включительно. Дано q вопросов: в скольких годах с l по r от города x можно было доехать до города y? Числа n, m и q не больше 77 777, годы до 10<sup>9</sup>.</p>
+<p><strong>Пример.</strong> Дороги: 1–⁠2 в годы 2–⁠5, 2–⁠3 в годы 1–⁠4, 3–⁠4 в годы 2–⁠3, 4–⁠2 в год 4. Вопрос: города 1 и 3, годы 1–⁠5. В первом году из города 1 дорог нет. Во втором, третьем и четвёртом можно доехать через 2. В пятом дорога 2–⁠3 уже закрыта. Ответ 3.</p>
+<h3 id="prostoe-reshenie-i-pochemu-ono-medlennoe">Простое решение и почему оно медленное</h3>
+<p>Для одного года оставим дороги, которые в нём работают. Города распадутся на <strong>куски</strong>: внутри куска между любыми городами можно проехать, а между кусками нельзя. Дальше для каждого вопроса смотрим, лежат ли x и y в одном куске.</p>
+<p>Лет миллиард, но карта меняется редко. Каждая дорога один раз открывается и один раз закрывается, поэтому событий не больше 2 · 77 777 = 155 554. Только вот проверять после каждого события все вопросы — это 155 554 · 77 777, около 12 миллиардов проверок.</p>
+<h3 id="dumaem-pro-otrezok-let">Думаем про отрезок лет</h3>
+<p>Возьмём не один год, а целый отрезок лет. Дороги на нём бывают трёх видов.</p>
+<ul>
+<li><strong>Её здесь нет.</strong> Дорога закрылась раньше или откроется позже. Забываем про неё.</li>
+<li><strong>Работает весь отрезок.</strong> Тогда её города здесь всегда вместе. <strong>Склеиваем</strong> их: дальше это один город.</li>
+<li><strong>Меняющаяся.</strong> Откроется или закроется посреди отрезка. Вся трудность только в таких дорогах.</li>
+</ul>
+<p>Теперь вопрос про города x и y на этом отрезке.</p>
+<ol>
+<li>x и y уже склеены. Они связаны все эти годы, ответ — число лет.</li>
+<li>x и y не связать, даже если открыть все дороги отрезка разом. Ответ 0.</li>
+<li>Иначе ответ зависит от года. Режем отрезок пополам, спрашиваем у каждой половины и складываем.</li>
+</ol>
+<p>Резать удобнее не годы, а список событий: выписываем годы, с которых что-то меняется (c и d + 1 каждой дороги), сортируем и делим список пополам. Когда внутри отрезка нет событий, меняющихся дорог на нём тоже нет, и на любой вопрос отвечает пункт 1 или 2.</p>
+<p>В примере отрезок 1–⁠3 выглядит так: дороги 4–⁠2 здесь нет, дорога 2–⁠3 работает все три года, поэтому города 2 и 3 склеены, а 1–⁠2 и 3–⁠4 меняющиеся.</p>
+<h3 id="glavnaya-mysl-odinakovye-voprosy">Главная мысль: одинаковые вопросы</h3>
+<p>Пока выигрыша нет: каждый вопрос может спуститься до самого низа. Но на отрезке 1–⁠3 города 2 и 3 — это один город. Значит, вопрос про 1 и 2 и вопрос про 1 и 3 здесь <strong>одинаковые</strong>. Отвечать дважды незачем: вниз отправляем каждый разный вопрос один раз.</p>
+<p>Сколько бывает разных вопросов? Пусть на отрезке 100 меняющихся дорог. У дороги два конца, поэтому они задевают не больше 200 городов. Остальные города здесь ни с кем не соединятся, для них сразу работает пункт 1 или 2. А из 200 городов получается 200 · 199 / 2 = 19 900 пар. Всего вопросов 77 777, а разных меньше 20 тысяч. Для 10 меняющихся дорог разных вопросов уже не больше 190.</p>
+<h3 id="skolko-eto-rabotaet">Сколько это работает</h3>
+<p>На отрезке, внутри которого e событий, не больше e меняющихся дорог, 2e городов и 2e<sup>2</sup> разных вопросов. И в любом случае их не больше q.</p>
+<ul>
+<li>Наверху отрезков мало: 1, 2, 4, … И на каждом не больше q вопросов.</li>
+<li>Внизу отрезков много, но разных вопросов на каждом почти нет.</li>
+<li>Тяжелее всего посередине, где 2e<sup>2</sup> примерно равно q. Там отрезков около 800, и на весь уровень уходит меньше 50 миллионов действий.</li>
+</ul>
+<p>В обе стороны от середины работа убывает вдвое с каждым уровнем, поэтому всего получается меньше 200 миллионов действий. В общем виде это O(m√q).</p>
+<h3 id="voprosy-kotorym-nuzhen-ne-ves-otrezok">Вопросы, которым нужен не весь отрезок</h3>
+<p>Одинаковыми можно считать только вопросы, которым нужны все годы отрезка. Если вопрос начинается или заканчивается посреди отрезка, спускаем его отдельно. На каждом уровне таких отрезков не больше двух на вопрос: начало у него одно и конец один. Уровней около 18, поэтому добавка небольшая.</p>
+<h3 id="kak-skleivat-i-raskleivat">Как склеивать и расклеивать</h3>
+<p>У каждого куска есть главный город, остальные висят под ним. Два города в одном куске, если у них общий главный. Чтобы склеить два куска, подвешиваем главный город меньшего куска под главный город большего.</p>
+<p>С каждым шагом вверх размер куска растёт хотя бы вдвое. Городов не больше 77 777, а 2<sup>16</sup> = 65 536, поэтому до главного города не больше 16 шагов.</p>
+<p>Когда отрезок закончился, склейки надо отменить. Для этого запоминаем, кого подвешивали, и отцепляем в обратном порядке. Сокращать пути до главного города, как обычно делают в системе непересекающихся множеств, здесь нельзя: иначе не получится вернуть всё как было.</p>
+<p>Для пункта 2 ненадолго подвешиваем и все меняющиеся дороги, запоминаем для их городов нового главного в массив <code>big</code> и сразу отцепляем обратно.</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<p>Вопрос: города 1 и 3, годы 1–⁠5.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Отрезок</th>
+<th>Что с городами 1 и 3</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–⁠3</td>
+<td>зависит от года</td>
+<td>режем</td>
+</tr>
+<tr>
+<td>1</td>
+<td>дорога 1–⁠2 ещё закрыта, не связать</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2–⁠3</td>
+<td>1–⁠2 и 2–⁠3 работают оба года, склеены</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 и дальше</td>
+<td>зависит от года</td>
+<td>режем</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1–⁠2 и 2–⁠3 работают, склеены</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5 и дальше</td>
+<td>дорога 2–⁠3 закрыта, не связать</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сумма 0 + 2 + 1 + 0 = 3.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>n, m, q и годы до 100, 5 баллов.</strong> Для каждого года обход графа на каждый вопрос.</li>
+<li><strong>n, m, q и годы до 3000, 7 баллов.</strong> Для каждого года один раз находим куски, потом проверяем все вопросы: 3000 · 3000 = 9 миллионов.</li>
+<li><strong>Цепочка, 12 баллов.</strong> От x до y один путь. Он работает с самого позднего открытия до самого раннего закрытия на нём, это максимум и минимум на отрезке.</li>
+<li><strong>Дороги не закрываются, 16 баллов.</strong> Пара связывается один раз и навсегда. Открываем дороги по порядку, склеиваем куски и у каждой подвески запоминаем год. Год, когда связались x и y, — это самая поздняя подвеска на пути между ними.</li>
+<li><strong>l = r, 12 баллов.</strong> Каждый вопрос идёт только в одну половину. Склейка с откатом работает и без одинаковых вопросов.</li>
+<li><strong>n, m, q до 40 000, 27 баллов.</strong> Подходят и более медленные решения с корнем: разбить события на блоки и на каждом блоке сжать граф.</li>
+<li><strong>Без ограничений, 21 балл.</strong> Решение выше.</li>
+</ol>
+<h3 id="kod-i-slozhnost">Код и сложность</h3>
+<p>В коде <code>rest</code> — меняющиеся дороги, <code>live</code> — города, у которых есть меняющаяся дорога, <code>num</code> — их номера, <code>same</code> — таблица «был ли уже вопрос про такую пару».</p>
+<p>Таблица нужна, только пока таких городов не больше K = 400. Если их больше, пар и так больше, чем вопросов: 400 · 399 / 2 = 79 800, а вопросов не больше 77 777.</p>
+<p>Самый злой из моих тестов (400 городов, вопросы про все пары, дороги всё время открываются и закрываются) считается около 2 секунд при ограничении 4 секунды. Случайные тесты с n = m = q = 77 777 — 0,2 секунды. Памяти нужно около 40 МБ.</p>
+<p>Решение сошлось с прямым подсчётом по годам на 4000 случайных тестов.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#prostoe-reshenie-i-pochemu-ono-medlennoe">Простое решение и почему оно медленное</a></li><li><a href="#dumaem-pro-otrezok-let">Думаем про отрезок лет</a></li><li><a href="#glavnaya-mysl-odinakovye-voprosy">Главная мысль: одинаковые вопросы</a></li><li><a href="#skolko-eto-rabotaet">Сколько это работает</a></li><li><a href="#voprosy-kotorym-nuzhen-ne-ves-otrezok">Вопросы, которым нужен не весь отрезок</a></li><li><a href="#kak-skleivat-i-raskleivat">Как склеивать и расклеивать</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#kod-i-slozhnost">Код и сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;algorithm&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;array&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;iostream&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> K = <i class="n">400</i>;</span>
+<span><i class="t">int</i> n, m, q;</span>
+<span><i class="t">int</i> a[<i class="n">80005</i>], b[<i class="n">80005</i>], from[<i class="n">80005</i>], to[<i class="n">80005</i>];   <i class="c">// дорога a-b, годы from..to</i></span>
+<span>vector&lt;<i class="t">int</i>&gt; t;                                    <i class="c">// годы, с которых что-то меняется</i></span>
+<span><i class="t">int</i> up[<i class="n">80005</i>], sz[<i class="n">80005</i>], big[<i class="n">80005</i>];             <i class="c">// главный город, размер куска</i></span>
+<span><i class="t">int</i> num[<i class="n">80005</i>], same[K + <i class="n">1</i>][K + <i class="n">1</i>];</span>
+<span>vector&lt;<i class="t">int</i>&gt; joined;                               <i class="c">// кого подвесили, по порядку</i></span>
+<span></span>
+<span><i class="k">using</i> Ask = array&lt;<i class="t">int</i>, <i class="n">4</i>&gt;;                        <i class="c">// вопрос: города x, y и годы l..r</i></span>
+<span></span>
+<span><i class="t">int</i> <i class="f">root</i>(<i class="t">int</i> v) {</span>
+<span>    <i class="k">while</i> (up[v] != v) v = up[v];</span>
+<span>    <i class="k">return</i> v;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">unite</i>(<i class="t">int</i> x, <i class="t">int</i> y) {</span>
+<span>    x = root(x);</span>
+<span>    y = root(y);</span>
+<span>    <i class="k">if</i> (x == y) <i class="k">return</i>;</span>
+<span>    <i class="k">if</i> (sz[x] &gt; sz[y]) swap(x, y);</span>
+<span>    up[x] = y;</span>
+<span>    sz[y] += sz[x];</span>
+<span>    joined.push_back(x);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">undo</i>(<i class="t">int</i> was) {                              <i class="c">// отцепить всё, что подвесили позже</i></span>
+<span>    <i class="k">while</i> ((<i class="t">int</i>)joined.size() &gt; was) {</span>
+<span>        <i class="t">int</i> x = joined.back();</span>
+<span>        joined.pop_back();</span>
+<span>        sz[up[x]] -= sz[x];</span>
+<span>        up[x] = x;</span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">wake</i>(<i class="t">int</i> v, vector&lt;<i class="t">int</i>&gt;&amp; live) {             <i class="c">// у города есть меняющаяся дорога</i></span>
+<span>    <i class="k">if</i> (num[v]) <i class="k">return</i>;</span>
+<span>    live.push_back(v);</span>
+<span>    num[v] = live.size();</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// для каждого вопроса: в скольких из его лет, попавших в отрезок, города связаны</i></span>
+<span>vector&lt;<i class="t">int</i>&gt; solve(<i class="t">int</i> lo, <i class="t">int</i> hi, vector&lt;<i class="t">int</i>&gt;&amp; roads, vector&lt;Ask&gt;&amp; asks) {</span>
+<span>    <i class="t">int</i> first = t[lo], last = t[hi] - <i class="n">1</i>, was = joined.size();</span>
+<span>    vector&lt;<i class="t">int</i>&gt; rest, live;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e : roads) {</span>
+<span>        <i class="k">if</i> (to[e] &lt; first || from[e] &gt; last) <i class="k">continue</i>;            <i class="c">// здесь нет</i></span>
+<span>        <i class="k">if</i> (from[e] &lt;= first &amp;&amp; last &lt;= to[e]) unite(a[e], b[e]); <i class="c">// весь отрезок</i></span>
+<span>        <i class="k">else</i> rest.push_back(e);                                   <i class="c">// меняющаяся</i></span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e : rest) {</span>
+<span>        wake(root(a[e]), live);</span>
+<span>        wake(root(b[e]), live);</span>
+<span>    }</span>
+<span>    <i class="t">int</i> now = joined.size();</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e : rest) unite(a[e], b[e]);  <i class="c">// открыли все разом</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v : live) big[v] = root(v);</span>
+<span>    undo(now);</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; ans(asks.size()), id(asks.size(), <i class="n">-1</i>);</span>
+<span>    vector&lt;Ask&gt; next;                             <i class="c">// разные вопросы, на которые нет ответа</i></span>
+<span>    next.reserve(asks.size());</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)asks.size(); i++) {</span>
+<span>        <i class="t">int</i> x = root(asks[i][<i class="n">0</i>]), y = root(asks[i][<i class="n">1</i>]);</span>
+<span>        <i class="t">int</i> l = max(asks[i][<i class="n">2</i>], first), r = min(asks[i][<i class="n">3</i>], last);</span>
+<span>        <i class="k">if</i> (l &gt; r) <i class="k">continue</i>;</span>
+<span>        <i class="k">if</i> (x == y) ans[i] = r - l + <i class="n">1</i>;           <i class="c">// связаны все эти годы</i></span>
+<span>        <i class="k">if</i> (x == y || big[x] != big[y]) <i class="k">continue</i>; <i class="c">// не связаны ни в один год</i></span>
+<span>        <i class="k">if</i> (num[x] &gt; num[y]) swap(x, y);</span>
+<span>        <i class="t">bool</i> full = l == first &amp;&amp; r == last &amp;&amp; live.size() &lt;= K;</span>
+<span>        <i class="k">if</i> (full &amp;&amp; same[num[x]][num[y]]) {       <i class="c">// такой вопрос уже есть</i></span>
+<span>            id[i] = same[num[x]][num[y]] - <i class="n">1</i>;</span>
+<span>            <i class="k">continue</i>;</span>
+<span>        }</span>
+<span>        id[i] = next.size();</span>
+<span>        next.push_back({x, y, l, r});</span>
+<span>        <i class="k">if</i> (full) same[num[x]][num[y]] = next.size();</span>
+<span>    }</span>
+<span>    <i class="k">if</i> (live.size() &lt;= K)</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i>&amp; p : next) same[num[p[<i class="n">0</i>]]][num[p[<i class="n">1</i>]]] = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v : live) {</span>
+<span>        num[v] = <i class="n">0</i>;</span>
+<span>        big[v] = v;</span>
+<span>    }</span>
+<span></span>
+<span>    <i class="k">if</i> (!next.empty()) {</span>
+<span>        <i class="t">int</i> mid = (lo + hi) / <i class="n">2</i>;</span>
+<span>        vector&lt;<i class="t">int</i>&gt; left = solve(lo, mid, rest, next);</span>
+<span>        vector&lt;<i class="t">int</i>&gt; right = solve(mid, hi, rest, next);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)asks.size(); i++)</span>
+<span>            <i class="k">if</i> (id[i] &gt;= <i class="n">0</i>) ans[i] = left[id[i]] + right[id[i]];</span>
+<span>    }</span>
+<span>    undo(was);</span>
+<span>    <i class="k">return</i> ans;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> main() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    cin &gt;&gt; n &gt;&gt; m;</span>
+<span>    vector&lt;<i class="t">int</i>&gt; roads;</span>
+<span>    t.push_back(<i class="n">1</i>);</span>
+<span>    t.push_back(<i class="n">1000000001</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; m; i++) {</span>
+<span>        cin &gt;&gt; a[i] &gt;&gt; b[i] &gt;&gt; from[i] &gt;&gt; to[i];</span>
+<span>        t.push_back(from[i]);</span>
+<span>        t.push_back(to[i] + <i class="n">1</i>);</span>
+<span>        roads.push_back(i);</span>
+<span>    }</span>
+<span>    sort(t.begin(), t.end());</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) {</span>
+<span>        up[v] = big[v] = v;</span>
+<span>        sz[v] = <i class="n">1</i>;</span>
+<span>    }</span>
+<span>    cin &gt;&gt; q;</span>
+<span>    vector&lt;Ask&gt; asks(q);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++)</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; <i class="n">4</i>; j++) cin &gt;&gt; asks[i][j];</span>
+<span>    vector&lt;<i class="t">int</i>&gt; ans = solve(<i class="n">0</i>, t.size() - <i class="n">1</i>, roads, asks);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x : ans) cout &lt;&lt; x &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2023-2-b.html"><span>Предыдущая</span><b>B. Игра на дереве</b></a></div></nav>
+</main>
+</body>
+</html>

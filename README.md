@@ -53,3 +53,9 @@
 - [A. Холм](Жауты%202023/День%201/A.%20Холм) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-1-a.html)
 - [B. Два дерева](Жауты%202023/День%201/B.%20Два%20дерева) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-1-b.html)
 - [C. Гольф](Жауты%202023/День%201/C.%20Гольф) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-1-c.html)
+
+**День 2**
+
+- [A. Атомы](Жауты%202023/День%202/A.%20Атомы) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-a.html)
+- [B. Игра на дереве](Жауты%202023/День%202/B.%20Игра%20на%20дереве) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-b.html)
+- [C. Исследователи](Жауты%202023/День%202/C.%20Исследователи) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-c.html)
