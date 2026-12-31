@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Игра — Жауты 2026, разбор</title>
+<meta name="description" content="Есть числа 1..2n. В каждом из n раундов Алиса даёт два числа, Боб берёт одно, второе достаётся Алисе. Боб не может брать большее два раунда подряд. Нужно уметь оптимально играть за любую сторону.">
+<meta property="og:title" content="C. Игра — Жауты 2026, разбор">
+<meta property="og:description" content="Есть числа 1..2n. В каждом из n раундов Алиса даёт два числа, Боб берёт одно, второе достаётся Алисе. Боб не может брать большее два раунда подряд. Нужно уметь оптимально играть за любую сторону.">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2026-1-c.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2026-1-c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">C</span><div>
+<h1><span class="sr">C. </span>Игра</h1>
+<p><a href="../../#zhauty-2026">Жауты 2026</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%98%D0%B3%D1%80%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2026-1-c.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2026-1-c.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%98%D0%B3%D1%80%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="12.4"><time>0:12</time> Условие</button></li><li><button type="button" data-at="47.2"><time>0:47</time> Боб</button></li><li><button type="button" data-at="75.1"><time>1:15</time> Оценка</button></li><li><button type="button" data-at="105.9"><time>1:45</time> План</button></li><li><button type="button" data-at="127.2"><time>2:07</time> Правила</button></li><li><button type="button" data-at="177.3"><time>2:57</time> Партия</button></li><li><button type="button" data-at="215.4"><time>3:35</time> Почему</button></li><li><button type="button" data-at="237.2"><time>3:57</time> Код</button></li><li><button type="button" data-at="254.1"><time>4:14</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Есть числа 1..2n. В каждом из n раундов Алиса даёт два числа, Боб берёт одно, второе достаётся Алисе. Боб не может брать большее два раунда подряд. Нужно уметь оптимально играть за любую сторону.</p>
+<p>Идея: найти стратегию Боба, которая гарантирует ему сумму V, и стратегию Алисы, которая не даёт ему больше V. Тогда обе оптимальны.</p>
+<h3 id="strategiya-boba">Стратегия Боба</h3>
+<p>Разделим числа на маленькие и большие так, чтобы маленьких было нечётное количество: 2a + 1, где a = ⌊(n − 1) / 2⌋.</p>
+<ul>
+<li>Пара из одной половины: берём меньшее.</li>
+<li>Пара из разных половин: чередуем большее, меньшее, большее, …, начиная с большего.</li>
+</ul>
+<p>Между двумя взятыми большими всегда есть раунд, где взято меньшее, так что правило не нарушается.</p>
+<p>Маленьких чисел нечётное количество, поэтому и смешанных пар нечётное количество. Значит, большее в них Боб берёт на один раз чаще. Отсюда при любой игре Алисы он получает ровно <code>a</code> маленьких и <code>n − a</code> больших чисел. В худшем случае это самые маленькие числа каждой половины, их сумма и есть V. При n = 5 это 1 + 2 + 6 + 7 + 8 = 24.</p>
+<h3 id="strategiya-alisy">Стратегия Алисы</h3>
+<p>Разобьём числа по порядку на четыре группы:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>группа</th>
+<th>числа</th>
+<th>кому по плану</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1 … a</td>
+<td>Боб</td>
+</tr>
+<tr>
+<td>B</td>
+<td>a+1 … 2a+1</td>
+<td>Алиса</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2a+2 … n+a+1</td>
+<td>Боб</td>
+</tr>
+<tr>
+<td>D</td>
+<td>n+a+2 … 2n</td>
+<td>Алиса</td>
+</tr>
+</tbody>
+</table></div>
+<p>По плану Боб получает как раз V. Пусть K = ⌊n / 2⌋ + 1. Боб <strong>связан</strong>, если в прошлом раунде взял большее. У Алисы есть <strong>запас</strong>, если она уже получила больше плана.</p>
+<ol>
+<li><strong>Боб связан.</strong> Даём минимум A и максимум D. Он обязан взять меньшее, всё по плану. Если A или D пусто, даём пару по правилу 3.</li>
+<li><strong>Боб свободен, запаса нет.</strong> Даём пару из B и C с разностью не меньше K. Взял большее: всё по плану, и он связан. Взял меньшее: Алиса получила минимум на K больше плана, это запас.</li>
+<li><strong>Боб свободен, запас есть.</strong> Даём пару внутри половины: последние числа A и B или первые числа C и D, разность не больше K. Взял меньшее: по плану, запас цел. Взял большее: Алиса теряет не больше K, запас это покрывает, а Боб снова связан.</li>
+</ol>
+<p>Итог для Алисы всегда не хуже плана, то есть Боб получает не больше V.</p>
+<p>Осталось доказать, что нужная пара всегда найдётся.</p>
+<h4 id="dokazatelstvo">Доказательство</h4>
+<p>Пусть <code>p, q, r, s</code> — текущие размеры групп A, B, C, D, а <code>A[i]</code>, <code>B[i]</code>, <code>C[i]</code>, <code>D[i]</code> — их элементы по возрастанию, нумерация с 1.</p>
+<p><strong>Размеры.</strong> Правило 1 убирает по одному числу из A и D, правило 2 из B и C, правило 3 из одной половины. После ответа «большее» сразу идёт правило 1, поэтому:</p>
+<ul>
+<li>если Боб свободен и запаса нет, то <code>q = p + 1</code> и <code>r = s + 1</code>, значит, B и C не пусты;</li>
+<li>в остальных случаях <code>q = p</code> и <code>r = s</code>.</li>
+</ul>
+<p>Правило 3 берёт пару из той половины, где пар осталось больше, поэтому <code>|p − s| ≤ 1</code>. Значит, если Боб связан, а A или D пусто, то осталось не больше одной пары, и в ней он обязан взять меньшее.</p>
+<p><strong>Разности.</strong> После каждого раунда верно:</p>
+<ol>
+<li><code>B[i+1] − A[i] ≤ K</code>, если Боб свободен и запаса нет, и <code>B[i] − A[i] ≤ K</code> в остальных случаях;</li>
+<li><code>D[i] − C[i] ≤ K</code>;</li>
+<li>если <code>m = min(q, r)</code>, то <code>m</code> самых маленьких чисел B и <code>m</code> самых больших чисел C, взятые по порядку, отличаются не меньше чем на K.</li>
+</ol>
+<p>В начале разности равны <code>a + 1 ≤ K</code> в пункте 1 и <code>n − a = K</code> в пунктах 2 и 3. Проверим, что ходы это сохраняют:</p>
+<ul>
+<li><strong>Правило 2</strong> убирает последнюю пару из пункта 3, остальные пары не меняются. В пункте 1 индекс B сдвигается на один назад, и разности не растут.</li>
+<li><strong>Правило 3</strong> убирает последнюю пару <code>(A, B)</code> или первую пару <code>(C, D)</code>. В пункте 3 партнёры могут только отдалиться друг от друга.</li>
+<li><strong>Правило 1</strong> убирает <code>A[1]</code> и последний элемент D. Нумерация A сдвигается, и <code>B[i] − A[i] ≤ K</code> превращается в <code>B[i+1] − A[i] ≤ K</code>.</li>
+</ul>
+<p>Поэтому пункт 3 всегда даёт пару для правила 2, а пункты 1 и 2 — для правила 3.</p>
+<h3 id="proverka">Проверка</h3>
+<ul>
+<li>Алиса: против всех последовательностей ответов Боба для n ≤ 24 (инварианты из доказательства — для n ≤ 26), а также против нескольких жадных Бобов до n = 1000.</li>
+<li>Боб: против идеальной Алисы (полный перебор) для n ≤ 9 и против 20 000 случайных и жадных партий.</li>
+</ul>
+<p>В решении есть обе функции, <code>Alice</code> и <code>Bob</code>. Функции <code>AskBob</code>, <code>AskAlice</code> и <code>AnswerToAlice</code> предоставляет грейдер.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#strategiya-boba">Стратегия Боба</a></li><li><a href="#strategiya-alisy">Стратегия Алисы</a></li><li><a href="#proverka">Проверка</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">AskBob</i>(<i class="t">int</i> x, <i class="t">int</i> y);</span>
+<span>pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt; AskAlice();</span>
+<span><i class="t">void</i> <i class="f">AnswerToAlice</i>(<i class="t">int</i> c);</span>
+<span></span>
+<span><i class="c">// План: Бобу достаются группы A и C, Алисе — B и D.</i></span>
+<span><i class="t">void</i> <i class="f">Alice</i>(<i class="t">int</i> n) {</span>
+<span>    <i class="t">int</i> a = (n - <i class="n">1</i>) / <i class="n">2</i>, K = n / <i class="n">2</i> + <i class="n">1</i>;</span>
+<span>    vector&lt;<i class="t">int</i>&gt; A, B, C, D;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x = <i class="n">1</i>; x &lt;= <i class="n">2</i> * n; x++) {</span>
+<span>        <i class="k">if</i> (x &lt;= a) A.push_back(x);</span>
+<span>        <i class="k">else</i> <i class="k">if</i> (x &lt;= <i class="n">2</i> * a + <i class="n">1</i>) B.push_back(x);</span>
+<span>        <i class="k">else</i> <i class="k">if</i> (x &lt;= n + a + <i class="n">1</i>) C.push_back(x);</span>
+<span>        <i class="k">else</i> D.push_back(x);</span>
+<span>    }</span>
+<span>    <i class="t">bool</i> blocked = false;   <i class="c">// в прошлом раунде Боб взял большее</i></span>
+<span>    <i class="t">bool</i> reserve = false;   <i class="c">// у Алисы есть запас над планом</i></span>
+<span>    <i class="k">auto</i> ask = [&amp;](vector&lt;<i class="t">int</i>&gt;&amp; P, <i class="t">int</i> i, vector&lt;<i class="t">int</i>&gt;&amp; Q, <i class="t">int</i> j) {</span>
+<span>        <i class="t">int</i> x = P[i], y = Q[j];</span>
+<span>        P.erase(P.begin() + i);</span>
+<span>        Q.erase(Q.begin() + j);</span>
+<span>        <i class="k">return</i> AskBob(x, y) == max(x, y);</span>
+<span>    };</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> round = <i class="n">0</i>; round &lt; n; round++) {</span>
+<span>        <i class="t">bool</i> larger;</span>
+<span>        <i class="k">if</i> (blocked &amp;&amp; !A.empty() &amp;&amp; !D.empty()) {</span>
+<span>            ask(A, <i class="n">0</i>, D, D.size() - <i class="n">1</i>);                 <i class="c">// правило 1: края</i></span>
+<span>            blocked = false;</span>
+<span>            <i class="k">continue</i>;</span>
+<span>        }</span>
+<span>        <i class="k">if</i> (blocked || reserve) {                       <i class="c">// правило 3: внутри половины</i></span>
+<span>            <i class="k">if</i> (A.size() &gt;= C.size()) larger = ask(A, A.size() - <i class="n">1</i>, B, B.size() - <i class="n">1</i>);</span>
+<span>            <i class="k">else</i> larger = ask(C, <i class="n">0</i>, D, <i class="n">0</i>);</span>
+<span>            blocked = false;</span>
+<span>            <i class="k">if</i> (larger) blocked = true, reserve = false;</span>
+<span>        } <i class="k">else</i> {                                        <i class="c">// правило 2: середина, разность &gt;= K</i></span>
+<span>            <i class="t">int</i> i = min(B.size(), C.size()) - <i class="n">1</i>;</span>
+<span>            assert(C.back() - B[i] &gt;= K);</span>
+<span>            larger = ask(B, i, C, C.size() - <i class="n">1</i>);</span>
+<span>            <i class="k">if</i> (larger) blocked = true;</span>
+<span>            <i class="k">else</i> reserve = true;</span>
+<span>        }</span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">Bob</i>(<i class="t">int</i> n) {</span>
+<span>    <i class="t">int</i> half = (n % <i class="n">2</i> ? n : n - <i class="n">1</i>);     <i class="c">// граница между маленькими и большими</i></span>
+<span>    <i class="t">bool</i> takeLarger = true;             <i class="c">// чередуем только на парах из разных половин</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> round = <i class="n">0</i>; round &lt; n; round++) {</span>
+<span>        <i class="k">auto</i> [x, y] = AskAlice();</span>
+<span>        <i class="k">if</i> (x &gt; y) swap(x, y);</span>
+<span>        <i class="k">if</i> (x &lt;= half &amp;&amp; half &lt; y) {</span>
+<span>            AnswerToAlice(takeLarger ? y : x);</span>
+<span>            takeLarger = !takeLarger;</span>
+<span>        } <i class="k">else</i> {</span>
+<span>            AnswerToAlice(x);</span>
+<span>        }</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2026-1-b.html"><span>Предыдущая</span><b>B. Зафиксированный тур</b></a><a class="next" href="../../site/zhauty/2026-2-a.html"><span>Следующая: Жауты 2026, день 2</span><b>A. Жадный массив</b></a></div></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Зафиксированный тур — Жауты 2026, разбор</title>
+<meta name="description" content="Дано дерево, DFS перебирает соседей в порядке ввода. Вершина v удачная, если tin[v] = v. Для каждого корня нужно найти число удачных вершин, n ≤ 10⁵.">
+<meta property="og:title" content="B. Зафиксированный тур — Жауты 2026, разбор">
+<meta property="og:description" content="Дано дерево, DFS перебирает соседей в порядке ввода. Вершина v удачная, если tin[v] = v. Для каждого корня нужно найти число удачных вершин, n ≤ 10⁵.">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2026-1-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2026-1-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Зафиксированный тур</h1>
+<p><a href="../../#zhauty-2026">Жауты 2026</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%97%D0%B0%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%82%D1%83%D1%80/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2026-1-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2026-1-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%97%D0%B0%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%82%D1%83%D1%80/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="14.1"><time>0:14</time> Условие</button></li><li><button type="button" data-at="48.7"><time>0:48</time> Путь</button></li><li><button type="button" data-at="80.8"><time>1:20</time> Центроид</button></li><li><button type="button" data-at="106.2"><time>1:46</time> Up и down</button></li><li><button type="button" data-at="142.3"><time>2:22</time> Ключ</button></li><li><button type="button" data-at="164.5"><time>2:44</time> Проходы</button></li><li><button type="button" data-at="198.3"><time>3:18</time> Рекурсия</button></li><li><button type="button" data-at="222.2"><time>3:42</time> Код</button></li><li><button type="button" data-at="252.3"><time>4:12</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Дано дерево, DFS перебирает соседей в порядке ввода. Вершина <code>v</code> удачная, если <code>tin[v] = v</code>. Для каждого корня нужно найти число удачных вершин, n ≤ 10<sup>5</sup>.</p>
+<h3 id="vremya-vkhoda-kak-summa-vdol-puti">Время входа как сумма вдоль пути</h3>
+<p>Возьмём корень <code>r</code> и вершину <code>v</code>. DFS идёт по пути от <code>r</code> к <code>v</code> и в каждой вершине пути сначала полностью обходит ветки, которые стоят в списке соседей раньше нужной. Поэтому</p>
+<p><code>tin_r(v)</code> = (число вершин на пути) + (сумма размеров веток, пройденных раньше).</p>
+<p>Ветка, из которой мы пришли, в сумму не входит. Размер ветки за ребром не зависит от корня: посчитаем его один раз для каждого ребра в обе стороны и сохраним префиксные суммы по спискам соседей.</p>
+<h3 id="tsentroid">Центроид</h3>
+<p>Пар <code>(r, v)</code> слишком много, поэтому берём центроид <code>c</code> и рассматриваем пары, путь между которыми проходит через <code>c</code>. Остальные пары лежат внутри частей, для них повторяем то же самое.</p>
+<ul>
+<li><code>up(r)</code> — момент, когда обход из <code>r</code> приходит в <code>c</code>.</li>
+<li><code>down(v)</code> — сколько ещё пройдёт от входа в <code>c</code> до входа в <code>v</code>, если начинать из <code>c</code>.</li>
+</ul>
+<p>Обе величины пересчитываются от вершины к соседу за O(1) через префиксные суммы.</p>
+<p>Если ветка корня <code>r</code> стоит в списке <code>c</code> раньше ветки <code>v</code>, то <code>down(v)</code> посчитал её лишний раз: мы из неё пришли и второй раз туда не зайдём. Обозначим через <code>s</code> размер ветки <code>r</code> в этом случае и 0 иначе:</p>
+<p><code>tin_r(v) = up(r) + down(v) − s</code></p>
+<h3 id="uslovie-udachi">Условие удачи</h3>
+<p><code>tin_r(v) = v</code> равносильно</p>
+<p><code>v − down(v) = up(r) − s</code></p>
+<p>Слева число, которое зависит только от <code>v</code> (ключ), справа только от <code>r</code> (запрос). Значит, нужен обычный массив счётчиков по ключам. Делаем два прохода по веткам <code>c</code>:</p>
+<ol>
+<li><strong>Слева направо.</strong> В массиве ключи более ранних веток и самого <code>c</code>. Для каждого корня ветки прибавляем <code>cnt[up(r)]</code>, потом добавляем ключи этой ветки.</li>
+<li><strong>Справа налево.</strong> В массиве ключи более поздних веток. Для каждого корня прибавляем <code>cnt[up(r) − s]</code>, потом добавляем ключи ветки.</li>
+</ol>
+<p>Сначала запрос, потом добавление, поэтому пары внутри одной ветки не считаются. Случай <code>r = c</code> обрабатывается отдельно. После проходов чистим только тронутые ячейки.</p>
+<h3 id="na-chto-obratit-vnimanie">На что обратить внимание</h3>
+<ul>
+<li>Размеры веток берутся из <strong>целого</strong> дерева, а не из текущей части: настоящий обход ходит по всему дереву.</li>
+<li>В коде <code>down(c) = 1</code>, поэтому ключ равен <code>v − down(v) + 1</code>.</li>
+<li>Глубина дерева бывает 10<sup>5</sup>, поэтому обходы сделаны без рекурсии.</li>
+</ul>
+<h3 id="slozhnost">Сложность</h3>
+<p>O(n log n): не больше 17 уровней, на каждом линейная работа. На n = 10<sup>5</sup> программа работает около 0,2 с. Решение сверено с простым обходом из каждого корня на 4000 случайных деревьев.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#vremya-vkhoda-kak-summa-vdol-puti">Время входа как сумма вдоль пути</a></li><li><a href="#tsentroid">Центроид</a></li><li><a href="#uslovie-udachi">Условие удачи</a></li><li><a href="#na-chto-obratit-vnimanie">На что обратить внимание</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> N = <i class="n">100005</i>;</span>
+<span><i class="t">int</i> n, sz[N], par[N], ans[N], cs[N], cp[N], up_[N], down_[N];</span>
+<span><i class="t">bool</i> removed_[N];</span>
+<span><i class="k">struct</i> Edge { <i class="t">int</i> to, back; };          <i class="c">// back — номер обратного ребра в списке соседа</i></span>
+<span>vector&lt;Edge&gt; g[N];</span>
+<span>vector&lt;<i class="t">int</i>&gt; <i class="k">pre</i>[N], sub[N];             <i class="c">// sub[u][i] — размер ветки i, pre[u][i] — сумма веток до i</i></span>
+<span><i class="t">int</i> cntBuf[<i class="n">2</i> * N];</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;n);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i + <i class="n">1</i> &lt; n; i++) {</span>
+<span>        <i class="t">int</i> u, v;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;u, &amp;v);</span>
+<span>        g[u].push_back({v, (<i class="t">int</i>)g[v].size()});</span>
+<span>        g[v].push_back({u, (<i class="t">int</i>)g[u].size() - <i class="n">1</i>});</span>
+<span>    }</span>
+<span>    <i class="c">// размеры веток во все стороны</i></span>
+<span>    vector&lt;<i class="t">int</i>&gt; order = {<i class="n">1</i>};</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)order.size(); i++)</span>
+<span>        <i class="k">for</i> (Edge e : g[order[i]])</span>
+<span>            <i class="k">if</i> (e.to != par[order[i]]) par[e.to] = order[i], order.push_back(e.to);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = n - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) sz[order[i]]++, sz[par[order[i]]] += sz[order[i]];</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u = <i class="n">1</i>; u &lt;= n; u++) {</span>
+<span>        <i class="t">int</i> s = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (Edge e : g[u]) {</span>
+<span>            <i class="t">int</i> b = (e.to == par[u]) ? n - sz[u] : sz[e.to];</span>
+<span>            <i class="k">pre</i>[u].push_back(s);</span>
+<span>            sub[u].push_back(b);</span>
+<span>            s += b;</span>
+<span>        }</span>
+<span>    }</span>
+<span>    <i class="t">int</i>* cnt = cntBuf + N;</span>
+<span>    vector&lt;<i class="t">int</i>&gt; stackC = {<i class="n">1</i>};</span>
+<span>    <i class="k">while</i> (!stackC.empty()) {</span>
+<span>        <i class="c">// центроид</i></span>
+<span>        vector&lt;<i class="t">int</i>&gt; comp = {stackC.back()};</span>
+<span>        stackC.pop_back();</span>
+<span>        cp[comp[<i class="n">0</i>]] = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)comp.size(); i++) {</span>
+<span>            cs[comp[i]] = <i class="n">1</i>;</span>
+<span>            <i class="k">for</i> (Edge e : g[comp[i]])</span>
+<span>                <i class="k">if</i> (e.to != cp[comp[i]] &amp;&amp; !removed_[e.to]) cp[e.to] = comp[i], comp.push_back(e.to);</span>
+<span>        }</span>
+<span>        <i class="t">int</i> total = comp.size(), c = comp[<i class="n">0</i>];</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = total - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) {</span>
+<span>            <i class="t">int</i> u = comp[i];</span>
+<span>            <i class="k">if</i> (<i class="n">2</i> * cs[u] &gt;= total) { c = u; <i class="k">break</i>; }</span>
+<span>            cs[cp[u]] += cs[u];</span>
+<span>        }</span>
+<span>        <i class="c">// up_[r] — момент, когда обход из r приходит в c; down_[v] — момент входа в v при корне c</i></span>
+<span>        <i class="k">struct</i> Node { <i class="t">int</i> v, from; };   <i class="c">// from — номер ребра к c-стороне в списке v</i></span>
+<span>        vector&lt;vector&lt;<i class="t">int</i>&gt;&gt; br(g[c].size());</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)g[c].size(); i++) {</span>
+<span>            Edge e = g[c][i];</span>
+<span>            <i class="k">if</i> (removed_[e.to]) <i class="k">continue</i>;</span>
+<span>            vector&lt;Node&gt; q = {{e.to, e.back}};</span>
+<span>            up_[e.to] = <i class="n">2</i> + <i class="k">pre</i>[e.to][e.back];</span>
+<span>            down_[e.to] = <i class="n">2</i> + <i class="k">pre</i>[c][i];</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> h = <i class="n">0</i>; h &lt; (<i class="t">int</i>)q.size(); h++) {</span>
+<span>                <i class="k">auto</i> [v, f] = q[h];</span>
+<span>                br[i].push_back(v);</span>
+<span>                <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; (<i class="t">int</i>)g[v].size(); j++) {</span>
+<span>                    <i class="k">if</i> (j == f || removed_[g[v][j].to]) <i class="k">continue</i>;</span>
+<span>                    <i class="t">int</i> w = g[v][j].to, b = g[v][j].back;</span>
+<span>                    up_[w] = up_[v] + <i class="n">1</i> + <i class="k">pre</i>[w][b] - (j &lt; f ? sub[v][j] : <i class="n">0</i>);</span>
+<span>                    down_[w] = down_[v] + <i class="n">1</i> + <i class="k">pre</i>[v][j] - (f &lt; j ? sub[v][f] : <i class="n">0</i>);</span>
+<span>                    q.push_back({w, b});</span>
+<span>                }</span>
+<span>            }</span>
+<span>        }</span>
+<span>        <i class="c">// корень c</i></span>
+<span>        ans[c] += (c == <i class="n">1</i>);</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i>&amp; b : br) <i class="k">for</i> (<i class="t">int</i> v : b) ans[c] += (down_[v] == v);</span>
+<span>        <i class="c">// ветка v раньше ветки r</i></span>
+<span>        cnt[c]++;</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i>&amp; b : br) {</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> r : b) ans[r] += cnt[up_[r]];</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> v : b) cnt[v - down_[v] + <i class="n">1</i>]++;</span>
+<span>        }</span>
+<span>        cnt[c]--;</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i>&amp; b : br) <i class="k">for</i> (<i class="t">int</i> v : b) cnt[v - down_[v] + <i class="n">1</i>]--;</span>
+<span>        <i class="c">// ветка v позже ветки r</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = (<i class="t">int</i>)br.size() - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) {</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> r : br[i]) ans[r] += cnt[up_[r] - sub[c][i]];</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> v : br[i]) cnt[v - down_[v] + <i class="n">1</i>]++;</span>
+<span>        }</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i>&amp; b : br) <i class="k">for</i> (<i class="t">int</i> v : b) cnt[v - down_[v] + <i class="n">1</i>]--;</span>
+<span>        removed_[c] = true;</span>
+<span>        <i class="k">for</i> (Edge e : g[c]) <i class="k">if</i> (!removed_[e.to]) stackC.push_back(e.to);</span>
+<span>    }</span>
+<span>    <i class="c">// v = r: удачен только корень 1</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> r = <i class="n">1</i>; r &lt;= n; r++) printf(<i class="s">&quot;</i><i class="s">%d </i><i class="s">&quot;</i>, ans[r]);</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2026-1-a.html"><span>Предыдущая</span><b>A. Маленький Эфнеш и Монитор</b></a><a class="next" href="../../site/zhauty/2026-1-c.html"><span>Следующая</span><b>C. Игра</b></a></div></nav>
+</main>
+</body>
+</html>

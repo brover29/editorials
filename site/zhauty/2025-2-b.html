@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Горные туристы — Жауты 2025, разбор</title>
+<meta name="description" content="Гора — это дерево из n ≤ 3·10⁵ вершин, пик — его корень, вершина 1. На горе m групп туристов, и сначала в каждой вершине стоят туристы только одной группы. Событие v: все туристы ниже вершины v…">
+<meta property="og:title" content="B. Горные туристы — Жауты 2025, разбор">
+<meta property="og:description" content="Гора — это дерево из n ≤ 3·10⁵ вершин, пик — его корень, вершина 1. На горе m групп туристов, и сначала в каждой вершине стоят туристы только одной группы. Событие v: все туристы ниже вершины v…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2025-2-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2025-2-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Горные туристы</h1>
+<p><a href="../../#zhauty-2025">Жауты 2025</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B5%20%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2025-2-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2025-2-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%93%D0%BE%D1%80%D0%BD%D1%8B%D0%B5%20%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="9.9"><time>0:09</time> Условие</button></li><li><button type="button" data-at="39.6"><time>0:39</time> Фишки</button></li><li><button type="button" data-at="59.0"><time>0:59</time> Встречи</button></li><li><button type="button" data-at="86.5"><time>1:26</time> Номера</button></li><li><button type="button" data-at="105.3"><time>1:45</time> Кто вышел</button></li><li><button type="button" data-at="128.1"><time>2:08</time> Отрезки</button></li><li><button type="button" data-at="149.8"><time>2:29</time> Событие</button></li><li><button type="button" data-at="166.7"><time>2:46</time> Код</button></li><li><button type="button" data-at="180.8"><time>3:00</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Гора — это дерево из n ≤ 3·10<sup>5</sup> вершин, пик — его корень, вершина 1. На горе m групп туристов, и сначала в каждой вершине стоят туристы только одной группы. Событие <code>v</code>: все туристы ниже вершины <code>v</code> поднимаются на одно ребро, а те, кто стоит в самой <code>v</code>, остаются на месте. Если туристы разных групп встретились в одной вершине, группы объединяются. После каждого из q ≤ 3·10<sup>5</sup> событий нужно вывести количество групп.</p>
+<p><strong>Пример.</strong> Родители вершин 2…7 — это 1 1 1 4 4 6, группы стоят в вершинах {3}, {5} и {6, 7}. После события 6 турист из вершины 7 поднимается в вершину 6, групп по-прежнему три. После события 1 туристы из вершин 5 и 6 встречаются в вершине 4, и групп становится две.</p>
+<h3 id="fishki-vmesto-turistov">Фишки вместо туристов</h3>
+<p>Все, кто стоит в одной вершине, дальше двигаются вместе. Поэтому на вершину хватит одной фишки. Поставим фишку в каждую вершину, даже если там никого нет: у такой фишки просто нет группы.</p>
+<p>Когда фишки встречаются, оставляем одну. Если обе с группами и группы разные, объединяем их в системе непересекающихся множеств, и ответ уменьшается на один. Если у оставшейся группы не было, она берёт группу исчезнувшей.</p>
+<h3 id="chto-menyaetsya-za-odno-sobytie">Что меняется за одно событие</h3>
+<p>Вершину, в которой стоит фишка, назовём занятой. Занятые вершины всегда образуют связный кусок дерева с корнем в пике, и в каждой стоит ровно одна фишка. Событие <code>v</code> меняет только то, что ниже <code>v</code>:</p>
+<ul>
+<li>в развилку (вершину, у которой заняты хотя бы два ребёнка) приходят сразу несколько фишек;</li>
+<li>в самой <code>v</code> уже стоит своя фишка, к ней приходят фишки детей;</li>
+<li>листья ниже <code>v</code> пустеют, и туда больше никто не придёт. Удаляем их навсегда.</li>
+</ul>
+<p>В остальных местах фишки просто сдвигаются. В каждой развилке пропадает хотя бы одна фишка, а каждый лист удаляется один раз. Значит, и встреч, и удалений за все события не больше n.</p>
+<p>Листья и развилки храним в двух множествах по порядку обхода дерева. Тогда всё, что ниже <code>v</code>, лежит в множестве подряд.</p>
+<h3 id="kakaya-fishka-stoit-v-vershine">Какая фишка стоит в вершине</h3>
+<p>Пронумеруем вершины в порядке обхода в глубину. Поддерево вершины <code>v</code> — это отрезок номеров <code>[L, R]</code>. Номер фишки — это номер вершины, где она стояла в начале. Для каждой фишки храним её текущую глубину.</p>
+<p><strong>Правило.</strong> Когда фишки встречаются, остаётся фишка с наименьшим номером.</p>
+<p><strong>Что оно даёт.</strong> Возьмём фишки с номерами из <code>[L, R]</code>, которые ещё не исчезли. Те, что уже вышли из поддерева <code>v</code>, стоят в начале отрезка. Первая после них — это фишка, которая сейчас стоит в <code>v</code>. Все остальные ниже <code>v</code>.</p>
+<p><strong>Почему.</strong> Из поддерева можно выйти только через <code>v</code>. Поэтому достаточно проверить, что в <code>v</code> всегда стоит самая левая из оставшихся в поддереве фишек.</p>
+<ul>
+<li>В начале это так: у вершины <code>v</code> наименьший номер в её поддереве.</li>
+<li>Когда фишка уходит из <code>v</code>, туда приходят фишки детей. Каждая из них самая левая в поддереве своего ребёнка, а из пришедших мы оставляем самую левую. Значит, она левее всех.</li>
+<li>Когда событие происходит в самой <code>v</code>, фишка стоит на месте, и она уже была самой левой.</li>
+</ul>
+<p>Отсюда две операции:</p>
+<ul>
+<li><strong>Кто стоит в <code>v</code>?</strong> Первая фишка с номером не меньше <code>L</code> и глубиной не меньше глубины <code>v</code>.</li>
+<li><strong>Поднять всех ниже <code>v</code>.</strong> Это конец отрезка: от первой фишки, которая глубже <code>v</code>, до <code>R</code>. Вычитаем на нём единицу.</li>
+</ul>
+<p>Обе операции делает дерево отрезков с максимумом и прибавлением на отрезке. У исчезнувших фишек глубина равна минус бесконечности, и они ничему не мешают.</p>
+<h3 id="sobytie-tselikom">Событие целиком</h3>
+<ol>
+<li>Если у <code>v</code> нет занятых детей, ничего не меняется.</li>
+<li>В каждой развилке ниже <code>v</code> находим фишки всех занятых детей и склеиваем их в самую левую. Это можно сделать ещё до подъёма.</li>
+<li>Фишка в самой <code>v</code> забирает фишки своих детей.</li>
+<li>Вычитаем единицу из глубины всех, кто остался ниже <code>v</code>.</li>
+<li>Удаляем листья ниже <code>v</code>. Если у предка остался один занятый ребёнок, он больше не развилка. Если ни одного, он сам становится листом, но в этом событии его уже не трогаем.</li>
+</ol>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>n, q, Σk ≤ 1000.</strong> Двигаем всех по одному, O(nq).</li>
+<li><strong>Полное двоичное дерево.</strong> Можно каждый раз обходить всё занятое поддерево <code>v</code>. Под каждой его вершиной есть лист, который сейчас удалится, а глубина не больше log n. Всего O(n log n).</li>
+<li><strong>Цепочка.</strong> Событие убирает одну фишку, а остальные ниже сдвигаются. В вершине <code>v</code> всегда стоит <code>v</code>-я из оставшихся фишек, её находит дерево отрезков.</li>
+<li><strong>Все события в пике.</strong> После <code>k</code> событий в каждой вершине глубины <code>h</code>, кроме пика, стоит фишка, которая начинала на глубине <code>h + k</code>. Остаётся только склеивать фишки в развилках.</li>
+<li><strong>n, q, Σk ≤ 10<sup>5</sup>.</strong> Проходят решения с лишним логарифмом или с корнем.</li>
+<li><strong>Без ограничений.</strong> Правило самой левой фишки.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O((n + q) log n) времени и O(n) памяти. Деревья из 300 000 вершин с 300 000 событий считаются не дольше 0,6 секунды.</p>
+<p>Решение сошлось с прямым моделированием на 8000 маленьких деревьев.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#fishki-vmesto-turistov">Фишки вместо туристов</a></li><li><a href="#chto-menyaetsya-za-odno-sobytie">Что меняется за одно событие</a></li><li><a href="#kakaya-fishka-stoit-v-vershine">Какая фишка стоит в вершине</a></li><li><a href="#sobytie-tselikom">Событие целиком</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> N = <i class="n">300005</i>, GONE = <i class="n">-1e9</i>;</span>
+<span><i class="t">int</i> n, h[N], L[N], R[N], par[N], sz[N];</span>
+<span>vector&lt;<i class="t">int</i>&gt; kids[N];                    <i class="c">// дети, в которых сейчас кто-то стоит</i></span>
+<span><i class="t">int</i> place[N];                           <i class="c">// место вершины в списке у предка</i></span>
+<span></span>
+<span><i class="c">// Фишка — это турист с номером L[v] своей начальной вершины v.</i></span>
+<span><i class="c">// Дерево отрезков хранит текущую глубину каждой фишки, у удалённых — GONE.</i></span>
+<span><i class="t">int</i> mx[<i class="n">1</i> &lt;&lt; <i class="n">20</i>], add_[<i class="n">1</i> &lt;&lt; <i class="n">20</i>], start_[N];</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">build</i>(<i class="t">int</i> t, <i class="t">int</i> l, <i class="t">int</i> r) {</span>
+<span>    <i class="k">if</i> (l == r) { mx[t] = start_[l]; <i class="k">return</i>; }</span>
+<span>    <i class="t">int</i> m = (l + r) / <i class="n">2</i>;</span>
+<span>    build(<i class="n">2</i> * t, l, m), build(<i class="n">2</i> * t + <i class="n">1</i>, m + <i class="n">1</i>, r);</span>
+<span>    mx[t] = max(mx[<i class="n">2</i> * t], mx[<i class="n">2</i> * t + <i class="n">1</i>]);</span>
+<span>}</span>
+<span><i class="t">void</i> <i class="f">push</i>(<i class="t">int</i> t) {</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> s : {<i class="n">2</i> * t, <i class="n">2</i> * t + <i class="n">1</i>}) mx[s] += add_[t], add_[s] += add_[t];</span>
+<span>    add_[t] = <i class="n">0</i>;</span>
+<span>}</span>
+<span><i class="t">void</i> <i class="f">add</i>(<i class="t">int</i> t, <i class="t">int</i> l, <i class="t">int</i> r, <i class="t">int</i> a, <i class="t">int</i> b, <i class="t">int</i> x) {    <i class="c">// прибавить x на [a, b]</i></span>
+<span>    <i class="k">if</i> (b &lt; l || r &lt; a) <i class="k">return</i>;</span>
+<span>    <i class="k">if</i> (a &lt;= l &amp;&amp; r &lt;= b) { mx[t] += x, add_[t] += x; <i class="k">return</i>; }</span>
+<span>    push(t);</span>
+<span>    <i class="t">int</i> m = (l + r) / <i class="n">2</i>;</span>
+<span>    add(<i class="n">2</i> * t, l, m, a, b, x), add(<i class="n">2</i> * t + <i class="n">1</i>, m + <i class="n">1</i>, r, a, b, x);</span>
+<span>    mx[t] = max(mx[<i class="n">2</i> * t], mx[<i class="n">2</i> * t + <i class="n">1</i>]);</span>
+<span>}</span>
+<span><i class="t">int</i> <i class="f">first</i>(<i class="t">int</i> t, <i class="t">int</i> l, <i class="t">int</i> r, <i class="t">int</i> a, <i class="t">int</i> x) {          <i class="c">// первая фишка с номером &gt;= a и глубиной &gt;= x</i></span>
+<span>    <i class="k">if</i> (r &lt; a || mx[t] &lt; x) <i class="k">return</i> <i class="n">-1</i>;</span>
+<span>    <i class="k">if</i> (l == r) <i class="k">return</i> l;</span>
+<span>    push(t);</span>
+<span>    <i class="t">int</i> m = (l + r) / <i class="n">2</i>, i = first(<i class="n">2</i> * t, l, m, a, x);</span>
+<span>    <i class="k">return</i> i != <i class="n">-1</i> ? i : first(<i class="n">2</i> * t + <i class="n">1</i>, m + <i class="n">1</i>, r, a, x);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> group_[N], boss[N], groups;                         <i class="c">// группа фишки и СНМ групп</i></span>
+<span><i class="t">int</i> <i class="f">leader</i>(<i class="t">int</i> x) { <i class="k">return</i> boss[x] == x ? x : boss[x] = leader(boss[x]); }</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">join</i>(<i class="t">int</i> keep, <i class="t">int</i> gone) {                         <i class="c">// фишки встретились, gone исчезает</i></span>
+<span>    <i class="t">int</i> a = group_[keep], b = group_[gone];</span>
+<span>    <i class="k">if</i> (!a) group_[keep] = b;</span>
+<span>    <i class="k">else</i> <i class="k">if</i> (b &amp;&amp; leader(a) != leader(b)) boss[leader(b)] = leader(a), groups--;</span>
+<span>    add(<i class="n">1</i>, <i class="n">0</i>, n - <i class="n">1</i>, gone, gone, GONE);</span>
+<span>}</span>
+<span><i class="t">int</i> <i class="f">standing</i>(<i class="t">int</i> v) { <i class="k">return</i> first(<i class="n">1</i>, <i class="n">0</i>, n - <i class="n">1</i>, L[v], h[v]); }  <i class="c">// кто сейчас стоит в v</i></span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;n);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">2</i>; v &lt;= n; v++) {</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;par[v]);</span>
+<span>        h[v] = h[par[v]] + <i class="n">1</i>;</span>
+<span>        place[v] = kids[par[v]].size();</span>
+<span>        kids[par[v]].push_back(v);</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = n; v &gt;= <i class="n">1</i>; v--) sz[v]++, sz[par[v]] += sz[v];</span>
+<span>    vector&lt;<i class="t">int</i>&gt; next_(n + <i class="n">1</i>, <i class="n">0</i>), at(n);                 <i class="c">// порядок обхода без рекурсии</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) {</span>
+<span>        L[v] = (v == <i class="n">1</i>) ? <i class="n">0</i> : next_[par[v]];</span>
+<span>        R[v] = L[v] + sz[v] - <i class="n">1</i>;</span>
+<span>        next_[v] = L[v] + <i class="n">1</i>;</span>
+<span>        <i class="k">if</i> (v &gt; <i class="n">1</i>) next_[par[v]] += sz[v];</span>
+<span>        at[L[v]] = v;</span>
+<span>        start_[L[v]] = h[v];</span>
+<span>    }</span>
+<span>    build(<i class="n">1</i>, <i class="n">0</i>, n - <i class="n">1</i>);</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;groups);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> g = <i class="n">1</i>, k, v; g &lt;= groups; g++) {</span>
+<span>        boss[g] = g;</span>
+<span>        <i class="k">for</i> (scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;k); k--;) scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;v), group_[L[v]] = g;</span>
+<span>    }</span>
+<span>    set&lt;<i class="t">int</i>&gt; leaves, forks;                             <i class="c">// листья и развилки занятой части, по номеру L</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) {</span>
+<span>        <i class="k">if</i> (kids[v].empty()) leaves.insert(L[v]);</span>
+<span>        <i class="k">if</i> (kids[v].size() &gt;= <i class="n">2</i>) forks.insert(L[v]);</span>
+<span>    }</span>
+<span></span>
+<span>    <i class="t">int</i> q;</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;q);</span>
+<span>    <i class="k">while</i> (q--) {</span>
+<span>        <i class="t">int</i> v;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;v);</span>
+<span>        <i class="k">if</i> (!kids[v].empty()) {</span>
+<span>            <i class="c">// ниже v: в развилке встречаются фишки из всех её детей</i></span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> it = forks.upper_bound(L[v]); it != forks.end() &amp;&amp; *it &lt;= R[v]; ++it) {</span>
+<span>                vector&lt;<i class="t">int</i>&gt; t;</span>
+<span>                <i class="k">for</i> (<i class="t">int</i> c : kids[at[*it]]) t.push_back(standing(c));</span>
+<span>                swap(t[<i class="n">0</i>], *min_element(t.begin(), t.end()));       <i class="c">// остаётся самая левая</i></span>
+<span>                <i class="k">for</i> (<i class="t">size_t</i> i = <i class="n">1</i>; i &lt; t.size(); i++) join(t[<i class="n">0</i>], t[i]);</span>
+<span>            }</span>
+<span>            <i class="c">// в самой v фишка стоит на месте, к ней приходят фишки детей</i></span>
+<span>            <i class="t">int</i> me = standing(v);</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> c : kids[v]) join(me, standing(c));</span>
+<span>            <i class="c">// остальные фишки ниже v поднимаются: это конец отрезка [L, R]</i></span>
+<span>            <i class="t">int</i> i = first(<i class="n">1</i>, <i class="n">0</i>, n - <i class="n">1</i>, L[v], h[v] + <i class="n">1</i>);</span>
+<span>            <i class="k">if</i> (i != <i class="n">-1</i> &amp;&amp; i &lt;= R[v]) add(<i class="n">1</i>, <i class="n">0</i>, n - <i class="n">1</i>, i, R[v], <i class="n">-1</i>);</span>
+<span>            <i class="c">// листья ниже v опустели</i></span>
+<span>            vector&lt;<i class="t">int</i>&gt; gone(leaves.upper_bound(L[v]), leaves.upper_bound(R[v]));</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> l : gone) {</span>
+<span>                <i class="t">int</i> u = at[l], p = par[u], last = kids[p].back();</span>
+<span>                leaves.erase(l);</span>
+<span>                kids[p][place[u]] = last, place[last] = place[u];</span>
+<span>                kids[p].pop_back();</span>
+<span>                <i class="k">if</i> (kids[p].size() == <i class="n">1</i>) forks.erase(L[p]);</span>
+<span>                <i class="k">if</i> (kids[p].empty()) leaves.insert(L[p]);</span>
+<span>            }</span>
+<span>        }</span>
+<span>        printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, groups);</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2025-2-a.html"><span>Предыдущая</span><b>A. Страусы</b></a><a class="next" href="../../site/zhauty/2025-2-c.html"><span>Следующая</span><b>C. Приближение</b></a></div></nav>
+</main>
+</body>
+</html>

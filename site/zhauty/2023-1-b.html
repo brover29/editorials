@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Два дерева — Жауты 2023, разбор</title>
+<meta name="description" content="Даны два дерева на одних и тех же n ≤ 5·10⁵ вершинах. Выберем корень v, один на оба дерева. Разность — это сколько вершин x, у которых поддерево в первом дереве больше, чем во втором. Нужно найти…">
+<meta property="og:title" content="B. Два дерева — Жауты 2023, разбор">
+<meta property="og:description" content="Даны два дерева на одних и тех же n ≤ 5·10⁵ вершинах. Выберем корень v, один на оба дерева. Разность — это сколько вершин x, у которых поддерево в первом дереве больше, чем во втором. Нужно найти…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2023-1-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2023-1-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Два дерева</h1>
+<p><a href="../../#zhauty-2023">Жауты 2023</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%94%D0%B2%D0%B0%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2023-1-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2023-1-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%94%D0%B2%D0%B0%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="32.3"><time>0:32</time> Простая идея</button></li><li><button type="button" data-at="50.4"><time>0:50</time> Кусок с корнем</button></li><li><button type="button" data-at="67.8"><time>1:07</time> Прогулка корня</button></li><li><button type="button" data-at="84.9"><time>1:24</time> Второе дерево</button></li><li><button type="button" data-at="118.7"><time>1:58</time> Ответ</button></li><li><button type="button" data-at="145.1"><time>2:25</time> Код</button></li><li><button type="button" data-at="164.1"><time>2:44</time> Мораль</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Даны два дерева на одних и тех же n ≤ 5·10<sup>5</sup> вершинах. Выберем корень v, один на оба дерева. Разность — это сколько вершин x, у которых поддерево в первом дереве больше, чем во втором. Нужно найти разность для каждого корня v.</p>
+<p><strong>Пример.</strong> Первое дерево 1–⁠2–⁠3, второе 1–⁠3–⁠2. Для корня 1 размеры поддеревьев в первом дереве 3, 2, 1, во втором 3, 1, 2. Больше только у вершины 2, поэтому разность 1. Для корней 1, 2, 3 ответы 1, 0, 1.</p>
+<h3 id="kusok-s-kornem">Кусок с корнем</h3>
+<p>Уберём вершину x. Дерево распадётся на куски, и корень лежит в одном из них. Поддерево x — это всё, кроме этого куска:</p>
+<p><code>поддерево(x) = n − кусок(x)</code>.</p>
+<p>Значит, поддерево больше, когда кусок меньше. Для корня v считаем вершины x ≠ v, у которых <strong>кусок с корнем в первом дереве меньше, чем во втором</strong>. Для самого корня оба поддерева равны n, он не подходит никогда.</p>
+<h3 id="koren-gulyaet-po-pervomu-derevu">Корень гуляет по первому дереву</h3>
+<p>Обойдём первое дерево в глубину и будем вести корень за собой. За один шаг он переходит из вершины в соседнюю.</p>
+<p>Для всех вершин, кроме этих двух, старый и новый корень лежат в одном куске: их соединяет ребро. Поэтому <strong>кусок в первом дереве меняется только у двух вершин</strong>. За весь обход таких изменений O(n).</p>
+<ul>
+<li>Спускаемся из v в сына u: кусок v теперь равен размеру поддерева u.</li>
+<li>Уходим из v вверх: кусок v равен n минус размер поддерева v.</li>
+</ul>
+<p>Размеры здесь считаются в первом дереве, подвешенном за вершину 1.</p>
+<h3 id="tri-sluchaya-vo-vtorom-dereve">Три случая во втором дереве</h3>
+<p>Подвесим второе дерево за вершину 1 и разрежем на тяжёлые пути: у каждой вершины тяжёлым будет сын с самым большим поддеревом. Пусть <code>b</code> — размеры поддеревьев. Для вершины x кусок с корнем во втором дереве бывает таким:</p>
+<ol>
+<li>корень снаружи поддерева x — кусок <code>n − b[x]</code>;</li>
+<li>корень под тяжёлым сыном h — кусок <code>b[h]</code>;</li>
+<li>корень под лёгким сыном c — кусок <code>b[c]</code>.</li>
+</ol>
+<p>В первых двух случаях размер известен заранее. Поэтому у каждой вершины храним два ответа:</p>
+<ul>
+<li><code>out[x]</code> — подходит ли x, если корень снаружи;</li>
+<li><code>in[x]</code> — подходит ли x, если корень под тяжёлым сыном.</li>
+</ul>
+<p>Они меняются, только когда меняется кусок x в первом дереве.</p>
+<h3 id="otvet-dlya-kornya-v">Ответ для корня v</h3>
+<p>Сначала возьмём сумму <code>out</code> по всем вершинам, как будто корень снаружи для каждой. Это неверно только для вершин на пути от v вверх. Поднимаемся по этому пути.</p>
+<ul>
+<li>Тяжёлый путь проходим целиком от места, где на него попали, до его начала. Для вершин выше этого места корень под тяжёлым сыном, поэтому прибавляем сумму <code>in − out</code>. Вершины одного тяжёлого пути пронумерованы подряд, поэтому эту сумму даёт дерево Фенвика.</li>
+<li>В вершине, где попали на путь, корень под лёгким сыном c. Вычитаем <code>out[x]</code> и сравниваем кусок x в первом дереве с <code>b[c]</code>.</li>
+<li>У самой вершины v просто вычитаем <code>out[v]</code>.</li>
+</ul>
+<p>Лёгких рёбер на пути не больше log n: при подъёме по каждому из них поддерево вырастает хотя бы вдвое.</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<p>Первое дерево 1–⁠2–⁠3, второе 1–⁠3–⁠2.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Корень</th>
+<th>Вершина</th>
+<th>Кусок в первом</th>
+<th>Кусок во втором</th>
+<th>Подходит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>да</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>да</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>n ≤ 2000.</strong> Для каждого корня считаем размеры поддеревьев заново, O(n<sup>2</sup>).</li>
+<li><strong>n ≤ 100 000.</strong> То же решение с запасом: вместо дерева Фенвика подойдёт дерево отрезков или корневая декомпозиция.</li>
+<li><strong>У каждой вершины не больше двух соседей.</strong> Оба дерева — цепочки. Без x остаётся два куска в каждой, поэтому для каждого x подходящие корни образуют прямоугольники на плоскости (место в первой цепочке, место во второй).</li>
+<li><strong>Полные двоичные деревья.</strong> Путь от v вверх во втором дереве короткий, его можно пройти по одной вершине без тяжёлых путей.</li>
+<li><strong>Без ограничений.</strong> Тяжёлые пути.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O(n log<sup>2</sup> n) в худшем случае, на деле быстрее. При n = 500 000 решение работает около секунды при ограничении 4 секунды.</p>
+<p>Обходы в коде рекурсивные, глубина доходит до n. Чтобы запустить программу у себя на длинной цепочке, может понадобиться большой стек.</p>
+<p>Решение сошлось с прямым подсчётом на 1350 парах случайных деревьев, это больше 10 тысяч корней.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#kusok-s-kornem">Кусок с корнем</a></li><li><a href="#koren-gulyaet-po-pervomu-derevu">Корень гуляет по первому дереву</a></li><li><a href="#tri-sluchaya-vo-vtorom-dereve">Три случая во втором дереве</a></li><li><a href="#otvet-dlya-kornya-v">Ответ для корня v</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> N = <i class="n">500005</i>;</span>
+<span><i class="t">int</i> n;</span>
+<span>vector&lt;<i class="t">int</i>&gt; g1[N], g2[N];                <i class="c">// первое и второе дерево</i></span>
+<span><i class="t">int</i> a[N], b[N];                          <i class="c">// размеры поддеревьев, если корень в вершине 1</i></span>
+<span><i class="t">int</i> p[N], heavy[N], head[N], pos[N], timer;      <i class="c">// второе дерево: предок, тяжёлый сын, начало пути, номер</i></span>
+<span><i class="t">int</i> piece[N];                            <i class="c">// кусок первого дерева без x, в котором лежит корень</i></span>
+<span><i class="t">int</i> out[N], in[N], all;                  <i class="c">// подходит ли x: корень снаружи, корень под тяжёлым сыном</i></span>
+<span><i class="t">int</i> t[N], ans[N];</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">dfs1</i>(<i class="t">int</i> v, <i class="t">int</i> par) {</span>
+<span>    a[v] = <i class="n">1</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g1[v])</span>
+<span>        <i class="k">if</i> (u != par) {</span>
+<span>            dfs1(u, v);</span>
+<span>            a[v] += a[u];</span>
+<span>        }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">dfs2</i>(<i class="t">int</i> v, <i class="t">int</i> par) {</span>
+<span>    p[v] = par;</span>
+<span>    b[v] = <i class="n">1</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g2[v])</span>
+<span>        <i class="k">if</i> (u != par) {</span>
+<span>            dfs2(u, v);</span>
+<span>            b[v] += b[u];</span>
+<span>            <i class="k">if</i> (b[u] &gt; b[heavy[v]]) heavy[v] = u;</span>
+<span>        }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">cut</i>(<i class="t">int</i> v, <i class="t">int</i> h) {                 <i class="c">// вершины одного тяжёлого пути получают номера подряд</i></span>
+<span>    head[v] = h;</span>
+<span>    pos[v] = ++timer;</span>
+<span>    <i class="k">if</i> (heavy[v]) cut(heavy[v], h);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g2[v])</span>
+<span>        <i class="k">if</i> (u != p[v] &amp;&amp; u != heavy[v]) cut(u, u);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">add</i>(<i class="t">int</i> i, <i class="t">int</i> d) {</span>
+<span>    <i class="k">for</i> (; i &lt;= n; i += i &amp; -i) t[i] += d;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">get</i>(<i class="t">int</i> i) {</span>
+<span>    <i class="t">int</i> s = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (; i &gt; <i class="n">0</i>; i -= i &amp; -i) s += t[i];</span>
+<span>    <i class="k">return</i> s;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">update</i>(<i class="t">int</i> x, <i class="t">int</i> size) {           <i class="c">// кусок с корнем в первом дереве стал размера size</i></span>
+<span>    piece[x] = size;</span>
+<span>    <i class="t">int</i> o = size &lt; n - b[x];             <i class="c">// корень снаружи</i></span>
+<span>    <i class="t">int</i> i = size &lt; b[heavy[x]];          <i class="c">// корень под тяжёлым сыном</i></span>
+<span>    <i class="k">if</i> (i - o != in[x] - out[x]) add(pos[x], (i - o) - (in[x] - out[x]));</span>
+<span>    all += o - out[x];</span>
+<span>    out[x] = o;</span>
+<span>    in[x] = i;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">count</i>(<i class="t">int</i> v) {                       <i class="c">// разность, если корень в вершине v</i></span>
+<span>    <i class="t">int</i> s = all;</span>
+<span>    <i class="t">int</i> x = v, last = <i class="n">0</i>;</span>
+<span>    <i class="k">while</i> (x) {</span>
+<span>        s += get(pos[x] - <i class="n">1</i>) - get(pos[head[x]] - <i class="n">1</i>);    <i class="c">// выше по тяжёлому пути</i></span>
+<span>        s -= out[x];</span>
+<span>        <i class="k">if</i> (last &amp;&amp; piece[x] &lt; b[last]) s++;             <i class="c">// корень под лёгким сыном last</i></span>
+<span>        last = head[x];</span>
+<span>        x = p[last];</span>
+<span>    }</span>
+<span>    <i class="k">return</i> s;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">walk</i>(<i class="t">int</i> v, <i class="t">int</i> par) {              <i class="c">// корень гуляет по первому дереву</i></span>
+<span>    ans[v] = count(v);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g1[v])</span>
+<span>        <i class="k">if</i> (u != par) {</span>
+<span>            update(v, a[u]);             <i class="c">// спускаемся в u</i></span>
+<span>            walk(u, v);</span>
+<span>        }</span>
+<span>    update(v, n - a[v]);                 <i class="c">// уходим вверх</i></span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    cin &gt;&gt; n;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt; n; i++) {</span>
+<span>        <i class="t">int</i> u, v;</span>
+<span>        cin &gt;&gt; u &gt;&gt; v;</span>
+<span>        g1[u].push_back(v);</span>
+<span>        g1[v].push_back(u);</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt; n; i++) {</span>
+<span>        <i class="t">int</i> u, v;</span>
+<span>        cin &gt;&gt; u &gt;&gt; v;</span>
+<span>        g2[u].push_back(v);</span>
+<span>        g2[v].push_back(u);</span>
+<span>    }</span>
+<span>    dfs1(<i class="n">1</i>, <i class="n">0</i>);</span>
+<span>    dfs2(<i class="n">1</i>, <i class="n">0</i>);</span>
+<span>    cut(<i class="n">1</i>, <i class="n">1</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x = <i class="n">1</i>; x &lt;= n; x++) update(x, n - a[x]);</span>
+<span>    walk(<i class="n">1</i>, <i class="n">0</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) cout &lt;&lt; ans[v] &lt;&lt; <i class="s">&quot;</i> <i class="s">&quot;</i>;</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2023-1-a.html"><span>Предыдущая</span><b>A. Холм</b></a><a class="next" href="../../site/zhauty/2023-1-c.html"><span>Следующая</span><b>C. Гольф</b></a></div></nav>
+</main>
+</body>
+</html>

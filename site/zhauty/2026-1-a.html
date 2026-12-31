@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Маленький Эфнеш и Монитор — Жауты 2026, разбор</title>
+<meta name="description" content="Есть кнопки and v и or v. Для каждого запроса (x, y) нужно нажать их так, чтобы из x получилось y, или вывести -1. Кнопок до 2·10⁵, запросов до 10⁴, числа до 10⁵, то есть помещаются в 17 бит.">
+<meta property="og:title" content="A. Маленький Эфнеш и Монитор — Жауты 2026, разбор">
+<meta property="og:description" content="Есть кнопки and v и or v. Для каждого запроса (x, y) нужно нажать их так, чтобы из x получилось y, или вывести -1. Кнопок до 2·10⁵, запросов до 10⁴, числа до 10⁵, то есть помещаются в 17 бит.">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2026-1-a.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2026-1-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">A</span><div>
+<h1><span class="sr">A. </span>Маленький Эфнеш и Монитор</h1>
+<p><a href="../../#zhauty-2026">Жауты 2026</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%AD%D1%84%D0%BD%D0%B5%D1%88%20%D0%B8%20%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2026-1-a.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2026-1-a.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%AD%D1%84%D0%BD%D0%B5%D1%88%20%D0%B8%20%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="10.9"><time>0:10</time> Условие</button></li><li><button type="button" data-at="36.3"><time>0:36</time> Трафарет</button></li><li><button type="button" data-at="66.5"><time>1:06</time> С конца</button></li><li><button type="button" data-at="101.5"><time>1:41</time> Пример</button></li><li><button type="button" data-at="147.3"><time>2:27</time> Жадность</button></li><li><button type="button" data-at="177.5"><time>2:57</time> Время</button></li><li><button type="button" data-at="190.5"><time>3:10</time> Таблица</button></li><li><button type="button" data-at="219.6"><time>3:39</time> Подмаски</button></li><li><button type="button" data-at="251.9"><time>4:11</time> Код</button></li><li><button type="button" data-at="281.1"><time>4:41</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Есть кнопки <code>and v</code> и <code>or v</code>. Для каждого запроса <code>(x, y)</code> нужно нажать их так, чтобы из <code>x</code> получилось <code>y</code>, или вывести <code>-1</code>. Кнопок до 2·10<sup>5</sup>, запросов до 10<sup>4</sup>, числа до 10<sup>5</sup>, то есть помещаются в 17 бит.</p>
+<h3 id="knopka-kak-trafaret">Кнопка как трафарет</h3>
+<ul>
+<li><code>or v</code> ставит 1 там, где в <code>v</code> стоит 1. Остальные биты не меняет.</li>
+<li><code>and v</code> ставит 0 там, где в <code>v</code> стоит 0. Остальные биты не меняет.</li>
+</ul>
+<p>Значит, у каждой кнопки есть набор битов <code>mask</code>, которые она перезаписывает: для <code>or</code> это <code>v</code>, для <code>and</code> это дополнение <code>v</code> до 17 бит. Что стояло в этих битах раньше, уже неважно.</p>
+<h3 id="idem-s-kontsa">Идём с конца</h3>
+<p>После последней кнопки никто ничего не исправит, поэтому всё, что она пишет, обязано совпадать с <code>y</code>. Зато биты из её <code>mask</code> становятся <strong>свободными</strong>: предыдущие кнопки могут их портить, последняя всё равно запишет правильные значения.</p>
+<p>Пусть <code>F</code> — множество свободных битов. Очередная кнопка (считая с конца) подходит, если вне <code>F</code> она пишет только верные биты:</p>
+<ul>
+<li><code>or</code>: <code>mask</code> лежит внутри <code>F ∪ {биты, где y = 1}</code>;</li>
+<li><code>and</code>: <code>mask</code> лежит внутри <code>F ∪ {биты, где y = 0}</code>.</li>
+</ul>
+<p>Берём любую подходящую кнопку, которая добавляет в <code>F</code> хотя бы один новый бит, и повторяем, пока такие есть.</p>
+<p><strong>Почему жадность верна.</strong> Множество <code>F</code> только растёт, поэтому подходившая кнопка остаётся подходящей. Если решение существует, пройдём по нему с конца: каждая его кнопка в свой момент подходит, значит, жадность тоже освободит все её биты.</p>
+<p>В конце остались биты, которые никто не трогал. Ответ существует тогда и только тогда, когда вне <code>F</code> числа <code>x</code> и <code>y</code> совпадают. Нажимаем найденные кнопки в обратном порядке. Каждая добавила новый бит, поэтому нажатий не больше 17.</p>
+<h4 id="primer">Пример</h4>
+<p><code>y = 22 = 10110<sub>2</sub></code>, кнопки <code>or 6</code>, <code>and 19</code>, <code>or 24</code>, <code>or 1</code>. Точка означает, что бит не меняется.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>кнопка</th>
+<th>что пишет</th>
+<th>подходит?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>or 6</code></td>
+<td><code>. . 1 1 .</code></td>
+<td>да, обе единицы верные; свободны биты 3 и 4 (слева)</td>
+</tr>
+<tr>
+<td><code>and 19</code></td>
+<td><code>. 0 0 . .</code></td>
+<td>да: ноль в бите 2 верный, а бит 3 свободен</td>
+</tr>
+<tr>
+<td><code>or 24</code></td>
+<td><code>1 1 . . .</code></td>
+<td>да: единица в бите 1 верная, а бит 2 уже свободен</td>
+</tr>
+<tr>
+<td><code>or 1</code></td>
+<td><code>. . . . 1</code></td>
+<td>нет: в бите 5 нужен ноль, и он не свободен</td>
+</tr>
+</tbody>
+</table></div>
+<p>Бит 5 никто не трогал, поэтому он должен совпадать у <code>x</code> и <code>y</code>. Для <code>x = 8 = 01000<sub>2</sub></code> он совпадает. Нажимаем в обратном порядке: 8 → <code>or 24</code> → 24 → <code>and 19</code> → 16 → <code>or 6</code> → 22.</p>
+<h3 id="bystryy-poisk-knopki">Быстрый поиск кнопки</h3>
+<p>Перебор всех кнопок на каждом шаге стоит O(17·n) на запрос. Этого хватает для подзадачи с q ≤ 10, но не для q = 10<sup>4</sup>.</p>
+<p>Заведём таблицу <code>need[t][S][b]</code>: номер любой кнопки типа <code>t</code>, у которой <code>mask ⊆ S</code> и бит <code>b</code> лежит в <code>mask</code> (0, если такой нет). Сначала каждая кнопка записывает себя в <code>S = mask</code>, затем динамика по подмаскам: для каждого бита <code>j</code> и каждого <code>S</code>, содержащего <code>j</code>, берём недостающие ответы из <code>S</code> без бита <code>j</code>.</p>
+<p>В запросе для каждого несвободного бита <code>b</code> смотрим в одну ячейку: ноль может поставить только <code>and</code>, единицу только <code>or</code>.</p>
+<h3 id="slozhnost">Сложность</h3>
+<ul>
+<li>Таблица: 2·17·17·2<sup>17</sup> ≈ 7,5·10<sup>7</sup> простых действий.</li>
+<li>Запрос: не больше 300 обращений к таблице.</li>
+</ul>
+<p>Решение сверено с полным перебором состояний на 1500 случайных наборах кнопок (18 000 запросов).</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#knopka-kak-trafaret">Кнопка как трафарет</a></li><li><a href="#idem-s-kontsa">Идём с конца</a></li><li><a href="#bystryy-poisk-knopki">Быстрый поиск кнопки</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> B = <i class="n">17</i>, FULL = (<i class="n">1</i> &lt;&lt; B) - <i class="n">1</i>;</span>
+<span><i class="c">// need[t][S][b] — кнопка типа t, которая меняет бит b и только биты из S (0 — такой нет)</i></span>
+<span><i class="t">int</i> need[<i class="n">2</i>][<i class="n">1</i> &lt;&lt; B][B];</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    <i class="t">int</i> n, q;</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;n, &amp;q);</span>
+<span>    vector&lt;<i class="t">int</i>&gt; type(n + <i class="n">1</i>), v(n + <i class="n">1</i>), mask(n + <i class="n">1</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) {</span>
+<span>        <i class="t">char</i> s[<i class="n">4</i>];</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%3s %d</i><i class="s">&quot;</i>, s, &amp;v[i]);</span>
+<span>        type[i] = (s[<i class="n">0</i>] == <i class="s">&#x27;</i><i class="s">o</i><i class="s">&#x27;</i>);                        <i class="c">// 0 — and, 1 — or</i></span>
+<span>        mask[i] = type[i] ? v[i] : FULL ^ v[i];         <i class="c">// трафарет кнопки</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> b = <i class="n">0</i>; b &lt; B; b++)</span>
+<span>            <i class="k">if</i> (mask[i] &gt;&gt; b &amp; <i class="n">1</i>) need[type[i]][mask[i]][b] = i;</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> t = <i class="n">0</i>; t &lt; <i class="n">2</i>; t++)                         <i class="c">// SOS: собираем по подмаскам</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; B; j++)</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> S = <i class="n">0</i>; S &lt;= FULL; S++)</span>
+<span>                <i class="k">if</i> (S &gt;&gt; j &amp; <i class="n">1</i>)</span>
+<span>                    <i class="k">for</i> (<i class="t">int</i> b = <i class="n">0</i>; b &lt; B; b++)</span>
+<span>                        <i class="k">if</i> (!need[t][S][b]) need[t][S][b] = need[t][S ^ (<i class="n">1</i> &lt;&lt; j)][b];</span>
+<span>    <i class="k">while</i> (q--) {</span>
+<span>        <i class="t">int</i> x, y;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;x, &amp;y);</span>
+<span>        <i class="t">int</i> F = <i class="n">0</i>;                                      <i class="c">// свободные биты</i></span>
+<span>        vector&lt;<i class="t">int</i>&gt; ops;                                <i class="c">// нажатия с конца</i></span>
+<span>        <i class="t">bool</i> found = true;</span>
+<span>        <i class="k">while</i> (found) {</span>
+<span>            found = false;</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> b = <i class="n">0</i>; b &lt; B; b++) {</span>
+<span>                <i class="k">if</i> (F &gt;&gt; b &amp; <i class="n">1</i>) <i class="k">continue</i>;</span>
+<span>                <i class="t">int</i> t = y &gt;&gt; b &amp; <i class="n">1</i>;                     <i class="c">// 0 ставит and, 1 ставит or</i></span>
+<span>                <i class="t">int</i> id = need[t][F | (t ? y : FULL ^ y)][b];</span>
+<span>                <i class="k">if</i> (id) {</span>
+<span>                    ops.push_back(id);</span>
+<span>                    F |= mask[id];</span>
+<span>                    found = true;</span>
+<span>                }</span>
+<span>            }</span>
+<span>        }</span>
+<span>        <i class="k">if</i> ((x ^ y) &amp; ~F) {</span>
+<span>            puts(<i class="s">&quot;</i><i class="s">-1</i><i class="s">&quot;</i>);</span>
+<span>            <i class="k">continue</i>;</span>
+<span>        }</span>
+<span>        printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, (<i class="t">int</i>)ops.size());</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = (<i class="t">int</i>)ops.size() - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--)</span>
+<span>            printf(<i class="s">&quot;</i><i class="s">%s %d</i><i class="s">\n</i><i class="s">&quot;</i>, type[ops[i]] ? <i class="s">&quot;</i><i class="s">or</i><i class="s">&quot;</i> : <i class="s">&quot;</i><i class="s">and</i><i class="s">&quot;</i>, v[ops[i]]);</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="next" href="../../site/zhauty/2026-1-b.html"><span>Следующая</span><b>B. Зафиксированный тур</b></a></div></nav>
+</main>
+</body>
+</html>

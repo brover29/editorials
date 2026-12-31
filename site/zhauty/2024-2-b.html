@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Конфеты — Жауты 2024, разбор</title>
+<meta name="description" content="В ряд лежат n ≤ 10⁶ конфет, у каждой свой вид. Дано q ≤ 10⁶ запросов: отрезок ряда нужно целиком раздать друзьям. Каждый друг получает несколько конфет подряд, и у всех друзей должны быть одни и…">
+<meta property="og:title" content="B. Конфеты — Жауты 2024, разбор">
+<meta property="og:description" content="В ряд лежат n ≤ 10⁶ конфет, у каждой свой вид. Дано q ≤ 10⁶ запросов: отрезок ряда нужно целиком раздать друзьям. Каждый друг получает несколько конфет подряд, и у всех друзей должны быть одни и…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2024-2-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2024-2-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Конфеты</h1>
+<p><a href="../../#zhauty-2024">Жауты 2024</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%9A%D0%BE%D0%BD%D1%84%D0%B5%D1%82%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2024-2-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2024-2-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%9A%D0%BE%D0%BD%D1%84%D0%B5%D1%82%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="10.0"><time>0:10</time> Условие</button></li><li><button type="button" data-at="33.5"><time>0:33</time> Жадность</button></li><li><button type="button" data-at="54.2"><time>0:54</time> Пополам</button></li><li><button type="button" data-at="77.7"><time>1:17</time> Заранее</button></li><li><button type="button" data-at="105.0"><time>1:45</time> Один проход</button></li><li><button type="button" data-at="130.7"><time>2:10</time> Виды</button></li><li><button type="button" data-at="146.1"><time>2:26</time> Код</button></li><li><button type="button" data-at="160.0"><time>2:40</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>В ряд лежат n ≤ 10<sup>6</sup> конфет, у каждой свой вид. Дано q ≤ 10<sup>6</sup> запросов: отрезок ряда нужно целиком раздать друзьям. Каждый друг получает несколько конфет подряд, и у всех друзей должны быть одни и те же виды. Для каждого отрезка нужно найти наибольшее количество друзей.</p>
+<p><strong>Пример.</strong> Отрезок 1 2 3 3 1 2 2 1 3 можно раздать троим: 1 2 3, потом 3 1 2, потом 2 1 3.</p>
+<h3 id="polnye-kuski">Полные куски</h3>
+<p>Все конфеты отрезка кому-то достанутся, поэтому у каждого друга должны быть все виды, которые есть на отрезке. Назовём кусок <strong>полным</strong>, если в нём встречаются все эти виды.</p>
+<p>Значит, нужно вырезать как можно больше полных кусков, которые не пересекаются. Лишние конфеты можно присоединить к соседнему куску, он останется полным.</p>
+<p>Для одного отрезка подходит жадность: идём слева и отрезаем, как только кусок стал полным. Но для каждого запроса проходить весь отрезок слишком долго.</p>
+<h3 id="razdelyaem-ryad-popolam">Разделяем ряд пополам</h3>
+<p>Поставим границу посередине ряда и ответим на все запросы, которые через неё проходят. Остальные запросы целиком лежат в одной из половин. С половинами поступаем так же, пока не дойдём до отдельных конфет. Уровней получается около 20, и каждый запрос отвечается только на одном.</p>
+<p>Пусть отрезок [l, r] проходит через середину, и на нём <code>D</code> видов.</p>
+<ol>
+<li><strong>Слева</strong> режем полные куски от l к середине.</li>
+<li><strong>Справа</strong> режем полные куски от r к середине.</li>
+<li><strong>Посередине</strong> лежит остаток: то, что не вошло в куски слева и справа. Если в нём есть все <code>D</code> видов, это ещё один полный кусок.</li>
+</ol>
+<p><strong>Почему лучше нельзя.</strong> Любые полные куски делятся на те, что целиком слева, те, что целиком справа, и не больше одного, который проходит через середину. Слева и справа жадность даёт самое большое количество. Если лучший ответ использует столько же кусков слева и справа и ещё один посередине, то его средний кусок целиком лежит в нашем остатке, потому что жадность режет как можно раньше. Значит, остаток тоже полный.</p>
+<h3 id="chto-mozhno-poschitat-zaranee">Что можно посчитать заранее</h3>
+<p>Куски слева зависят только от l и середины, но не от r. Есть два случая.</p>
+<ul>
+<li>Слева от середины встречаются все <code>D</code> видов. Тогда полный кусок — это просто кусок со всеми видами от l до середины.</li>
+<li>Каких-то видов слева нет. Тогда полных кусков там тоже нет, и вся левая часть идёт в остаток.</li>
+</ul>
+<p>Поэтому для каждого места <code>i</code> левой половины заранее находим три числа:</p>
+<ul>
+<li><code>d[i]</code> — сколько видов от <code>i</code> до середины;</li>
+<li><code>cnt[i]</code> — сколько полных кусков получается;</li>
+<li><code>rest[i]</code> — с какого места начинается остаток.</li>
+</ul>
+<p>Для правой половины всё то же самое, только в другую сторону.</p>
+<h3 id="kak-schitat-eti-chisla">Как считать эти числа</h3>
+<p>Идём от середины влево и держим <code>e</code> — конец самого короткого полного куска, который начинается в <code>i</code>. Слева добавилась конфета <code>i</code>. Пока вид конфеты <code>e</code> уже встречается в куске раньше, она не нужна, и <code>e</code> сдвигается влево. Это проверяется сразу, если для каждой конфеты запомнить место прошлой конфеты того же вида.</p>
+<p>Дальше смотрим на место <code>e + 1</code>.</p>
+<ul>
+<li>Если <code>d[e + 1] = d[i]</code>, там снова можно резать: <code>cnt[i] = cnt[e + 1] + 1</code>, <code>rest[i] = rest[e + 1]</code>.</li>
+<li>Иначе полных кусков больше нет: <code>cnt[i] = 1</code>, <code>rest[i] = e + 1</code>.</li>
+</ul>
+<p>Конец <code>e</code> движется только влево, поэтому половина обрабатывается за один проход.</p>
+<h3 id="skolko-vidov-na-otrezke">Сколько видов на отрезке</h3>
+<p>Это нужно дважды: для самих запросов и для остатков. Идём по ряду слева направо и у каждого вида держим отметку только на последней конфете. Когда дошли до r, количество видов на [l, r] равно количеству отметок на местах от l до r. Отметки считает дерево Фенвика.</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<p>Ряд из 12 конфет: 1 2 3 1 3 1 | 2 3 2 2 1 3, середина после шестой. Весь отрезок, <code>D = 3</code>.</p>
+<ul>
+<li>Слева отрезаем 1 2 3. Дальше до середины лежат 1 3 1, вида 2 нет.</li>
+<li>Справа отрезаем 2 1 3. Дальше до середины лежат 2 3 2, вида 1 нет.</li>
+<li>Остаток 1 3 1 2 3 2 содержит все три вида.</li>
+</ul>
+<p>Ответ 1 + 1 + 1 = 3.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>Все конфеты одного вида.</strong> Ответ — длина отрезка.</li>
+<li><strong>Один запрос, n ≤ 100.</strong> Жадность слева направо.</li>
+<li><strong>Не больше двух видов.</strong> Для каждого места знаем, где кончается полный кусок, и прыгаем двоичными подъёмами.</li>
+<li><strong>Каждого вида по две конфеты.</strong> Ответ 1 или 2. Два получается, только если в обеих половинах отрезка одни и те же виды.</li>
+<li><strong>l = 1.</strong> Для каждого начала ряда считаем ответ через ответ более короткого начала.</li>
+<li><strong>Видов не больше 100.</strong> Для каждого количества видов отдельно считаем, куда прыгать.</li>
+<li><strong>n, q ≤ 3·10<sup>5</sup>.</strong> Корневая: если видов мало, как в подзадаче 6, а если много, то кусков не больше √n, и их можно пройти по одному.</li>
+<li><strong>Без ограничений.</strong> Деление пополам.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O((n + q) log n). При n = q = 1 000 000 решение работает 0,5 секунды.</p>
+<p>Решение сошлось с динамикой, которая перебирает все способы разрезать отрезок, на 22 тысячах отрезков.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#polnye-kuski">Полные куски</a></li><li><a href="#razdelyaem-ryad-popolam">Разделяем ряд пополам</a></li><li><a href="#chto-mozhno-poschitat-zaranee">Что можно посчитать заранее</a></li><li><a href="#kak-schitat-eti-chisla">Как считать эти числа</a></li><li><a href="#skolko-vidov-na-otrezke">Сколько видов на отрезке</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="t">int</i> n, q;</span>
+<span>vector&lt;<i class="t">int</i>&gt; prv, nxt;           <i class="c">// где такая же конфета стоит в прошлый и в следующий раз</i></span>
+<span></span>
+<span><i class="c">// сколько разных видов на каждом отрезке [l[i], r[i]]</i></span>
+<span>vector&lt;<i class="t">int</i>&gt; kinds(<i class="k">const</i> vector&lt;<i class="t">int</i>&gt;&amp; l, <i class="k">const</i> vector&lt;<i class="t">int</i>&gt;&amp; r) {</span>
+<span>    vector&lt;<i class="t">int</i>&gt; head(n, <i class="n">-1</i>), link(q), res(q, <i class="n">0</i>), tree(n + <i class="n">1</i>, <i class="n">0</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++)</span>
+<span>        <i class="k">if</i> (l[i] &lt;= r[i]) link[i] = head[r[i]], head[r[i]] = i;</span>
+<span>    <i class="k">auto</i> add = [&amp;](<i class="t">int</i> i, <i class="t">int</i> v) {</span>
+<span>        <i class="k">for</i> (i++; i &lt;= n; i += i &amp; -i) tree[i] += v;</span>
+<span>    };</span>
+<span>    <i class="t">int</i> all = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) {               <i class="c">// отмечаем последнюю на сегодня конфету каждого вида</i></span>
+<span>        add(i, <i class="n">1</i>);</span>
+<span>        <i class="k">if</i> (prv[i] &gt;= <i class="n">0</i>) add(prv[i], <i class="n">-1</i>);</span>
+<span>        <i class="k">else</i> all++;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = head[i]; j &gt;= <i class="n">0</i>; j = link[j]) {</span>
+<span>            res[j] = all;</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> t = l[j]; t &gt; <i class="n">0</i>; t -= t &amp; -t) res[j] -= tree[t];</span>
+<span>        }</span>
+<span>    }</span>
+<span>    <i class="k">return</i> res;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> main() {</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;n, &amp;q);</span>
+<span>    prv.assign(n, <i class="n">-1</i>), nxt.assign(n, n);</span>
+<span>    vector&lt;<i class="t">int</i>&gt; pos(n + <i class="n">1</i>, <i class="n">-1</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) {</span>
+<span>        <i class="t">int</i> a;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;a);</span>
+<span>        <i class="k">if</i> (pos[a] &gt;= <i class="n">0</i>) prv[i] = pos[a], nxt[pos[a]] = i;</span>
+<span>        pos[a] = i;</span>
+<span>    }</span>
+<span>    vector&lt;<i class="t">int</i>&gt; l(q), r(q);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++) scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;l[i], &amp;r[i]), l[i]--, r[i]--;</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; D = kinds(l, r), ans(q, <i class="n">0</i>), A = l, B = r;</span>
+<span>    <i class="c">// d — сколько видов от i до середины, cnt — на сколько полных кусков это делится, rest — где начинается остаток</i></span>
+<span>    vector&lt;<i class="t">int</i>&gt; d(n), cnt(n), rest(n);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> h = <i class="n">1</i>; h &lt; n; h *= <i class="n">2</i>) {</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> m = h; m &lt; n; m += <i class="n">2</i> * h) {    <i class="c">// середина между m - 1 и m</i></span>
+<span>            <i class="k">for</i> (<i class="t">int</i> i = m - <i class="n">1</i>, e = m - <i class="n">1</i>, c = <i class="n">0</i>; i &gt;= m - h; i--) {</span>
+<span>                c += nxt[i] &gt;= m;</span>
+<span>                <i class="k">while</i> (prv[e] &gt;= i) e--;        <i class="c">// [i, e] — самый короткий полный кусок</i></span>
+<span>                d[i] = c, cnt[i] = <i class="n">1</i>, rest[i] = e + <i class="n">1</i>;</span>
+<span>                <i class="k">if</i> (e + <i class="n">1</i> &lt; m &amp;&amp; d[e + <i class="n">1</i>] == c) cnt[i] += cnt[e + <i class="n">1</i>], rest[i] = rest[e + <i class="n">1</i>];</span>
+<span>            }</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> i = m, s = m, c = <i class="n">0</i>; i &lt; min(n, m + h); i++) {</span>
+<span>                c += prv[i] &lt; m;</span>
+<span>                <i class="k">while</i> (nxt[s] &lt;= i) s++;        <i class="c">// [s, i] — то же самое справа налево</i></span>
+<span>                d[i] = c, cnt[i] = <i class="n">1</i>, rest[i] = s - <i class="n">1</i>;</span>
+<span>                <i class="k">if</i> (s - <i class="n">1</i> &gt;= m &amp;&amp; d[s - <i class="n">1</i>] == c) cnt[i] += cnt[s - <i class="n">1</i>], rest[i] = rest[s - <i class="n">1</i>];</span>
+<span>            }</span>
+<span>        }</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++) {</span>
+<span>            <i class="t">int</i> x = l[i] ^ r[i];</span>
+<span>            <i class="k">if</i> (x &lt; h || x &gt;= <i class="n">2</i> * h) <i class="k">continue</i>;  <i class="c">// середина этого запроса на другом уровне</i></span>
+<span>            <i class="k">if</i> (d[l[i]] == D[i]) ans[i] += cnt[l[i]], A[i] = rest[l[i]];</span>
+<span>            <i class="k">if</i> (d[r[i]] == D[i]) ans[i] += cnt[r[i]], B[i] = rest[r[i]];</span>
+<span>        }</span>
+<span>    }</span>
+<span>    vector&lt;<i class="t">int</i>&gt; M = kinds(A, B);                <i class="c">// остатки у середины: вдруг это ещё один полный кусок</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++) printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, ans[i] + (M[i] == D[i]));</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2024-2-a.html"><span>Предыдущая</span><b>A. Арбузы</b></a><a class="next" href="../../site/zhauty/2024-2-c.html"><span>Следующая</span><b>C. Алихан и учёба</b></a></div></nav>
+</main>
+</body>
+</html>

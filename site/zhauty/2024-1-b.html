@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Батыр I и Тима Великий — Жауты 2024, разбор</title>
+<meta name="description" content="По кругу стоят L ≤ 10⁹ городов. Перейти по кругу в соседний город стоит одну монету. Ещё есть m ≤ 10⁵ бесплатных прямых дорог между городами. Если две бесплатные дороги пересекаются, на…">
+<meta property="og:title" content="B. Батыр I и Тима Великий — Жауты 2024, разбор">
+<meta property="og:description" content="По кругу стоят L ≤ 10⁹ городов. Перейти по кругу в соседний город стоит одну монету. Ещё есть m ≤ 10⁵ бесплатных прямых дорог между городами. Если две бесплатные дороги пересекаются, на…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2024-1-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2024-1-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Батыр I и Тима Великий</h1>
+<p><a href="../../#zhauty-2024">Жауты 2024</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%91%D0%B0%D1%82%D1%8B%D1%80%20I%20%D0%B8%20%D0%A2%D0%B8%D0%BC%D0%B0%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2024-1-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2024-1-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%91%D0%B0%D1%82%D1%8B%D1%80%20I%20%D0%B8%20%D0%A2%D0%B8%D0%BC%D0%B0%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="11.9"><time>0:11</time> Условие</button></li><li><button type="button" data-at="41.9"><time>0:41</time> Группы</button></li><li><button type="button" data-at="70.2"><time>1:10</time> Кольца</button></li><li><button type="button" data-at="85.4"><time>1:25</time> Дерево</button></li><li><button type="button" data-at="103.1"><time>1:43</time> Запрос</button></li><li><button type="button" data-at="130.2"><time>2:10</time> Обход</button></li><li><button type="button" data-at="148.5"><time>2:28</time> Код</button></li><li><button type="button" data-at="160.9"><time>2:40</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>По кругу стоят L ≤ 10<sup>9</sup> городов. Перейти по кругу в соседний город стоит одну монету. Ещё есть m ≤ 10<sup>5</sup> бесплатных прямых дорог между городами. Если две бесплатные дороги пересекаются, на перекрёстке можно свернуть с одной на другую, и это тоже бесплатно. Для каждого из q ≤ 10<sup>5</sup> запросов нужно найти наименьшее количество монет на дорогу из города x в город y.</p>
+<p><strong>Пример.</strong> Городов 12, бесплатные дороги 1–⁠11, 6–⁠9 и 2–⁠7. Путь из 11 в 5: бесплатно в 1, монета до 2, потом по дороге 2–⁠7 до перекрёстка и по дороге 6–⁠9 в город 6, монета до 5. Всего две монеты.</p>
+<h3 id="gruppy-dorog">Группы дорог</h3>
+<p>Дороги, которые пересекаются или приходят в один город, склеим в группу. Внутри группы проезд бесплатный, поэтому вся группа ведёт себя как один город. Город без дорог — это группа из одного города.</p>
+<p><strong>Как найти пересечения быстро.</strong> Нужны только концы дорог и города из запросов. Отсортируем их и пойдём по порядку. В стеке держим открытые группы: у них есть дорога, которая началась, но ещё не закончилась.</p>
+<p>Пусть мы дошли до конца дороги (s, p). Всё, что лежит в стеке выше группы с городом s, началось не раньше s и ещё не закончилось. Значит, там есть дорога, которая начинается между s и p, а кончается не раньше p. Она пересекает нашу дорогу или касается её в общем городе. Склеиваем все эти группы в одну.</p>
+<p>Каждая склейка убирает группу из стека, поэтому всего склеек O(m).</p>
+<h3 id="krug-raspadaetsya-na-koltsa">Круг распадается на кольца</h3>
+<p>Теперь группы не пересекаются: каждая целиком лежит между двумя соседними городами другой группы. Сожмём каждую группу в точку. Круг распадётся на кольца, которые держатся друг за друга этими точками.</p>
+<p>Одно кольцо — это участок круга между соседними городами одной группы. Другие группы на этом участке превращаются в точки кольца. Сумма длин всех колец равна L.</p>
+<h3 id="derevo">Дерево</h3>
+<p>Группу первого города сделаем главной. Под каждой группой висят её кольца, а на кольцах — группы, которые лежат на этих участках. Для каждой группы помним:</p>
+<ul>
+<li><code>ring</code> — на каком кольце она висит, и длину этого кольца <code>len</code>;</li>
+<li><code>pos</code> — сколько монет от хозяина кольца до неё, если идти по кругу вперёд;</li>
+<li><code>dist</code> — сколько монет до главной группы: <code>dist[хозяин] + min(pos, len − pos)</code>.</li>
+</ul>
+<p>С кольца можно уйти наверх только через его хозяина, а по кольцу к нему ведут два пути. Поэтому берём короткий.</p>
+<p>Всё дерево получается за один проход по кругу. В стеке лежат группы, внутри которых мы сейчас находимся, и для каждой — сколько прошли по её текущему кольцу.</p>
+<ul>
+<li><strong>Новая группа.</strong> Её место на кольце — сколько прошли. Кладём её в стек и начинаем её первое кольцо.</li>
+<li><strong>Снова группа с верха стека.</strong> Кольцо замкнулось, его длина известна. Начинаем следующее.</li>
+<li><strong>Это был последний город группы.</strong> Убираем её из стека и продолжаем кольцо группы под ней.</li>
+</ul>
+<h3 id="zapros">Запрос</h3>
+<p>Пусть u и v — группы городов x и y. Сначала поднимаем более глубокую группу, потом обе вместе, пока они не совпадут или не окажутся под одним хозяином. Двоичные подъёмы делают это за O(log m).</p>
+<ol>
+<li><strong>Сошлись в одной группе w.</strong> Ответ <code>dist[u] + dist[v] − 2 · dist[w]</code>.</li>
+<li><strong>Пришли на одно кольцо в разные точки a и b.</strong> К хозяину подниматься не нужно. Идём от u до a, потом по кольцу до b в ту сторону, где короче, и от b до v. По кольцу получается <code>min(d, len − d)</code>, где <code>d = |pos[a] − pos[b]|</code>.</li>
+<li><strong>Общий хозяин w, но кольца разные.</strong> Пройти можно только через w, формула как в первом случае.</li>
+</ol>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>m = 0.</strong> Ответ <code>min(|x − y|, L − |x − y|)</code>.</li>
+<li><strong>L, m, q ≤ 100.</strong> Граф из городов. Платные рёбра стоят 1, бесплатные 0, для каждого запроса ищем кратчайший путь.</li>
+<li><strong>L, m, q ≤ 1000.</strong> Граф тот же, но группы дорог считаем один раз, а на запрос хватает одного обхода в ширину.</li>
+<li><strong>m, q ≤ 1000.</strong> Оставляем только концы дорог и города из запросов, между соседними ставим ребро нужной длины.</li>
+<li><strong>Дороги идут друг за другом и не вложены.</strong> Каждая сжимает свой участок в точку. Расстояния считаются префиксными суммами, а случай, когда оба города внутри одного участка, смотрим отдельно.</li>
+<li><strong>Дороги вложены одна в другую.</strong> Дерево колец превращается в цепочку.</li>
+<li><strong>Города в запросе соседние.</strong> Ответ 0, если они в одной группе, иначе 1. Нужно только склеить дороги.</li>
+<li><strong>Без ограничений.</strong> Дерево колец и двоичные подъёмы.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O((m + q) log (m + q)). При m = q = 100 000 решение работает 0,2 секунды.</p>
+<p>Решение сошлось с обходом графа на 5000 случайных кругов.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#gruppy-dorog">Группы дорог</a></li><li><a href="#krug-raspadaetsya-na-koltsa">Круг распадается на кольца</a></li><li><a href="#derevo">Дерево</a></li><li><a href="#zapros">Запрос</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span>vector&lt;<i class="t">int</i>&gt; dsu;</span>
+<span><i class="t">int</i> <i class="f">find</i>(<i class="t">int</i> v) { <i class="k">return</i> dsu[v] == v ? v : dsu[v] = find(dsu[v]); }</span>
+<span></span>
+<span><i class="k">struct</i> Level { <i class="t">int</i> group, ring, walked; };      <i class="c">// группа, её текущее кольцо, сколько по нему прошли</i></span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    <i class="t">int</i> L, m, q;</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d %d %d</i><i class="s">&quot;</i>, &amp;L, &amp;m, &amp;q);</span>
+<span>    vector&lt;<i class="t">int</i>&gt; a(m), b(m), x(q), y(q), pts;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; m; i++) scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;a[i], &amp;b[i]), pts.push_back(a[i]), pts.push_back(b[i]);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++) scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;x[i], &amp;y[i]), pts.push_back(x[i]), pts.push_back(y[i]);</span>
+<span>    sort(pts.begin(), pts.end());               <i class="c">// нужны только концы дорог и города из запросов</i></span>
+<span>    pts.erase(unique(pts.begin(), pts.end()), pts.end());</span>
+<span>    <i class="t">int</i> n = pts.size();</span>
+<span>    <i class="k">auto</i> id = [&amp;](<i class="t">int</i> p) { <i class="k">return</i> <i class="t">int</i>(lower_bound(pts.begin(), pts.end(), p) - pts.begin()); };</span>
+<span></span>
+<span>    <i class="c">// 1. склеиваем пересекающиеся дороги в группы</i></span>
+<span>    vector&lt;<i class="t">int</i>&gt; last(n);                        <i class="c">// где кончается самая длинная дорога группы</i></span>
+<span>    vector&lt;vector&lt;<i class="t">int</i>&gt;&gt; from(n);                <i class="c">// начала дорог, которые кончаются в этом городе</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) last[i] = i;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; m; i++) {</span>
+<span>        <i class="t">int</i> s = id(a[i]), t = id(b[i]);</span>
+<span>        last[s] = max(last[s], t);</span>
+<span>        from[t].push_back(s);</span>
+<span>    }</span>
+<span>    dsu.resize(n);</span>
+<span>    iota(dsu.begin(), dsu.end(), <i class="n">0</i>);</span>
+<span>    vector&lt;<i class="t">int</i>&gt; open;                           <i class="c">// стек групп, которые ещё не закончились</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> p = <i class="n">0</i>; p &lt; n; p++) {</span>
+<span>        open.push_back(p);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> s : from[p])</span>
+<span>            <i class="k">while</i> (find(s) != find(p)) {        <i class="c">// всё, что в стеке выше начала дороги, она пересекает</i></span>
+<span>                <i class="t">int</i> u = open.back();</span>
+<span>                open.pop_back();</span>
+<span>                <i class="t">int</i> v = open.back();</span>
+<span>                dsu[u] = v;</span>
+<span>                last[v] = max(last[v], last[u]);</span>
+<span>            }</span>
+<span>        <i class="k">while</i> (!open.empty() &amp;&amp; last[open.back()] &lt;= p) open.pop_back();</span>
+<span>    }</span>
+<span></span>
+<span>    <i class="c">// 2. идём по кругу и строим дерево: группа висит на кольце, кольцо принадлежит группе повыше</i></span>
+<span>    vector&lt;<i class="t">int</i>&gt; c(n), rest(n, <i class="n">0</i>);               <i class="c">// группа города и сколько её городов впереди</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) c[i] = find(i), rest[c[i]]++;</span>
+<span>    <i class="k">const</i> <i class="t">int</i> LG = <i class="n">19</i>;</span>
+<span>    vector&lt;vector&lt;<i class="t">int</i>&gt;&gt; up(LG, vector&lt;<i class="t">int</i>&gt;(n, c[<i class="n">0</i>]));</span>
+<span>    vector&lt;<i class="t">int</i>&gt; dep(n, <i class="n">0</i>), ring(n, <i class="n">-1</i>), pos(n, <i class="n">0</i>), dist(n, <i class="n">0</i>), len = {<i class="n">0</i>}, order;</span>
+<span>    vector&lt;Level&gt; path = {{c[<i class="n">0</i>], <i class="n">0</i>, <i class="n">0</i>}};</span>
+<span>    rest[c[<i class="n">0</i>]]--;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt; n; i++) {</span>
+<span>        <i class="t">int</i> g = c[i];</span>
+<span>        Level&amp; top = path.back();</span>
+<span>        top.walked += pts[i] - pts[i - <i class="n">1</i>];</span>
+<span>        <i class="k">if</i> (g == top.group) {                   <i class="c">// кольцо замкнулось, начинаем следующее</i></span>
+<span>            len[top.ring] = top.walked;</span>
+<span>            top.ring = len.size(), top.walked = <i class="n">0</i>;</span>
+<span>        } <i class="k">else</i> {                                <i class="c">// новая группа на текущем кольце</i></span>
+<span>            up[<i class="n">0</i>][g] = top.group, ring[g] = top.ring, pos[g] = top.walked;</span>
+<span>            dep[g] = dep[top.group] + <i class="n">1</i>;</span>
+<span>            order.push_back(g);</span>
+<span>            path.push_back({g, (<i class="t">int</i>)len.size(), <i class="n">0</i>});</span>
+<span>        }</span>
+<span>        len.push_back(<i class="n">0</i>);</span>
+<span>        <i class="k">if</i> (--rest[g] == <i class="n">0</i> &amp;&amp; g != c[<i class="n">0</i>]) path.pop_back();</span>
+<span>    }</span>
+<span>    len[path[<i class="n">0</i>].ring] = path[<i class="n">0</i>].walked + (L - (pts[n - <i class="n">1</i>] - pts[<i class="n">0</i>]));</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v : order) {                       <i class="c">// предки в этом порядке идут раньше потомков</i></span>
+<span>        dist[v] = dist[up[<i class="n">0</i>][v]] + min(pos[v], len[ring[v]] - pos[v]);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">1</i>; j &lt; LG; j++) up[j][v] = up[j - <i class="n">1</i>][up[j - <i class="n">1</i>][v]];</span>
+<span>    }</span>
+<span></span>
+<span>    <i class="c">// 3. запрос: поднимаемся до общей группы или до общего кольца</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; q; i++) {</span>
+<span>        <i class="t">int</i> u = c[id(x[i])], v = c[id(y[i])], sum = dist[u] + dist[v];</span>
+<span>        <i class="k">if</i> (dep[u] &lt; dep[v]) swap(u, v);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = LG - <i class="n">1</i>; j &gt;= <i class="n">0</i>; j--)</span>
+<span>            <i class="k">if</i> (dep[u] - (<i class="n">1</i> &lt;&lt; j) &gt;= dep[v]) u = up[j][u];</span>
+<span>        <i class="k">if</i> (u != v)</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> j = LG - <i class="n">1</i>; j &gt;= <i class="n">0</i>; j--)</span>
+<span>                <i class="k">if</i> (up[j][u] != up[j][v]) u = up[j][u], v = up[j][v];</span>
+<span>        <i class="k">if</i> (u != v &amp;&amp; ring[u] == ring[v]) {     <i class="c">// висят на одном кольце: идём по нему короче</i></span>
+<span>            <i class="t">int</i> d = abs(pos[u] - pos[v]);</span>
+<span>            printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, sum - dist[u] - dist[v] + min(d, len[ring[u]] - d));</span>
+<span>        } <i class="k">else</i> {</span>
+<span>            printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, sum - <i class="n">2</i> * dist[u == v ? u : up[<i class="n">0</i>][u]]);</span>
+<span>        }</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2024-1-a.html"><span>Предыдущая</span><b>A. Урок физкультуры</b></a><a class="next" href="../../site/zhauty/2024-1-c.html"><span>Следующая</span><b>C. Ленивый, но честный</b></a></div></nav>
+</main>
+</body>
+</html>

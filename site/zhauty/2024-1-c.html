@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Ленивый, но честный — Жауты 2024, разбор</title>
+<meta name="description" content="У Батыра N ≤ 5·10⁵ дней. В день i приходит bᵢ задач, и каждую нужно сделать не позже дня min(N, i + D − 1). Если Батыр работает в день i, он делает до aᵢ задач из тех, что уже пришли. Нужно…">
+<meta property="og:title" content="C. Ленивый, но честный — Жауты 2024, разбор">
+<meta property="og:description" content="У Батыра N ≤ 5·10⁵ дней. В день i приходит bᵢ задач, и каждую нужно сделать не позже дня min(N, i + D − 1). Если Батыр работает в день i, он делает до aᵢ задач из тех, что уже пришли. Нужно…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2024-1-c.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2024-1-c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">C</span><div>
+<h1><span class="sr">C. </span>Ленивый, но честный</h1>
+<p><a href="../../#zhauty-2024">Жауты 2024</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B9%2C%20%D0%BD%D0%BE%20%D1%87%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2024-1-c.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2024-1-c.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202024/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D1%8B%D0%B9%2C%20%D0%BD%D0%BE%20%D1%87%D0%B5%D1%81%D1%82%D0%BD%D1%8B%D0%B9/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="11.5"><time>0:11</time> Условие</button></li><li><button type="button" data-at="34.5"><time>0:34</time> Границы</button></li><li><button type="button" data-at="55.0"><time>0:55</time> Динамика</button></li><li><button type="button" data-at="78.4"><time>1:18</time> Лестница</button></li><li><button type="button" data-at="98.4"><time>1:38</time> Срезаем</button></li><li><button type="button" data-at="128.7"><time>2:08</time> Пример</button></li><li><button type="button" data-at="147.5"><time>2:27</time> Код</button></li><li><button type="button" data-at="167.6"><time>2:47</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>У Батыра N ≤ 5·10<sup>5</sup> дней. В день i приходит b<sub>i</sub> задач, и каждую нужно сделать не позже дня min(N, i + D − 1). Если Батыр работает в день i, он делает до a<sub>i</sub> задач из тех, что уже пришли. Нужно сделать все задачи за наименьшее количество рабочих дней или ответить, что это невозможно.</p>
+<p><strong>Пример.</strong> N = 5, D = 3, a = 6 8 7 20 6, b = 8 3 1 5 2. Хватает трёх рабочих дней: 2, 4 и 5.</p>
+<h3 id="potolok-i-pol">Потолок и пол</h3>
+<p>Задачи выгодно делать в том порядке, в котором они приходят: у ранних срок не позже, чем у поздних. Тогда важно только одно число — сколько задач сделано всего. Назовём его <code>x</code>.</p>
+<p>Пусть <code>B[i]</code> — сколько задач пришло за первые i дней. После дня i:</p>
+<ul>
+<li><strong>потолок:</strong> <code>x ≤ B[i]</code>, нельзя сделать больше, чем пришло;</li>
+<li><strong>пол:</strong> <code>x ≥ B[i − D + 1]</code>, у этих задач срок уже закончился. В последний день пол равен <code>B[N]</code>.</li>
+</ul>
+<p>Если потолок и пол соблюдены каждый день, план подходит.</p>
+<h3 id="dinamika">Динамика</h3>
+<p>Пусть <code>best[j]</code> — наибольшее <code>x</code> после дня i, если рабочих дней было <code>j</code>. Сделать больше задач никогда не хуже. В новый день</p>
+<p><code>best'[j] = min(B[i], max(best[j], best[j − 1] + a[i]))</code>.</p>
+<p>Значения ниже пола выбрасываем. В конце ответ — наименьшее <code>j</code>, для которого <code>best[j] = B[N]</code>. Это O(N<sup>2</sup>).</p>
+<h3 id="lestnitsa">Лестница</h3>
+<p>Назовём ступеньками разности <code>best[j + 1] − best[j]</code>: сколько задач прибавляет ещё один рабочий день.</p>
+<p><strong>Ступеньки идут от большой к маленькой, а новый день вставляет в этот ряд ступеньку a<sub>i</sub>.</strong> Пусть до этого дня ступеньки шли по убыванию. Тогда <code>best[j]</code> — это начало лестницы плюс несколько самых больших ступенек. Добавим к ним a<sub>i</sub>. Самые большие ступеньки нового набора либо не содержат a<sub>i</sub>, и это <code>best[j]</code>, либо содержат, и это <code>best[j − 1] + a[i]</code>. Из двух вариантов берём лучший, а это и есть формула динамики.</p>
+<p><strong>Потолок</strong> срезает лестницу сверху. Самые маленькие ступеньки исчезают, а последняя может укоротиться. Она и так была самой маленькой, поэтому порядок не нарушается.</p>
+<p><strong>Пол</strong> убирает начало лестницы. Если <code>best</code> для наименьшего <code>j</code> ниже пола, такого количества рабочих дней не хватает. Забираем самую большую ступеньку: рабочих дней становится на один больше.</p>
+<h3 id="algoritm">Алгоритм</h3>
+<p>Храним <code>days</code> — сколько рабочих дней уже обязательны, <code>lo = best[days]</code>, верх лестницы <code>hi</code> и мультимножество ступенек. Каждый день:</p>
+<ol>
+<li>добавляем ступеньку <code>a[i]</code>, <code>hi</code> растёт на <code>a[i]</code>;</li>
+<li>пока <code>hi</code> выше потолка, срезаем самую маленькую ступеньку;</li>
+<li>пока <code>lo</code> ниже пола, забираем самую большую: <code>lo</code> растёт на её высоту, <code>days</code> — на единицу. Если ступенек нет, ответ −1.</li>
+</ol>
+<p>В последний день пол равен потолку, поэтому <code>days</code> и есть ответ.</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>День</th>
+<th>Ступенька</th>
+<th>Потолок</th>
+<th>Пол</th>
+<th>Лестница в конце дня</th>
+<th>Сделано точно</th>
+<th>Рабочих дней</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>8</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>11</td>
+<td>0</td>
+<td>8, 3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>12</td>
+<td>8</td>
+<td>4</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+<td>17</td>
+<td>11</td>
+<td>пусто</td>
+<td>17</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>19</td>
+<td>19</td>
+<td>пусто</td>
+<td>19</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>D = 1.</strong> Все задачи дня нужно сделать сразу. Если где-то <code>b[i] &gt; a[i]</code>, ответ −1, иначе количество дней с <code>b[i] &gt; 0</code>.</li>
+<li><strong>N ≤ 18.</strong> Перебираем, в какие дни работать.</li>
+<li><strong>Все a равны.</strong> Рабочие дни одинаковые, поэтому отдыхаем, пока после этого ещё можно всё успеть.</li>
+<li><strong>D = N.</strong> Пол появляется только в последний день, до этого нужен один потолок.</li>
+<li><strong>N ≤ 2000.</strong> Динамика за O(N<sup>2</sup>).</li>
+<li><strong>Без ограничений.</strong> Лестница в мультимножестве.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O(N log N): каждая ступенька один раз добавляется и один раз удаляется, а укорачиваем мы не больше одной за день. При N = 500 000 решение работает 0,2 секунды.</p>
+<p>Решение сошлось с полным перебором рабочих дней на 4700 случайных тестах.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#potolok-i-pol">Потолок и пол</a></li><li><a href="#dinamika">Динамика</a></li><li><a href="#lestnitsa">Лестница</a></li><li><a href="#algoritm">Алгоритм</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span><i class="k">typedef</i> <i class="t">long</i> <i class="t">long</i> ll;</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    <i class="t">int</i> t;</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;t);</span>
+<span>    <i class="k">while</i> (t--) {</span>
+<span>        <i class="t">int</i> n, d;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;n, &amp;d);</span>
+<span>        vector&lt;ll&gt; a(n + <i class="n">1</i>), b(n + <i class="n">1</i>, <i class="n">0</i>);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) scanf(<i class="s">&quot;</i><i class="s">%lld</i><i class="s">&quot;</i>, &amp;a[i]);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) {</span>
+<span>            scanf(<i class="s">&quot;</i><i class="s">%lld</i><i class="s">&quot;</i>, &amp;b[i]);</span>
+<span>            b[i] += b[i - <i class="n">1</i>];                   <i class="c">// сколько задач пришло за первые i дней</i></span>
+<span>        }</span>
+<span>        <i class="c">// best[j] — больше всего задач, если работать j дней; j идёт от days</i></span>
+<span>        <i class="c">// lo = best[days], а steps — на сколько прибавляет каждый следующий рабочий день</i></span>
+<span>        multiset&lt;ll&gt; steps;</span>
+<span>        ll lo = <i class="n">0</i>, hi = <i class="n">0</i>;                      <i class="c">// hi — самое большое из best</i></span>
+<span>        <i class="t">int</i> days = <i class="n">0</i>;</span>
+<span>        <i class="t">bool</i> ok = true;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n &amp;&amp; ok; i++) {</span>
+<span>            steps.insert(a[i]);                 <i class="c">// новый день: ступенька высоты a[i]</i></span>
+<span>            hi += a[i];</span>
+<span>            <i class="k">while</i> (hi &gt; b[i]) {                 <i class="c">// потолок: больше, чем пришло, не сделать</i></span>
+<span>                ll s = *steps.begin(), cut = min(s, hi - b[i]);</span>
+<span>                steps.erase(steps.begin());</span>
+<span>                <i class="k">if</i> (s &gt; cut) steps.insert(s - cut);</span>
+<span>                hi -= cut;</span>
+<span>            }</span>
+<span>            ll need = i == n ? b[n] : b[max(<i class="n">0</i>, i - d + <i class="n">1</i>)];</span>
+<span>            <i class="k">while</i> (lo &lt; need &amp;&amp; ok) {           <i class="c">// пол: эти задачи уже должны быть готовы</i></span>
+<span>                <i class="k">if</i> (steps.empty()) {</span>
+<span>                    ok = false;</span>
+<span>                } <i class="k">else</i> {</span>
+<span>                    lo += *steps.rbegin();      <i class="c">// без ещё одного рабочего дня не обойтись</i></span>
+<span>                    steps.erase(prev(steps.end()));</span>
+<span>                    days++;</span>
+<span>                }</span>
+<span>            }</span>
+<span>        }</span>
+<span>        printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, ok ? days : <i class="n">-1</i>);</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2024-1-b.html"><span>Предыдущая</span><b>B. Батыр I и Тима Великий</b></a><a class="next" href="../../site/zhauty/2024-2-a.html"><span>Следующая: Жауты 2024, день 2</span><b>A. Арбузы</b></a></div></nav>
+</main>
+</body>
+</html>

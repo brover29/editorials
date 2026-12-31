@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. Максимизация стиля — Жауты 2025, разбор</title>
+<meta name="description" content="Дана таблица n × m (n, m ≤ 160) с длинами прядей и фокусная клетка. Причёска стильная, если на одинаковом расстоянии от фокуса все длины равны, а при удалении от фокуса длина не растёт. За одну…">
+<meta property="og:title" content="C. Максимизация стиля — Жауты 2025, разбор">
+<meta property="og:description" content="Дана таблица n × m (n, m ≤ 160) с длинами прядей и фокусная клетка. Причёска стильная, если на одинаковом расстоянии от фокуса все длины равны, а при удалении от фокуса длина не растёт. За одну…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2025-1-c.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2025-1-c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">C</span><div>
+<h1><span class="sr">C. </span>Максимизация стиля</h1>
+<p><a href="../../#zhauty-2025">Жауты 2025</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D1%82%D0%B8%D0%BB%D1%8F/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2025-1-c.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2025-1-c.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/C.%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%81%D1%82%D0%B8%D0%BB%D1%8F/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="12.5"><time>0:12</time> Условие</button></li><li><button type="button" data-at="41.8"><time>0:41</time> Предел</button></li><li><button type="button" data-at="60.5"><time>1:00</time> Группы</button></li><li><button type="button" data-at="95.0"><time>1:35</time> Полосы</button></li><li><button type="button" data-at="121.9"><time>2:01</time> Граф</button></li><li><button type="button" data-at="143.1"><time>2:23</time> Скорость</button></li><li><button type="button" data-at="167.7"><time>2:47</time> Код</button></li><li><button type="button" data-at="188.8"><time>3:08</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Дана таблица n × m (n, m ≤ 160) с длинами прядей и фокусная клетка. Причёска стильная, если на одинаковом расстоянии от фокуса все длины равны, а при удалении от фокуса длина не растёт. За одну операцию можно взять отрезок строки или столбца и число <code>x</code> и заменить в нём все длины на <code>min(a, x)</code>. Нужно минимальное число операций.</p>
+<p>Назовём слоем <code>d</code> все клетки на расстоянии <code>d</code> от фокуса.</p>
+<h3 id="predel-sloya">Предел слоя</h3>
+<p>Пряди только укорачиваются, а в конце слой одинаковый и не длиннее ближних. Поэтому итоговая длина слоя <code>d</code> не больше</p>
+<p><code>mn[d]</code> = минимум по всем клеткам на расстоянии не больше <code>d</code>.</p>
+<h3 id="gruppy">Группы</h3>
+<p>Объединим соседние слои с одинаковой итоговой длиной <code>F</code> в группу.</p>
+<ul>
+<li>Срез с числом <code>x</code> нужен ровно одной группе: той, где <code>F = x</code>.</li>
+<li>Заходить на более близкие слои ему нельзя: там должно остаться больше, чем <code>x</code>.</li>
+<li>Более дальние слои он не портит: там итоговая длина всё равно меньше <code>x</code>.</li>
+</ul>
+<p>Значит, группы независимы, и работает динамика по слоям. Если группа занимает слои от <code>j</code> до <code>i</code>, выгодно взять самую большую длину <code>F = mn[i]</code>: чем она больше, тем меньше клеток нужно подрезать.</p>
+<p><code>dp[i] = min по j (dp[j − 1] + цена(j, i))</code></p>
+<h3 id="tsena-gruppy">Цена группы</h3>
+<p>Клетка слоёв <code>j … i</code> <strong>лишняя</strong>, если она длиннее <code>mn[i]</code>. Каждую лишнюю клетку нужно накрыть срезом по строке или по столбцу.</p>
+<p>Клетки ближе слоя <code>j</code> трогать нельзя. Они занимают середину строки и делят её на левую и правую полосу, а столбец — на верхнюю и нижнюю. Полосу всегда выгодно срезать целиком. Получается не больше <code>2n</code> полос в строках и <code>2m</code> в столбцах.</p>
+<p>У каждой лишней клетки ровно две полосы, и хотя бы одну из них нужно срезать. Построим двудольный граф: слева полосы строк, справа полосы столбцов, лишние клетки — рёбра. Нужно наименьшее вершинное покрытие, а по теореме Кёнига оно равно наибольшему паросочетанию. Его можно искать алгоритмом Куна или потоком (алгоритм Хопкрофта — Карпа, то есть Диниц на двудольном графе).</p>
+<h3 id="kak-uspet">Как успеть</h3>
+<p>Слоёв до 319, поэтому групп до 51 040. Искать для каждой паросочетание с нуля долго.</p>
+<p>Закрепим начало <code>j</code> и будем увеличивать <code>i</code>. Слоёв становится больше, а <code>mn[i]</code> не растёт. Поэтому лишние клетки только добавляются, старое паросочетание остаётся верным, и его достаточно дорастить.</p>
+<p>Новые лишние клетки находятся просто. В новом слое это клетки длиннее <code>mn[i]</code>. А если предел уменьшился, лишними становятся и клетки, которые раньше были ему равны: их держим в отдельном списке.</p>
+<p>Для одного <code>j</code> паросочетание увеличивается не больше 320 раз, и ещё для каждого <code>i</code> нужна одна неудачная попытка. Столбцы строки храним битовой маской, поэтому следующий ещё не просмотренный столбец находится за несколько операций со словами по 64 бита.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ul>
+<li>Ответ никогда не больше <code>min(n, m)</code>: можно подрезать все строки (или все столбцы) до длины 1. Поэтому при n = 1 ответ 0 или 1, и нужно только проверить, стильная ли причёска.</li>
+<li>Если все длины не больше 2, перебираем слой, после которого двойки сменяются единицами, и один раз ищем паросочетание для каждой границы.</li>
+<li>Если фокус в углу, ближние слои не делят строки и столбцы на две полосы.</li>
+<li>При n, m ≤ 75 паросочетание для каждой группы можно искать с нуля.</li>
+</ul>
+<h3 id="slozhnost">Сложность</h3>
+<p>320 начал группы, для каждого до 640 проходов, в проходе не больше 320 столбцов по 5 машинных слов: около 3·10<sup>8</sup> простых операций в худшем случае. На деле самые большие тесты считаются меньше чем за 0,2 секунды.</p>
+<p>Решение сошлось с полным перебором на 1400 маленьких таблиц.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#predel-sloya">Предел слоя</a></li><li><a href="#gruppy">Группы</a></li><li><a href="#tsena-gruppy">Цена группы</a></li><li><a href="#kak-uspet">Как успеть</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> S = <i class="n">320</i>;                      <i class="c">// полос в строках (и в столбцах) не больше 2 * 160</i></span>
+<span></span>
+<span><i class="t">int</i> n, m, r, c;</span>
+<span><i class="t">int</i> a[<i class="n">160</i>][<i class="n">160</i>];</span>
+<span>vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; layer[S];        <i class="c">// клетки на расстоянии d от фокуса</i></span>
+<span>bitset&lt;S&gt; adj[S], unseen;               <i class="c">// adj[u] — столбцы, с которыми строку u связывают лишние клетки</i></span>
+<span><i class="t">int</i> owner[S];                           <i class="c">// какая строка взяла этот столбец, -1 — никакая</i></span>
+<span></span>
+<span><i class="t">bool</i> <i class="f">augment</i>(<i class="t">int</i> u) {                   <i class="c">// алгоритм Куна на битовых масках</i></span>
+<span>    <i class="k">while</i> (true) {</span>
+<span>        <i class="t">int</i> v = (adj[u] &amp; unseen)._Find_first();</span>
+<span>        <i class="k">if</i> (v == S) <i class="k">return</i> false;</span>
+<span>        unseen[v] = <i class="n">0</i>;</span>
+<span>        <i class="k">if</i> (owner[v] == <i class="n">-1</i> || augment(owner[v])) {</span>
+<span>            owner[v] = u;</span>
+<span>            <i class="k">return</i> true;</span>
+<span>        }</span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d %d %d %d</i><i class="s">&quot;</i>, &amp;n, &amp;m, &amp;r, &amp;c);</span>
+<span>    r--, c--;</span>
+<span>    <i class="t">int</i> k = <i class="n">0</i>;                          <i class="c">// количество слоёв</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++)</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; m; j++) {</span>
+<span>            scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;a[i][j]);</span>
+<span>            <i class="t">int</i> d = abs(i - r) + abs(j - c);</span>
+<span>            layer[d].push_back({i, j});</span>
+<span>            k = max(k, d + <i class="n">1</i>);</span>
+<span>        }</span>
+<span>    vector&lt;<i class="t">int</i>&gt; mn(k);                  <i class="c">// mn[d] — минимум на расстоянии не больше d</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> d = <i class="n">0</i>; d &lt; k; d++) {</span>
+<span>        mn[d] = d ? mn[d - <i class="n">1</i>] : INT_MAX;</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i> [i, j] : layer[d]) mn[d] = min(mn[d], a[i][j]);</span>
+<span>    }</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; dp(k + <i class="n">1</i>, INT_MAX);     <i class="c">// dp[d] — ответ для первых d слоёв</i></span>
+<span>    dp[<i class="n">0</i>] = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> from = <i class="n">0</i>; from &lt; k; from++) {</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> u = <i class="n">0</i>; u &lt; S; u++) adj[u].reset(), owner[u] = <i class="n">-1</i>;</span>
+<span>        vector&lt;<i class="t">char</i>&gt; used(S, <i class="n">0</i>);</span>
+<span>        <i class="t">int</i> cuts = <i class="n">0</i>;                   <i class="c">// размер паросочетания = сколько нужно срезов</i></span>
+<span>        <i class="c">// зона слоёв &lt; from делит строку или столбец на две полосы</i></span>
+<span>        <i class="k">auto</i> add = [&amp;](<i class="t">int</i> i, <i class="t">int</i> j) {</span>
+<span>            <i class="t">int</i> row = <i class="n">2</i> * i + (abs(i - r) &lt; from &amp;&amp; j &gt; c);</span>
+<span>            <i class="t">int</i> col = <i class="n">2</i> * j + (abs(j - c) &lt; from &amp;&amp; i &gt; r);</span>
+<span>            adj[row][col] = <i class="n">1</i>;</span>
+<span>        };</span>
+<span>        vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; equal;   <i class="c">// клетки, равные текущему минимуму</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> to = from; to &lt; k; to++) {</span>
+<span>            <i class="k">if</i> (to &gt; from &amp;&amp; mn[to] &lt; mn[to - <i class="n">1</i>]) {</span>
+<span>                <i class="k">for</i> (<i class="k">auto</i> [i, j] : equal) add(i, j);</span>
+<span>                equal.clear();</span>
+<span>            }</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [i, j] : layer[to])</span>
+<span>                <i class="k">if</i> (a[i][j] &gt; mn[to]) add(i, j);</span>
+<span>                <i class="k">else</i> equal.push_back({i, j});</span>
+<span>            <i class="k">for</i> (<i class="t">bool</i> grown = true; grown;) {</span>
+<span>                grown = false;</span>
+<span>                unseen.set();</span>
+<span>                <i class="k">for</i> (<i class="t">int</i> u = <i class="n">0</i>; u &lt; <i class="n">2</i> * n; u++)</span>
+<span>                    <i class="k">if</i> (!used[u] &amp;&amp; augment(u)) used[u] = <i class="n">1</i>, cuts++, grown = true;</span>
+<span>            }</span>
+<span>            dp[to + <i class="n">1</i>] = min(dp[to + <i class="n">1</i>], dp[from] + cuts);</span>
+<span>        }</span>
+<span>    }</span>
+<span>    printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, dp[k]);</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2025-1-b.html"><span>Предыдущая</span><b>B. Ёлка</b></a><a class="next" href="../../site/zhauty/2025-2-a.html"><span>Следующая: Жауты 2025, день 2</span><b>A. Страусы</b></a></div></nav>
+</main>
+</body>
+</html>

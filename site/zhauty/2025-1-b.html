@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Ёлка — Жауты 2025, разбор</title>
+<meta name="description" content="Дано дерево с длинами рёбер, n ≤ 2·10⁵. Нужно вырезать из него ёлку с самым длинным каркасом. Каркас — это путь v₁ – v₂ – … – vₖ. У каждой его вершины, кроме последней, есть ровно две ветки…">
+<meta property="og:title" content="B. Ёлка — Жауты 2025, разбор">
+<meta property="og:description" content="Дано дерево с длинами рёбер, n ≤ 2·10⁵. Нужно вырезать из него ёлку с самым длинным каркасом. Каркас — это путь v₁ – v₂ – … – vₖ. У каждой его вершины, кроме последней, есть ровно две ветки…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2025-1-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2025-1-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Ёлка</h1>
+<p><a href="../../#zhauty-2025">Жауты 2025</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%81%D0%BB%D0%BA%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2025-1-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2025-1-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/B.%20%D0%81%D0%BB%D0%BA%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="12.3"><time>0:12</time> Условие</button></li><li><button type="button" data-at="42.3"><time>0:42</time> Состояния</button></li><li><button type="button" data-at="64.6"><time>1:04</time> Половины</button></li><li><button type="button" data-at="88.3"><time>1:28</time> Переход</button></li><li><button type="button" data-at="111.8"><time>1:51</time> Сортировка</button></li><li><button type="button" data-at="141.1"><time>2:21</time> Запреты</button></li><li><button type="button" data-at="161.6"><time>2:41</time> Склейка</button></li><li><button type="button" data-at="189.8"><time>3:09</time> Код</button></li><li><button type="button" data-at="205.6"><time>3:25</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Дано дерево с длинами рёбер, n ≤ 2·10<sup>5</sup>. Нужно вырезать из него ёлку с самым длинным каркасом. Каркас — это путь v<sub>1</sub> – v<sub>2</sub> – … – v<sub>k</sub>. У каждой его вершины, кроме последней, есть ровно две ветки одинаковой длины d<sub>i</sub> (рёбра не из каркаса), и d<sub>1</sub> &gt; d<sub>2</sub> &gt; … &gt; d<sub>k−1</sub>.</p>
+<p><strong>Пример.</strong> Каркас 1 – 4 – 7 – 10 с рёбрами 2, 5, 3 и ветками 7, 5, 4 имеет длину 10.</p>
+<h3 id="sostoyaniya">Состояния</h3>
+<p>Вершина <code>v</code> может стоять в каркасе с ветками длины <code>d</code>, только если у неё есть хотя бы два ребра длины <code>d</code>. Назовём пару <code>(v, d)</code> состоянием.</p>
+<p>Каждое состояние занимает хотя бы два ребра своей вершины, а каждое ребро видно только из двух вершин. Значит, состояний не больше <code>2(n − 1) / 2 = n − 1</code>.</p>
+<h3 id="dve-poloviny">Две половины</h3>
+<p>Подвесим дерево за вершину 1. Каркас поднимается до своей самой верхней вершины, а потом спускается. В одной половине ветки длиннее, чем в верхней вершине, в другой короче. Поэтому для каждого состояния считаем два числа:</p>
+<ul>
+<li><code>down(v, d)</code> — самый длинный путь вниз от <code>v</code>, вдоль которого ветки укорачиваются;</li>
+<li><code>up(v, d)</code> — самый длинный путь вниз от <code>v</code>, вдоль которого ветки удлиняются.</li>
+</ul>
+<p>Если каркас заканчивается в вершине, веток у неё нет. Удобно считать, что там <code>d = 0</code>, и <code>down(v, 0) = 0</code>.</p>
+<h3 id="perekhod">Переход</h3>
+<p>Пусть <code>c</code> — ребёнок <code>v</code>, а <code>w</code> — длина ребра между ними. Тогда</p>
+<ul>
+<li><code>down(v, d) = max (w + down(c, x))</code> по всем детям и всем <code>x &lt; d</code>;</li>
+<li><code>up(v, d) = max (w + up(c, x))</code> по всем детям и всем <code>x &gt; d</code>. Каркас может и начинаться в <code>v</code>, тогда <code>up(v, d) = 0</code>.</li>
+</ul>
+<p>Если для каждого <code>d</code> заново перебирать всех детей, получится квадрат. Для подзадачи с n ≤ 5000 этого хватает, но вершина с 2·10<sup>5</sup> соседями и 10<sup>5</sup> разными парами веток даёт 2·10<sup>10</sup> шагов.</p>
+<p>Поэтому соберём состояния всех детей в один список и отсортируем по длине веток. Для <code>down</code> идём по <code>d</code> по возрастанию и добавляем состояния с <code>x &lt; d</code>: подходящих становится только больше, и максимум легко обновлять. Для <code>up</code> так же идём по убыванию.</p>
+<h3 id="zapreshchennye-deti">Запрещённые дети</h3>
+<p>Ребро до ребёнка само может иметь длину <code>d</code>. Если у вершины только два ребра длины <code>d</code>, оба нужны для веток, и каркас по ним идти не может. Если их три, каркас может занять одно.</p>
+<p>Поэтому храним не одного лучшего ребёнка, а <strong>четырёх разных</strong>. Когда вторая половина каркаса уже выбрана, запрещены самое большее трое:</p>
+<ul>
+<li>рёбер длины <code>d</code> ровно два: эти два ребёнка и ребёнок второй половины;</li>
+<li>рёбер длины <code>d</code> ровно три: если вторая половина заняла одно из них, запрещены эти трое, иначе только ребёнок второй половины;</li>
+<li>рёбер длины <code>d</code> четыре или больше: только ребёнок второй половины.</li>
+</ul>
+<p>Значит, среди четырёх лучших всегда найдётся подходящий. Трёх уже не хватает: на случайных тестах такая версия ошибается.</p>
+<h3 id="otvet">Ответ</h3>
+<p>Для каждой вершины <code>v</code> считаем, что она самая верхняя в каркасе, и перебираем <code>d</code>. Теперь веткой может быть и ребро к предку, потому что каркас туда не идёт. Варианты такие:</p>
+<ul>
+<li>обе половины: ребёнок <code>a</code> из <code>up</code> с <code>x &gt; d</code> и ребёнок <code>b</code> из <code>down</code> с <code>y &lt; d</code>, где <code>a ≠ b</code> и после них остаются две ветки длины <code>d</code>. Это 4 × 4 вариантов;</li>
+<li>каркас начинается в <code>v</code>: только половина <code>down</code>;</li>
+<li>каркас заканчивается в <code>v</code>: только половина <code>up</code>, ветки в <code>v</code> не нужны.</li>
+</ul>
+<h3 id="slozhnost">Сложность</h3>
+<p>Каждое состояние попадает в список один раз, у своего предка. Вместе с сортировкой получается O(n log n) времени и O(n) памяти. Дерево из 200 000 вершин считается за 0,2 секунды.</p>
+<p>Решение сошлось с полным перебором на 11 000 маленьких деревьев.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#sostoyaniya">Состояния</a></li><li><a href="#dve-poloviny">Две половины</a></li><li><a href="#perekhod">Переход</a></li><li><a href="#zapreshchennye-deti">Запрещённые дети</a></li><li><a href="#otvet">Ответ</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span><i class="k">typedef</i> <i class="t">long</i> <i class="t">long</i> ll;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> K = <i class="n">4</i>;                        <i class="c">// столько лучших детей хватает</i></span>
+<span></span>
+<span><i class="c">// Лучшие дети: (длина каркаса, номер ребёнка), дети разные, длины по убыванию.</i></span>
+<span><i class="k">struct</i> Best {</span>
+<span>    vector&lt;pair&lt;ll, <i class="t">int</i>&gt;&gt; a;</span>
+<span>    <i class="t">void</i> <i class="f">add</i>(ll len, <i class="t">int</i> child) {</span>
+<span>        <i class="k">for</i> (<i class="t">size_t</i> i = <i class="n">0</i>; i &lt; a.size(); i++)</span>
+<span>            <i class="k">if</i> (a[i].second == child) {</span>
+<span>                <i class="k">if</i> (a[i].first &gt;= len) <i class="k">return</i>;</span>
+<span>                a.erase(a.begin() + i);</span>
+<span>                <i class="k">break</i>;</span>
+<span>            }</span>
+<span>        <i class="t">size_t</i> i = <i class="n">0</i>;</span>
+<span>        <i class="k">while</i> (i &lt; a.size() &amp;&amp; a[i].first &gt;= len) i++;</span>
+<span>        a.insert(a.begin() + i, {len, child});</span>
+<span>        <i class="k">if</i> (a.size() &gt; K) a.pop_back();</span>
+<span>    }</span>
+<span>};</span>
+<span></span>
+<span><i class="k">struct</i> Item { <i class="t">int</i> d; ll len; <i class="t">int</i> child; };              <i class="c">// ветки длины d в вершине child</i></span>
+<span></span>
+<span><i class="t">int</i> n;</span>
+<span>vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; g[<i class="n">200005</i>];                       <i class="c">// (сосед, длина ребра)</i></span>
+<span>vector&lt;pair&lt;<i class="t">int</i>, ll&gt;&gt; down_[<i class="n">200005</i>], up_[<i class="n">200005</i>];       <i class="c">// (длина веток d, длина каркаса)</i></span>
+<span><i class="t">int</i> par[<i class="n">200005</i>], pw[<i class="n">200005</i>];                            <i class="c">// предок и длина ребра к нему</i></span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;n);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt; n; i++) {</span>
+<span>        <i class="t">int</i> u, v, w;</span>
+<span>        scanf(<i class="s">&quot;</i><i class="s">%d %d %d</i><i class="s">&quot;</i>, &amp;u, &amp;v, &amp;w);</span>
+<span>        g[u].push_back({v, w});</span>
+<span>        g[v].push_back({u, w});</span>
+<span>    }</span>
+<span>    vector&lt;<i class="t">int</i>&gt; order = {<i class="n">1</i>};                            <i class="c">// сначала предки, потом дети</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)order.size(); i++)</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i> [to, w] : g[order[i]])</span>
+<span>            <i class="k">if</i> (to != par[order[i]]) par[to] = order[i], pw[to] = w, order.push_back(to);</span>
+<span></span>
+<span>    ll ans = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = n - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) {</span>
+<span>        <i class="t">int</i> v = order[i];</span>
+<span>        vector&lt;<i class="t">int</i>&gt; len;                                <i class="c">// длины рёбер к детям</i></span>
+<span>        vector&lt;Item&gt; lo, hi;</span>
+<span>        <i class="k">for</i> (<i class="k">auto</i> [to, w] : g[v]) {</span>
+<span>            <i class="k">if</i> (to == par[v]) <i class="k">continue</i>;</span>
+<span>            len.push_back(w);</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [d, l] : down_[to]) lo.push_back({d, l + w, to});</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [d, l] : up_[to]) hi.push_back({d, l + w, to});</span>
+<span>            vector&lt;pair&lt;<i class="t">int</i>, ll&gt;&gt;().swap(down_[to]);</span>
+<span>            vector&lt;pair&lt;<i class="t">int</i>, ll&gt;&gt;().swap(up_[to]);</span>
+<span>        }</span>
+<span>        sort(len.begin(), len.end());</span>
+<span>        sort(lo.begin(), lo.end(), [](<i class="k">const</i> Item&amp; a, <i class="k">const</i> Item&amp; b) { <i class="k">return</i> a.d &lt; b.d; });</span>
+<span>        sort(hi.begin(), hi.end(), [](<i class="k">const</i> Item&amp; a, <i class="k">const</i> Item&amp; b) { <i class="k">return</i> a.d &gt; b.d; });</span>
+<span></span>
+<span>        vector&lt;array&lt;<i class="t">int</i>, <i class="n">3</i>&gt;&gt; cand;                     <i class="c">// (d, рёбер вниз, рёбер всего)</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> l = <i class="n">0</i>, r; l &lt; (<i class="t">int</i>)len.size(); l = r) {</span>
+<span>            <i class="k">for</i> (r = l; r &lt; (<i class="t">int</i>)len.size() &amp;&amp; len[r] == len[l]; r++) {}</span>
+<span>            <i class="t">int</i> all = r - l + (pw[v] == len[l]);</span>
+<span>            <i class="k">if</i> (all &gt;= <i class="n">2</i>) cand.push_back({len[l], r - l, all});</span>
+<span>        }</span>
+<span></span>
+<span>        down_[v].push_back({<i class="n">0</i>, <i class="n">0</i>});                     <i class="c">// каркас заканчивается в v</i></span>
+<span>        vector&lt;Best&gt; left(cand.size());</span>
+<span>        Best best;</span>
+<span>        <i class="t">size_t</i> p = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">size_t</i> j = <i class="n">0</i>; j &lt; cand.size(); j++) {      <i class="c">// d растёт, снизу ветки короче d</i></span>
+<span>            <i class="k">auto</i> [d, cnt, all] = cand[j];</span>
+<span>            <i class="k">for</i> (; p &lt; lo.size() &amp;&amp; lo[p].d &lt; d; p++) best.add(lo[p].len, lo[p].child);</span>
+<span>            left[j] = best;</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [l, to] : best.a)</span>
+<span>                <i class="k">if</i> (cnt - (pw[to] == d) &gt;= <i class="n">2</i>) {</span>
+<span>                    down_[v].push_back({d, l});</span>
+<span>                    <i class="k">break</i>;</span>
+<span>                }</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [l, to] : best.a)</span>
+<span>                <i class="k">if</i> (all - (pw[to] == d) &gt;= <i class="n">2</i>) ans = max(ans, l);</span>
+<span>        }</span>
+<span>        best = Best();</span>
+<span>        p = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = (<i class="t">int</i>)cand.size() - <i class="n">1</i>; j &gt;= <i class="n">0</i>; j--) { <i class="c">// d убывает, снизу ветки длиннее d</i></span>
+<span>            <i class="k">auto</i> [d, cnt, all] = cand[j];</span>
+<span>            <i class="k">for</i> (; p &lt; hi.size() &amp;&amp; hi[p].d &gt; d; p++) best.add(hi[p].len, hi[p].child);</span>
+<span>            <i class="k">if</i> (cnt &gt;= <i class="n">2</i>) {</span>
+<span>                ll l = <i class="n">0</i>;                               <i class="c">// каркас начинается в v</i></span>
+<span>                <i class="k">for</i> (<i class="k">auto</i> [x, to] : best.a)</span>
+<span>                    <i class="k">if</i> (cnt - (pw[to] == d) &gt;= <i class="n">2</i>) l = max(l, x);</span>
+<span>                up_[v].push_back({d, l});</span>
+<span>            }</span>
+<span>            <i class="k">for</i> (<i class="k">auto</i> [x, a] : best.a)                  <i class="c">// склеиваем две половины в v</i></span>
+<span>                <i class="k">for</i> (<i class="k">auto</i> [y, b] : left[j].a)</span>
+<span>                    <i class="k">if</i> (a != b &amp;&amp; all - (pw[a] == d) - (pw[b] == d) &gt;= <i class="n">2</i>) ans = max(ans, x + y);</span>
+<span>        }</span>
+<span>        <i class="k">for</i> (<i class="k">const</i> Item&amp; q : hi) ans = max(ans, q.len); <i class="c">// каркас приходит в v и заканчивается</i></span>
+<span>    }</span>
+<span>    printf(<i class="s">&quot;</i><i class="s">%lld</i><i class="s">\n</i><i class="s">&quot;</i>, ans);</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2025-1-a.html"><span>Предыдущая</span><b>A. Передатчик</b></a><a class="next" href="../../site/zhauty/2025-1-c.html"><span>Следующая</span><b>C. Максимизация стиля</b></a></div></nav>
+</main>
+</body>
+</html>

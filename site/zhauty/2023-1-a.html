@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Холм — Жауты 2023, разбор</title>
+<meta name="description" content="Дана таблица n × m, n, m ≤ 2500. В клетке стоит цифра или знак X, это закрытая клетка. Холм занимает несколько строк подряд. В каждой его строке взят один отрезок, и каждый нижний отрезок целиком…">
+<meta property="og:title" content="A. Холм — Жауты 2023, разбор">
+<meta property="og:description" content="Дана таблица n × m, n, m ≤ 2500. В клетке стоит цифра или знак X, это закрытая клетка. Холм занимает несколько строк подряд. В каждой его строке взят один отрезок, и каждый нижний отрезок целиком…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2023-1-a.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2023-1-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">A</span><div>
+<h1><span class="sr">A. </span>Холм</h1>
+<p><a href="../../#zhauty-2023">Жауты 2023</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%A5%D0%BE%D0%BB%D0%BC/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2023-1-a.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2023-1-a.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202023/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%A5%D0%BE%D0%BB%D0%BC/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="36.2"><time>0:36</time> Простая идея</button></li><li><button type="button" data-at="62.9"><time>1:02</time> Столбики</button></li><li><button type="button" data-at="100.8"><time>1:40</time> Ступени</button></li><li><button type="button" data-at="128.0"><time>2:08</time> Стек</button></li><li><button type="button" data-at="174.6"><time>2:54</time> Код</button></li><li><button type="button" data-at="197.9"><time>3:17</time> Мораль</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Дана таблица n × m, n, m ≤ 2500. В клетке стоит цифра или знак X, это закрытая клетка. Холм занимает несколько строк подряд. В каждой его строке взят один отрезок, и каждый нижний отрезок целиком накрывает верхний. Закрытых клеток в холме быть не должно. Нужна самая большая сумма цифр в холме.</p>
+<p><strong>Пример.</strong></p>
+<pre><code>5175
+312X
+1XX9
+20X8
+</code></pre>
+<p>Лучший холм — первые три клетки в двух верхних строках: 5 + 1 + 7 + 3 + 1 + 2 = 19.</p>
+<h3 id="stolbiki">Столбики</h3>
+<p>Выберем строку, на которой холм стоит. Для каждого столбца <code>j</code> посчитаем <code>up[j]</code> — сколько свободных клеток идёт вверх подряд, начиная с этой строки. Получаются столбики разной высоты.</p>
+<p><strong>Холм целиком помещается внутри столбиков.</strong> Каждый нижний отрезок накрывает верхний, поэтому под клеткой холма до самого низа тоже клетки холма. Все они свободны, значит, столбик в этом столбце не ниже.</p>
+<p>Когда переходим на строку ниже, каждый столбик вырастает на единицу или обнуляется, если новая клетка закрыта.</p>
+<h3 id="kazhdyy-ryad-berem-tselikom">Каждый ряд берём целиком</h3>
+<p>Цифры не бывают отрицательными. Поэтому идём снизу вверх и каждый ряд занимаем как можно шире: это не уменьшает сумму и оставляет больше места для следующих рядов.</p>
+<p>На высоте <code>h</code> доступны только столбцы с <code>up[j] ≥ h</code>. Пока все столбики под рядом достаточно высокие, ряд не меняется. Когда короткий столбик кончается, ряд сужается или распадается на части. Холм может пойти дальше только по одной из них.</p>
+<h3 id="stupeni">Ступени</h3>
+<p>Назовём ступенью прямоугольник: столбцы от <code>l</code> до <code>r</code> и все ряды, пока отрезок остаётся одним и тем же. На ступени стоят следующие ступени, и холм выбирает среди них самую дорогую:</p>
+<p><code>стоимость ступени = сумма в прямоугольнике + самая дорогая ступень на ней</code>.</p>
+<p>Сумму в прямоугольнике за O(1) дают двумерные префиксные суммы. Ответ для этой строки — стоимость самой нижней ступени.</p>
+<h3 id="odin-prokhod-so-stekom">Один проход со стеком</h3>
+<p>Идём по столбцам слева направо. В стеке лежат открытые ступени от низкой к высокой. Для каждой помним высоту, левый край и самую дорогую ступень, которая на ней стоит. На дне стека лежит пустая ступень высоты 0, в ней соберётся ответ для этой строки.</p>
+<p>Пришёл столбец <code>j</code>. Пока верхняя ступень выше, чем <code>up[j]</code>, её верхняя часть закончилась, и правый край этой части — <code>j − 1</code>.</p>
+<ol>
+<li>Эта часть начинается на высоте <code>low</code>. Это максимум из <code>up[j]</code> и высоты следующей ступени в стеке.</li>
+<li>Считаем её стоимость: сумма в прямоугольнике плюс лучшее, что стояло на ней.</li>
+<li>Если следующая ступень в стеке не ниже <code>up[j]</code>, верхняя закончилась совсем. Снимаем её и отдаём стоимость той, что под ней.</li>
+<li>Иначе закончился только верх. Ступень остаётся в стеке, её высота становится <code>up[j]</code>, а посчитанная стоимость теперь лучшее, что на ней стоит.</li>
+</ol>
+<p>Если столбец выше верхней ступени, кладём в стек новую. После последнего столбца добавляем ещё один высоты 0, он закрывает все ступени.</p>
+<p>Каждый столбец один раз попадает в стек и один раз уходит, поэтому на строку нужно O(m).</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<p>Пять строк, холм стоит на нижней.</p>
+<pre><code>2 1 X X 1 9 7 2
+1 X 8 6 4 3 5 X
+2 5 7 3 X 4 1 2
+X 2 6 1 3 2 4 1
+3 1 4 2 5 1 2 3
+</code></pre>
+<p>Высоты столбиков: 1, 3, 4, 4, 2, 5, 5, 3.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Ступень</th>
+<th>Столбцы</th>
+<th>Ряды</th>
+<th>Сумма</th>
+<th>Лучшее на ней</th>
+<th>Стоимость</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>слева, верхняя</td>
+<td>3–⁠4</td>
+<td>4</td>
+<td>14</td>
+<td>0</td>
+<td>14</td>
+</tr>
+<tr>
+<td>слева, нижняя</td>
+<td>2–⁠4</td>
+<td>3</td>
+<td>15</td>
+<td>14</td>
+<td>29</td>
+</tr>
+<tr>
+<td>справа, верхняя</td>
+<td>6–⁠7</td>
+<td>4–⁠5</td>
+<td>24</td>
+<td>0</td>
+<td>24</td>
+</tr>
+<tr>
+<td>справа, нижняя</td>
+<td>6–⁠8</td>
+<td>3</td>
+<td>7</td>
+<td>24</td>
+<td>31</td>
+</tr>
+<tr>
+<td>общая</td>
+<td>2–⁠8</td>
+<td>2</td>
+<td>19</td>
+<td>31</td>
+<td>50</td>
+</tr>
+<tr>
+<td>самая нижняя</td>
+<td>1–⁠8</td>
+<td>1</td>
+<td>21</td>
+<td>50</td>
+<td><strong>71</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>n = 1.</strong> Самый дорогой отрезок без закрытых клеток.</li>
+<li><strong>Закрытых клеток нет.</strong> Вся таблица.</li>
+<li><strong>n, m ≤ 50.</strong> Для каждой строки и каждого отрезка считаем лучший холм, который им кончается. Отрезок строкой выше перебираем.</li>
+<li><strong>n, m ≤ 300.</strong> То же самое, но лучший холм среди всех отрезков внутри [l, r] берём из ответов для [l + 1, r] и [l, r − 1]. Получается O(nm<sup>2</sup>).</li>
+<li><strong>Без ограничений.</strong> Столбики и стек.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>O(nm). Таблица 2500 × 2500 считается примерно за 0,1 секунды.</p>
+<p>Решение сошлось с динамикой по всем отрезкам на 2900 случайных таблицах.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#stolbiki">Столбики</a></li><li><a href="#kazhdyy-ryad-berem-tselikom">Каждый ряд берём целиком</a></li><li><a href="#stupeni">Ступени</a></li><li><a href="#odin-prokhod-so-stekom">Один проход со стеком</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="t">int</i> n, m, ans;</span>
+<span><i class="t">int</i> sum[<i class="n">2505</i>][<i class="n">2505</i>];                     <i class="c">// сумма чисел в верхнем левом углу таблицы</i></span>
+<span><i class="t">int</i> up[<i class="n">2505</i>];                            <i class="c">// высота столбика: свободные клетки подряд вверх</i></span>
+<span><i class="t">int</i> h[<i class="n">2505</i>], l[<i class="n">2505</i>], best[<i class="n">2505</i>];        <i class="c">// стек ступеней: высота, левый край, лучшее на ней</i></span>
+<span></span>
+<span><i class="t">int</i> <i class="f">rect</i>(<i class="t">int</i> a, <i class="t">int</i> b, <i class="t">int</i> c, <i class="t">int</i> d) {   <i class="c">// строки a..b, столбцы c..d</i></span>
+<span>    <i class="k">return</i> sum[b][d] - sum[a - <i class="n">1</i>][d] - sum[b][c - <i class="n">1</i>] + sum[a - <i class="n">1</i>][c - <i class="n">1</i>];</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">solve</i>(<i class="t">int</i> i) {                      <i class="c">// холм стоит на строке i</i></span>
+<span>    <i class="t">int</i> top = <i class="n">0</i>;                         <i class="c">// h[0] = 0, в best[0] соберётся ответ</i></span>
+<span>    best[<i class="n">0</i>] = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> j = <i class="n">1</i>; j &lt;= m + <i class="n">1</i>; j++) {   <i class="c">// up[m + 1] = 0 закроет все ступени</i></span>
+<span>        <i class="k">while</i> (h[top] &gt; up[j]) {</span>
+<span>            <i class="t">int</i> low = max(up[j], h[top - <i class="n">1</i>]);</span>
+<span>            <i class="t">int</i> cost = best[top] + rect(i - h[top] + <i class="n">1</i>, i - low, l[top], j - <i class="n">1</i>);</span>
+<span>            <i class="k">if</i> (h[top - <i class="n">1</i>] &gt;= up[j]) {</span>
+<span>                top--;                   <i class="c">// ступень закончилась</i></span>
+<span>                best[top] = max(best[top], cost);</span>
+<span>            } <i class="k">else</i> {</span>
+<span>                h[top] = up[j];          <i class="c">// закончился только верх ступени</i></span>
+<span>                best[top] = cost;</span>
+<span>            }</span>
+<span>        }</span>
+<span>        <i class="k">if</i> (h[top] &lt; up[j]) {</span>
+<span>            top++;</span>
+<span>            h[top] = up[j];</span>
+<span>            l[top] = j;</span>
+<span>            best[top] = <i class="n">0</i>;</span>
+<span>        }</span>
+<span>    }</span>
+<span>    ans = max(ans, best[<i class="n">0</i>]);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    cin &gt;&gt; n &gt;&gt; m;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) {</span>
+<span>        string s;</span>
+<span>        cin &gt;&gt; s;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">1</i>; j &lt;= m; j++) {</span>
+<span>            <i class="t">int</i> x = <i class="n">0</i>;</span>
+<span>            <i class="k">if</i> (s[j - <i class="n">1</i>] == <i class="s">&#x27;</i><i class="s">X</i><i class="s">&#x27;</i>) {</span>
+<span>                up[j] = <i class="n">0</i>;</span>
+<span>            } <i class="k">else</i> {</span>
+<span>                up[j]++;</span>
+<span>                x = s[j - <i class="n">1</i>] - <i class="s">&#x27;</i><i class="s">0</i><i class="s">&#x27;</i>;</span>
+<span>            }</span>
+<span>            sum[i][j] = x + sum[i - <i class="n">1</i>][j] + sum[i][j - <i class="n">1</i>] - sum[i - <i class="n">1</i>][j - <i class="n">1</i>];</span>
+<span>        }</span>
+<span>        solve(i);</span>
+<span>    }</span>
+<span>    cout &lt;&lt; ans &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2024-2-c.html"><span>Предыдущая: Жауты 2024, день 2</span><b>C. Алихан и учёба</b></a><a class="next" href="../../site/zhauty/2023-1-b.html"><span>Следующая</span><b>B. Два дерева</b></a></div></nav>
+</main>
+</body>
+</html>

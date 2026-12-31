@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Страусы — Жауты 2025, разбор</title>
+<meta name="description" content="В ряд стоят n страусов, n ≤ 5·10⁵. Фото — это несколько страусов подряд, и самый высокий на нём должен быть ровно один. Каждый страус попадает не больше чем на одно фото. Для каждого из q чисел m…">
+<meta property="og:title" content="A. Страусы — Жауты 2025, разбор">
+<meta property="og:description" content="В ряд стоят n страусов, n ≤ 5·10⁵. Фото — это несколько страусов подряд, и самый высокий на нём должен быть ровно один. Каждый страус попадает не больше чем на одно фото. Для каждого из q чисел m…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2025-2-a.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2025-2-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">A</span><div>
+<h1><span class="sr">A. </span>Страусы</h1>
+<p><a href="../../#zhauty-2025">Жауты 2025</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%202/A.%20%D0%A1%D1%82%D1%80%D0%B0%D1%83%D1%81%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2025-2-a.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2025-2-a.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%202/A.%20%D0%A1%D1%82%D1%80%D0%B0%D1%83%D1%81%D1%8B/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="13.6"><time>0:13</time> Условие</button></li><li><button type="button" data-at="42.4"><time>0:42</time> Вопрос</button></li><li><button type="button" data-at="59.3"><time>0:59</time> Высокие</button></li><li><button type="button" data-at="81.4"><time>1:21</time> Выигрыш</button></li><li><button type="button" data-at="102.3"><time>1:42</time> Жадность</button></li><li><button type="button" data-at="121.0"><time>2:01</time> Передумать</button></li><li><button type="button" data-at="149.1"><time>2:29</time> По шагам</button></li><li><button type="button" data-at="172.6"><time>2:52</time> Код</button></li><li><button type="button" data-at="192.9"><time>3:12</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>В ряд стоят n страусов, n ≤ 5·10<sup>5</sup>. Фото — это несколько страусов подряд, и самый высокий на нём должен быть ровно один. Каждый страус попадает не больше чем на одно фото. Для каждого из q чисел m нужно найти, за какое наименьшее количество фото можно снять ровно m страусов.</p>
+<p><strong>Пример.</strong> Пусть росты 1 2 1 2 1 2. Двух страусов снимет одно фото, пятерых — два (1 2 1 и 2 1), а всех шестерых — только три.</p>
+<h3 id="perevernem-vopros">Перевернём вопрос</h3>
+<p>Пусть <code>best[k]</code> — самое большое количество страусов, которое можно снять на <code>k</code> фото. Тогда ответ для <code>m</code> — наименьшее <code>k</code>, при котором <code>best[k] ≥ m</code>.</p>
+<p>Если сняли больше, чем нужно, лишних страусов можно убирать с краёв фото, пока на нём не останется один самый высокий. А меньше чем до <code>k</code> страусов убирать не придётся: <code>m &gt; best[k − 1] ≥ k − 1</code>.</p>
+<p>Числа <code>best[k]</code> растут, поэтому ответы для всех <code>m</code> находятся одним проходом.</p>
+<h3 id="vazhny-tolko-samye-vysokie">Важны только самые высокие</h3>
+<p>Найдём самый большой рост во всём ряду. Пусть он встречается <code>c</code> раз. Эти страусы делят ряд на <code>c + 1</code> промежутков (некоторые могут быть пустыми).</p>
+<p>На одном фото может быть только один из них. Зато вместе с ним помещаются оба соседних промежутка целиком. Назовём их сумму <strong>выигрышем</strong> этого страуса: <code>gain[i] = gap[i − 1] + gap[i]</code>.</p>
+<p>Фото без самых высоких не нужны. Такое фото целиком лежит в одном промежутке. Есть два случая:</p>
+<ul>
+<li>Рядом с промежутком есть высокий страус, которого ещё не сняли. Возьмём ближайшее к нему фото из этого промежутка и продлим до него. Фото столько же, а страусов больше.</li>
+<li>Все соседние высокие уже сняты. Продлим их фото на весь промежуток. Снятых не меньше, а наше фото освободилось для другого высокого страуса.</li>
+</ul>
+<p>Значит, нужно выбрать <code>k</code> высоких страусов так, чтобы рядом с ними оказалось как можно больше остальных.</p>
+<h3 id="poka-foto-malo-sosednikh-ne-berem">Пока фото мало, соседних не берём</h3>
+<p>Если выбрать двух соседних высоких, их общий промежуток посчитается только один раз.</p>
+<p><strong>Если 2k ≤ c + 1, есть лучший выбор без соседних.</strong> Среди лучших выборов возьмём тот, где закрыто больше всего промежутков, и пусть в нём выбраны соседние. Тогда закрыто не больше <code>2k − 1 &lt; c + 1</code> промежутков, то есть какой-то промежуток остался. Пусть он справа (слева всё так же). Возьмём ближайший такой промежуток и последнюю пару соседних перед ним. После этой пары высокие выбраны ровно через одного. Сдвинем их на одного вправо, начиная со второго в паре. Все закрытые промежутки остались закрытыми, и добавился ещё один. Противоречие.</p>
+<p><strong>Если 2k ≥ c + 1, можно закрыть все промежутки.</strong> Для этого хватает высоких через одного. Каждое следующее фото добавляет ровно одного страуса: <code>best[k] = (n − c) + k</code>.</p>
+<h3 id="zhadnost-kotoraya-umeet-peredumat">Жадность, которая умеет передумать</h3>
+<p>Осталась известная задача: в ряду чисел выбрать <code>k</code> штук без соседних, чтобы сумма была наибольшей. Нужны ответы сразу для всех <code>k</code>.</p>
+<p>Возьмём самое большое число <code>x</code>, его соседей назовём <code>a</code> и <code>b</code>. Есть лучший ответ, где выбрано либо <code>x</code>, либо оба соседа сразу. Если выбран только один сосед, заменим его на <code>x</code>. Если ни одного, заменим на <code>x</code> любое выбранное число. Сумма от этого не уменьшится.</p>
+<p>Поэтому каждый шаг такой:</p>
+<ol>
+<li>прибавляем <code>x</code> к сумме;</li>
+<li>убираем из ряда <code>a</code>, <code>x</code>, <code>b</code>;</li>
+<li>на их место ставим <code>a + b − x</code>.</li>
+</ol>
+<p>Если потом взять новое число, <code>x</code> сократится, и в сумме останутся <code>a</code> и <code>b</code>. Выбранных чисел при этом станет ровно на одно больше. Это и есть возможность передумать.</p>
+<p>Если <code>x</code> стоит с краю, второго соседа у него нет, и передумать нельзя. Тогда просто убираем <code>x</code> вместе с единственным соседом. В коде на этом месте остаётся очень маленькое число, которое никогда не выбирается.</p>
+<h3 id="primer-po-shagam">Пример по шагам</h3>
+<p>Пять самых высоких, промежутки 3, 3, 4, 2, 1, 2, всего 20 страусов. Выигрыши: 6, 7, 6, 3, 3.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Фото</th>
+<th>Берём</th>
+<th>Сумма</th>
+<th>Ряд после шага</th>
+<th>Снято страусов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>7</td>
+<td>5, 3, 3</td>
+<td>7 + 1 = 8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>12</td>
+<td>3</td>
+<td>12 + 2 = 14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>15</td>
+<td>пусто</td>
+<td>15 + 3 = 18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>–</td>
+<td>15</td>
+<td></td>
+<td>19</td>
+</tr>
+<tr>
+<td>5</td>
+<td>–</td>
+<td>15</td>
+<td></td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>На втором шаге сумма 12 — это 6 + 6: вместо семёрки взяли двух её соседей.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>q = 1, m = n.</strong> Нужно снять всех, поэтому ответ <code>c</code>.</li>
+<li><strong>n, q ≤ 20.</strong> Полный перебор.</li>
+<li><strong>Каждый рост не больше двух раз.</strong> Тогда <code>c ≤ 2</code>. Одного фото хватает, если <code>m ≤ max(gain) + 1</code>, иначе нужны два.</li>
+<li><strong>n, q ≤ 100.</strong> Динамика по самым высоким: сколько рассмотрели, сколько фото сделали и занят ли последний промежуток. Хватает даже медленных переходов.</li>
+<li><strong>n, q ≤ 5000.</strong> Та же динамика с переходами за O(1), всего O(n<sup>2</sup>).</li>
+<li><strong>q = 1.</strong> Каждое следующее фото добавляет не больше, чем предыдущее. Поэтому для одного запроса можно подобрать штраф за фото двоичным поиском.</li>
+<li><strong>Без ограничений.</strong> Жадность с возможностью передумать.</li>
+</ol>
+<h3 id="slozhnost">Сложность</h3>
+<p>Самое большое число достаём из кучи, а соседей храним в двусвязном списке. Каждый шаг убирает два числа, всего O(n log n + q). При n = q = 500 000 решение работает 0,1 секунды.</p>
+<p>Ответы сошлись с медленным решением, которое перебирает все фото, на 5000 случайных рядов.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#perevernem-vopros">Перевернём вопрос</a></li><li><a href="#vazhny-tolko-samye-vysokie">Важны только самые высокие</a></li><li><a href="#poka-foto-malo-sosednikh-ne-berem">Пока фото мало, соседних не берём</a></li><li><a href="#zhadnost-kotoraya-umeet-peredumat">Жадность, которая умеет передумать</a></li><li><a href="#primer-po-shagam">Пример по шагам</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">readInt</i>() {</span>
+<span>    <i class="t">int</i> c = getchar_unlocked(), x = <i class="n">0</i>;</span>
+<span>    <i class="k">while</i> (c &lt; <i class="s">&#x27;</i><i class="s">0</i><i class="s">&#x27;</i>) c = getchar_unlocked();</span>
+<span>    <i class="k">for</i> (; c &gt;= <i class="s">&#x27;</i><i class="s">0</i><i class="s">&#x27;</i>; c = getchar_unlocked()) x = x * <i class="n">10</i> + c - <i class="s">&#x27;</i><i class="s">0</i><i class="s">&#x27;</i>;</span>
+<span>    <i class="k">return</i> x;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    <i class="t">int</i> n = readInt();</span>
+<span>    vector&lt;<i class="t">int</i>&gt; h(n);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i>&amp; x : h) x = readInt();</span>
+<span>    <i class="t">int</i> top = *max_element(h.begin(), h.end());</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; gap(<i class="n">1</i>, <i class="n">0</i>);              <i class="c">// сколько страусов до, между и после самых высоких</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x : h)</span>
+<span>        <i class="k">if</i> (x == top) gap.push_back(<i class="n">0</i>);</span>
+<span>        <i class="k">else</i> gap.back()++;</span>
+<span>    <i class="t">int</i> c = gap.size() - <i class="n">1</i>;             <i class="c">// количество самых высоких</i></span>
+<span></span>
+<span>    <i class="k">const</i> <i class="t">long</i> <i class="t">long</i> NONE = <i class="n">-1e15</i>;       <i class="c">// такой промежуток выбирать нельзя</i></span>
+<span>    vector&lt;<i class="t">long</i> <i class="t">long</i>&gt; gain(c + <i class="n">2</i>, NONE);</span>
+<span>    vector&lt;<i class="t">int</i>&gt; L(c + <i class="n">2</i>), R(c + <i class="n">2</i>);</span>
+<span>    vector&lt;<i class="t">char</i>&gt; dead(c + <i class="n">2</i>, <i class="n">0</i>);</span>
+<span>    priority_queue&lt;pair&lt;<i class="t">long</i> <i class="t">long</i>, <i class="t">int</i>&gt;&gt; heap;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt;= c + <i class="n">1</i>; i++) {</span>
+<span>        L[i] = i - <i class="n">1</i>, R[i] = i + <i class="n">1</i>;</span>
+<span>        <i class="k">if</i> (i &gt;= <i class="n">1</i> &amp;&amp; i &lt;= c) {</span>
+<span>            gain[i] = gap[i - <i class="n">1</i>] + gap[i];</span>
+<span>            heap.push({gain[i], i});</span>
+<span>        }</span>
+<span>    }</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; best(c + <i class="n">1</i>, <i class="n">0</i>);         <i class="c">// best[k] — больше всего страусов на k фото</i></span>
+<span>    <i class="t">long</i> <i class="t">long</i> sum = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> k = <i class="n">1</i>; k &lt;= c; k++) {</span>
+<span>        <i class="k">if</i> (<i class="n">2</i> * k &gt; c + <i class="n">1</i>) {            <i class="c">// все промежутки уже на фото</i></span>
+<span>            best[k] = n - c + k;</span>
+<span>            <i class="k">continue</i>;</span>
+<span>        }</span>
+<span>        <i class="k">while</i> (dead[heap.top().second] || heap.top().first != gain[heap.top().second]) heap.pop();</span>
+<span>        <i class="t">int</i> i = heap.top().second;</span>
+<span>        heap.pop();</span>
+<span>        sum += gain[i];</span>
+<span>        best[k] = sum + k;</span>
+<span>        <i class="t">int</i> a = L[i], b = R[i];         <i class="c">// склеиваем i с соседями: «передумать» и взять их вместо i</i></span>
+<span>        gain[i] = (a &lt; <i class="n">1</i> || b &gt; c) ? NONE : gain[a] + gain[b] - gain[i];</span>
+<span>        <i class="k">if</i> (a &gt;= <i class="n">1</i>) dead[a] = <i class="n">1</i>, L[i] = L[a], R[L[i]] = i;</span>
+<span>        <i class="k">if</i> (b &lt;= c) dead[b] = <i class="n">1</i>, R[i] = R[b], L[R[i]] = i;</span>
+<span>        heap.push({gain[i], i});</span>
+<span>    }</span>
+<span></span>
+<span>    vector&lt;<i class="t">int</i>&gt; ans(n + <i class="n">1</i>);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> m = <i class="n">1</i>, k = <i class="n">1</i>; m &lt;= n; m++) {</span>
+<span>        <i class="k">while</i> (best[k] &lt; m) k++;</span>
+<span>        ans[m] = k;</span>
+<span>    }</span>
+<span>    string out;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> q = readInt(); q--;) out += to_string(ans[readInt()]) + <i class="s">&#x27;</i><i class="s">\n</i><i class="s">&#x27;</i>;</span>
+<span>    fputs(out.c_str(), stdout);</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2025-1-c.html"><span>Предыдущая: Жауты 2025, день 1</span><b>C. Максимизация стиля</b></a><a class="next" href="../../site/zhauty/2025-2-b.html"><span>Следующая</span><b>B. Горные туристы</b></a></div></nav>
+</main>
+</body>
+</html>

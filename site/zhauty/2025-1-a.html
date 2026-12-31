@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Передатчик — Жауты 2025, разбор</title>
+<meta name="description" content="Передатчик отправляет n битов (n ≤ 1000), но часть позиций сломана, и их биты пропадают. Остальные биты приходят в том же порядке. Можно сделать не больше 10 передач и нужно вернуть все сломанные…">
+<meta property="og:title" content="A. Передатчик — Жауты 2025, разбор">
+<meta property="og:description" content="Передатчик отправляет n битов (n ≤ 1000), но часть позиций сломана, и их биты пропадают. Остальные биты приходят в том же порядке. Можно сделать не больше 10 передач и нужно вернуть все сломанные…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2025-1-a.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2025-1-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">A</span><div>
+<h1><span class="sr">A. </span>Передатчик</h1>
+<p><a href="../../#zhauty-2025">Жауты 2025</a>, день 1</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%82%D1%87%D0%B8%D0%BA/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2025-1-a.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2025-1-a.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202025/%D0%94%D0%B5%D0%BD%D1%8C%201/A.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%82%D1%87%D0%B8%D0%BA/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="11.2"><time>0:11</time> Условие</button></li><li><button type="button" data-at="35.4"><time>0:35</time> По одной</button></li><li><button type="button" data-at="55.6"><time>0:55</time> Столбики</button></li><li><button type="button" data-at="80.9"><time>1:20</time> Номера</button></li><li><button type="button" data-at="99.9"><time>1:39</time> Пример</button></li><li><button type="button" data-at="123.1"><time>2:03</time> Оценка</button></li><li><button type="button" data-at="142.1"><time>2:22</time> Код</button></li><li><button type="button" data-at="157.9"><time>2:37</time> Итог</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>Передатчик отправляет n битов (n ≤ 1000), но часть позиций сломана, и их биты пропадают. Остальные биты приходят в том же порядке. Можно сделать не больше 10 передач и нужно вернуть все сломанные позиции.</p>
+<h3 id="prostoy-sposob">Простой способ</h3>
+<p>Отправим единицу только с позиции <code>i</code>, а с остальных нули. Если в ответе есть единица, позиция <code>i</code> работает. На каждую позицию уходит одна передача, поэтому так решается только подзадача с n ≤ 10.</p>
+<h3 id="glavnoe-nablyudenie">Главное наблюдение</h3>
+<p>Порядок битов сохраняется, а сломанные позиции всё время одни и те же. Поэтому <code>j</code>-й дошедший бит в каждой передаче приходит с одной и той же позиции.</p>
+<p>Запишем ответы нескольких передач друг под другом. Столбик номер <code>j</code> — это всё, что отправила <code>j</code>-я рабочая позиция. Если у всех позиций столбики разные, по столбику сразу видно, чей он.</p>
+<h3 id="nomera-v-dvoichnoy-zapisi">Номера в двоичной записи</h3>
+<p>Разные столбики проще всего получить из номеров: в передаче <code>k</code> позиция <code>i</code> отправляет <code>k</code>-й двоичный разряд числа <code>i</code>. Тогда столбик — это номер позиции, записанный по разрядам. Собираем номер обратно: <code>pos[j] |= got[j] &lt;&lt; k</code>.</p>
+<p>2<sup>10</sup> = 1024 ≥ 1000, поэтому десяти передач хватает.</p>
+<p><strong>Пример.</strong> n = 8, сломаны 2, 5 и 6.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>передача</th>
+<th>отправили</th>
+<th>получили</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (× 1)</td>
+<td>0 1 0 1 0 1 0 1</td>
+<td>0 1 1 0 1</td>
+</tr>
+<tr>
+<td>2 (× 2)</td>
+<td>0 0 1 1 0 0 1 1</td>
+<td>0 0 1 0 1</td>
+</tr>
+<tr>
+<td>3 (× 4)</td>
+<td>0 0 0 0 1 1 1 1</td>
+<td>0 0 0 1 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Столбики справа дают номера 0, 1, 3, 4, 7. Не хватает 2, 5 и 6, они и сломаны.</p>
+<h3 id="pochemu-nelzya-menshe">Почему нельзя меньше</h3>
+<p>Пусть работает только одна позиция. Тогда каждая передача приносит один бит, и за <code>k</code> передач возможны не больше 2<sup>k</sup> разных наборов ответов. Чтобы различить n позиций, нужно 2<sup>k</sup> ≥ n. Для n = 1000 девяти передач мало: 2<sup>9</sup> = 512.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ul>
+<li><strong>Сломана ровно одна позиция.</strong> Двоичный поиск: левая половина отрезка отправляет нули, правая единицы. По тому, чего не хватило, видно, в какой половине поломка.</li>
+<li><strong>Нет соседних сломанных позиций.</strong> Хватает двух передач. Разобьём позиции на пары. В первой передаче пары отправляют 0 0, 1 1, 0 0, 1 1 и так далее, и видно, в каких парах пропал бит. Во второй позиции отправляют 0 1 0 1 …, и видно, какой именно бит пары пропал.</li>
+</ul>
+<p>Полное решение можно получить и из двоичного поиска: делить пополам сразу все отрезки. Это те же номера, только разряды идут от старшего к младшему.</p>
+<h3 id="slozhnost">Сложность</h3>
+<p>⌈log<sub>2</sub> n⌉ передач и O(n log n) действий.</p>
+<p>Решение проверено на всех наборах поломок при n ≤ 14 и на тысячах случайных тестов с n до 1000.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#prostoy-sposob">Простой способ</a></li><li><a href="#glavnoe-nablyudenie">Главное наблюдение</a></li><li><a href="#nomera-v-dvoichnoy-zapisi">Номера в двоичной записи</a></li><li><a href="#pochemu-nelzya-menshe">Почему нельзя меньше</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&quot;transmitter.h&quot;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span>vector&lt;<i class="t">int</i>&gt; guess(<i class="t">int</i> n) {</span>
+<span>    vector&lt;<i class="t">int</i>&gt; pos;                            <i class="c">// pos[j] — откуда пришёл j-й дошедший бит</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> k = <i class="n">0</i>; (<i class="n">1</i> &lt;&lt; k) &lt; n; k++) {        <i class="c">// передаём k-й двоичный разряд номера</i></span>
+<span>        vector&lt;<i class="t">int</i>&gt; b(n);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) b[i] = i &gt;&gt; k &amp; <i class="n">1</i>;</span>
+<span>        vector&lt;<i class="t">int</i>&gt; got = transmit(b);</span>
+<span>        pos.resize(got.size());</span>
+<span>        <i class="k">for</i> (<i class="t">size_t</i> j = <i class="n">0</i>; j &lt; got.size(); j++) pos[j] |= got[j] &lt;&lt; k;</span>
+<span>    }</span>
+<span>    vector&lt;<i class="t">int</i>&gt; broken;                         <i class="c">// номера, которых нет среди дошедших</i></span>
+<span>    <i class="t">size_t</i> j = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++)</span>
+<span>        <i class="k">if</i> (j &lt; pos.size() &amp;&amp; pos[j] == i) j++;</span>
+<span>        <i class="k">else</i> broken.push_back(i);</span>
+<span>    <i class="k">return</i> broken;</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2026-2-c.html"><span>Предыдущая: Жауты 2026, день 2</span><b>C. Лампочки</b></a><a class="next" href="../../site/zhauty/2025-1-b.html"><span>Следующая</span><b>B. Ёлка</b></a></div></nav>
+</main>
+</body>
+</html>
