@@ -1,103 +1,94 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <iostream>
+#include <vector>
 using namespace std;
 
-const int M = 100000;       // наибольшее значение элемента
+// Клетка S полоски закрашена, если сумму S можно собрать из взятых чисел.
+// Сами клетки не храним. Про полоску помним сумму P и номер k последней записи истории.
+// Запись: период per появился, когда сумма полоски была sum, а до неё шла запись prv.
+int per[105], prv[105];
+long long sum[105];
+bool jump[105];                  // это число было больше всей прежней суммы
+int cnt = 0;                        // сколько записей, нумеруем с единицы
 
-// Строка s длины P + 1: s[S] = 1, если сумму S можно собрать из взятых чисел.
-// Новое число x (не меньше прежних) подходит <=> x — период строки s.
-// Уровень хранит наименьший период p и сумму P0, при которой он появился.
-struct Level {
-    int p;
-    long long P0;
-    bool jump;              // число p было больше всей прежней суммы
-    int prev;
-};
-vector<Level> lev;
-
-struct State { int top; long long P; };
-
-// префикс [0..w] строки состояния — палиндром?
-bool palindrome(State s, long long w) {
-    while (w <= s.P) {
-        if (w == s.P) return true;                      // вся строка — палиндром
-        const Level& L = lev[s.top];
-        if ((s.P - w) % L.p == 0) return true;
-        if (w >= L.p) return false;
-        s = {L.prev, L.P0};
+// палиндром ли начало полоски, клетки от 0 до w
+bool palindrome(int k, long long P, long long w) {
+    while (w <= P) {
+        if (w == P) return true;                // вся полоска симметрична
+        if ((P - w) % per[k] == 0) return true; // сдвиг кратен периоду
+        if (w >= per[k]) return false;          // кусок длиннее периода
+        P = sum[k];                             // берём полоску постарше
+        k = prv[k];
     }
-    return false;
+    return false;                               // кончился на пустой клетке
 }
 
-bool add(State& s, int x) {
-    if (x > s.P) {
-        bool same = false;                              // x продолжает старый период?
-        if (s.top != -1) {
-            const Level& L = lev[s.top];
-            same = L.jump && x % L.p == 0 && x <= s.P + L.p;
-        }
-        if (!same) {
-            lev.push_back({x, s.P, true, s.top});
-            s.top = lev.size() - 1;
-        }
-    } else if (x % lev[s.top].p != 0) {
-        long long w = s.P - x;                          // [0..w] — палиндром?
-        if (w >= lev[s.top].p || !palindrome(s, w)) return false;
-        lev.push_back({x, s.P, false, s.top});
-        s.top = lev.size() - 1;
+// добавить x, не меньшее всех взятых; false, если жадность ломается
+bool add(int& k, long long& P, int x) {
+    bool change;                                // меняется ли период
+    if (x <= P) {
+        if (!palindrome(k, P, P - x)) return false;
+        change = x % per[k] != 0;
+    } else {                                    // x за концом полоски
+        change = k == 0 || !jump[k] || x % per[k] != 0 || x > P + per[k];
     }
-    s.P += x;
+    if (change) {
+        cnt++;
+        per[cnt] = x;
+        sum[cnt] = P;
+        prv[cnt] = k;
+        jump[cnt] = x > P;
+        k = cnt;
+    }
+    P += x;
     return true;
 }
 
-int main() {
-    int n, type;
-    scanf("%d %d", &n, &type);
-    vector<int> a(n);
-    for (int& x : a) scanf("%d", &x);
-    sort(a.begin(), a.end());
+int n, type;
+int a[100005];
+int kk[100005];                     // состояние после i меньших чисел: последняя запись
+long long pp[100005];               // и сумма
+int g[100005];                      // НОД чисел с i-го до последнего
 
-    vector<State> st = {{-1, 0}};                       // st[j] — состояние после j меньших чисел
-    int bad = -1;
-    for (int i = 0; i < n && bad == -1; i++) {
-        State s = st.back();
-        if (add(s, a[i])) st.push_back(s);
-        else bad = i;
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin >> n >> type;
+    for (int i = 1; i <= n; i++) cin >> a[i];
+    sort(a + 1, a + n + 1);
+
+    int bad = 0;                    // первое число, на котором жадность ломается
+    for (int i = 1; i <= n && bad == 0; i++) {
+        kk[i] = kk[i - 1];
+        pp[i] = pp[i - 1];
+        if (!add(kk[i], pp[i], a[i])) bad = i;
     }
-    if (bad == -1) {
-        puts("infinite");
+    if (bad == 0) {
+        cout << "infinite\n";
         return 0;
     }
-    puts("finite");
+    cout << "finite\n";
     if (type == 0) return 0;
 
-    vector<int> val, cnt, g;                            // разные значения, количества, НОД суффикса
-    for (int x : a) {
-        if (val.empty() || val.back() != x) val.push_back(x), cnt.push_back(0);
-        cnt.back()++;
-    }
-    int m = val.size();
-    g.assign(m + 1, 0);
-    for (int i = m - 1; i >= 0; i--) g[i] = __gcd(g[i + 1], val[i]);
-
+    for (int i = n; i >= 1; i--) g[i] = __gcd(g[i + 1], a[i]);
     vector<int> ans;
-    size_t base = lev.size();
-    int k = 0, taken = 0;                               // val[0..k-1] <= t, всего taken чисел
+    int start = cnt, j = 0;                     // j чисел не больше t
     for (int t = 1; t < a[bad]; t++) {
-        while (val[k] <= t) taken += cnt[k++];
-        State s = st[taken];
-        bool ok = add(s, t);
-        for (int i = k; ok && i < m; i++) {
-            if (s.P >= 2 * M) {                         // дальше годятся только кратные p
-                ok = g[i] % lev[s.top].p == 0;
+        while (a[j + 1] <= t) j++;
+        int k = kk[j];
+        long long P = pp[j];
+        bool ok = add(k, P, t);
+        for (int i = j + 1; i <= n && ok; i++) {
+            if (P >= 200000) {                  // дальше только кратные периоду
+                ok = g[i] % per[k] == 0;
                 break;
             }
-            ok = add(s, val[i]);
-            s.P += (long long)(cnt[i] - 1) * val[i];
+            ok = add(k, P, a[i]);
         }
         if (ok) ans.push_back(t);
-        lev.resize(base);
+        cnt = start;                            // забываем записи этого t
     }
-    printf("%d\n", (int)ans.size());
-    for (int t : ans) printf("%d ", t);
-    puts("");
+    cout << ans.size() << "\n";
+    for (int t : ans) cout << t << " ";
+    cout << "\n";
 }
