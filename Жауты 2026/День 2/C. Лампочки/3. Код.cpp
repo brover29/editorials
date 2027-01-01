@@ -1,156 +1,156 @@
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <utility>
+#include <vector>
 using namespace std;
 
-vector<int> adj[200005];
-bool cut_[200005];                  // уже пройденные центры
-bool lamp[200005];
-int par_[200005], sz[200005];
-bool odd_[200005];                  // нечётно ли число горящих лампочек в поддереве
+const int NO = 200001;              // «такой части нет»: дом без дорог и без света
+vector<int> g[200005];
+bool lamp[200005];                  // горит ли лампочка
+bool gone[200005];                  // дом уже отрезан
+int par[200005], sz[200005];
+int cen;                            // центр текущего куска
+int A, B, C;                        // соседи центра: красная часть, синяя и третья
+bool crow;                          // все три части одинаковые, и это самый верх
+bool bigger;                        // частей две, и красная больше синей
 
-struct Part {                       // часть дерева рядом с центром
-    int v, size;                    // соседняя с центром вершина и размер части
-    bool up;                        // через эту часть мы вошли
-    bool odd, top;                  // чётность горящих и лампочка вершины v
-};
-
-// Центр части, в которой лежит start. Из двух центров берём ближний к start.
-int findCenter(int start, bool first, vector<Part>& parts) {
-    vector<int> order = {start};
-    par_[start] = -1;
-    for (int i = 0; i < (int)order.size(); i++)
-        for (int u : adj[order[i]])
-            if (u != par_[order[i]] && !cut_[u]) par_[u] = order[i], order.push_back(u);
-    int total = order.size();
-    for (int v : order) sz[v] = 1, odd_[v] = lamp[v];
-    for (int i = total - 1; i > 0; i--) {
-        int v = order[i], p = par_[v];
-        sz[p] += sz[v];
-        odd_[p] = odd_[p] ^ odd_[v];
-    }
-    int c = start;
-    for (bool moved = true; moved;) {
-        moved = false;
-        for (int u : adj[c])
-            if (u != par_[c] && !cut_[u] && 2 * sz[u] > total) {
-                c = u;
-                moved = true;
-                break;
+// Найти центр куска, в который вошли через дом start, и выбрать флажки.
+void find(int start, bool top) {
+    vector<int> q = {start};
+    par[start] = NO;
+    for (int i = 0; i < (int)q.size(); i++) {
+        sz[q[i]] = 1;
+        for (int u : g[q[i]])
+            if (u != par[q[i]] && !gone[u]) {
+                par[u] = q[i];
+                q.push_back(u);
             }
     }
-    parts.clear();
-    for (int u : adj[c]) {
-        if (cut_[u]) continue;
-        if (u == par_[c])
-            parts.push_back({u, total - sz[c], !first, bool(odd_[start] ^ odd_[c]), lamp[u]});
-        else
-            parts.push_back({u, sz[u], false, odd_[u], lamp[u]});
+    int all = q.size();
+    for (int i = all - 1; i > 0; i--) sz[par[q[i]]] += sz[q[i]];
+    for (int v : q)
+        if (2 * sz[v] > all) cen = v;           // самый нижний такой дом и есть центр
+
+    vector<pair<int, int>> p;                   // размер части и её ближний к центру дом
+    for (int u : g[cen])
+        if (!gone[u]) p.push_back({u == par[cen] ? all - sz[cen] : sz[u], u});
+    while (p.size() < 3) p.push_back({0, NO});
+    sort(p.rbegin(), p.rend());
+    A = p[0].second;
+    B = p[1].second;
+    C = p[2].second;
+    if (p[1].first == p[2].first) swap(A, C);   // флажки даём одинаковым частям
+    bigger = C == NO && p[0].first > p[1].first;
+    crow = top && p[0].first == p[2].first;
+    if (!top && p[0].first == p[2].first) {     // третья та, откуда мы вошли
+        if (A == par[cen]) swap(A, C);
+        if (B == par[cen]) swap(B, C);
     }
-    sort(parts.begin(), parts.end(), [](const Part& a, const Part& b) {
-        return a.size != b.size ? a.size > b.size : a.up > b.up;
-    });
-    return c;
 }
 
-// Куда идти из центра: номер части или -1 (секретный дом — сам центр)
-int choose(const vector<Part>& p, bool centerLamp) {
-    int k = p.size();
-    if (k == 0) return -1;
-    auto same = [&](int i, int j) { return p[i].size == p[j].size && p[i].up == p[j].up; };
-    if (k == 3 && same(0, 1) && same(1, 2)) {           // три одинаковые: ищем непохожую на две другие
-        auto eq = [&](int i, int j) { return p[i].odd == p[j].odd && p[i].top == p[j].top; };
-        for (int i = 0; i < 3; i++) {
-            int a = (i + 1) % 3, b = (i + 2) % 3;
-            if (eq(a, b) && !eq(i, a)) return i;
-        }
-        return -1;
+// сколько лампочек горит в части, которая начинается с дома u
+int lit(int u) {
+    int res = 0;
+    vector<pair<int, int>> q = {{u, cen}};
+    for (int i = 0; i < (int)q.size(); i++) {
+        int v = q[i].first, from = q[i].second;
+        res += lamp[v];
+        for (int w : g[v])
+            if (w != from && !gone[w]) q.push_back({w, v});
     }
-    bool star = centerLamp;                             // чётность центра и его соседей
-    for (const Part& q : p) star ^= q.top;
-    for (int i = 0; i + 1 < k; i++)
-        if (same(i, i + 1)) {                           // две одинаковые части
-            if (p[i].odd != p[i + 1].odd) return p[i].odd != star ? i : i + 1;
-            int other = (k == 3) ? 3 - i - (i + 1) : -1;
-            return star == p[i].odd ? other : -1;
+    return res;
+}
+
+// Прочитать подсказку: в какую часть идти. NO значит «остаёмся в центре».
+int hint() {
+    int a = lit(A), b = lit(B), c = lit(C);
+    if (crow) {                                 // белая ворона
+        if (a % 2 == b % 2 && b % 2 == c % 2) return NO;
+        if (a % 2 == b % 2) return C;
+        if (a % 2 == c % 2) return B;
+        return A;
+    }
+    int red = a - lamp[A] + lamp[B] + lamp[cen];
+    int blue = b - lamp[B] + lamp[A] + lamp[cen];
+    if (red % 2 == 1 && blue % 2 == 1) return NO;
+    if (red % 2 == 1) return A;
+    if (blue % 2 == 1) return B;
+    return bigger ? A : C;
+}
+
+// Поменять как можно меньше лампочек вне нужной части, чтобы подсказка вела в to.
+void fix(int to) {
+    if (hint() == to) return;
+    vector<int> can = {cen};                    // кого можно менять
+    for (int u : g[cen]) {
+        if (gone[u]) continue;
+        int deep = NO;                          // ещё дом той же части
+        for (int w : g[u])
+            if (w != cen && !gone[w]) deep = w;
+        if (u != to || deep == NO) can.push_back(u);
+        if (u != to && deep != NO) can.push_back(deep);
+    }
+    for (int x : can) {                         // обычно хватает одной
+        lamp[x] = !lamp[x];
+        if (hint() == to) return;
+        lamp[x] = !lamp[x];
+    }
+    for (int x : can)                           // для белой вороны бывает нужно две
+        for (int y : can) {
+            lamp[x] = !lamp[x];
+            lamp[y] = !lamp[y];
+            if (hint() == to) return;
+            lamp[x] = !lamp[x];
+            lamp[y] = !lamp[y];
         }
-    bool hi = false, lo = star;                         // все части разные
-    for (const Part& q : p) hi ^= q.odd;
-    if (k > 1) lo ^= p[1].odd;
-    if (!hi) return lo ? 0 : -1;
-    if (!lo) return k > 1 ? 1 : -1;
-    return k > 2 ? 2 : 0;
 }
 
-void build(int n, const vector<pair<int, int>>& edges, const vector<bool>& a) {
-    for (int i = 0; i < n; i++) adj[i].clear(), cut_[i] = false, lamp[i] = a[i];
-    for (auto [u, v] : edges) adj[u].push_back(v), adj[v].push_back(u);
-}
-
-int SecondRun(int n, vector<pair<int, int>> edges, vector<bool> c) {
-    build(n, edges, c);
-    int start = 0;
-    vector<Part> parts;
-    for (bool first = true;; first = false) {
-        int center = findCenter(start, first, parts);
-        int go = choose(parts, lamp[center]);
-        if (go == -1) return center;
-        cut_[center] = true;
-        start = parts[go].v;
+void build(int n, vector<pair<int, int>>& edges, vector<bool>& a) {
+    for (int i = 0; i < n; i++) {
+        g[i].clear();
+        gone[i] = false;
+        lamp[i] = a[i];
+    }
+    for (auto& e : edges) {
+        g[e.first].push_back(e.second);
+        g[e.second].push_back(e.first);
     }
 }
 
 vector<bool> FirstRun(int n, vector<pair<int, int>> edges, vector<bool> a, int s) {
     build(n, edges, a);
-    vector<Part> parts;
-    vector<int> starts, centers;
-    for (int start = 0;;) {                             // путь по центрам до s
-        int c = findCenter(start, starts.empty(), parts);
-        starts.push_back(start);
-        centers.push_back(c);
-        if (c == s) break;
-        cut_[c] = true;
-        int v = s;                                      // поднимаемся от s до центра
-        while (v != -1 && par_[v] != c) v = par_[v];
-        start = (v != -1) ? v : par_[c];
+    vector<int> start = {0}, center, go;        // для каждого уровня: вход, центр, куда идти
+    while (true) {                              // спускаемся к секретному дому
+        find(start.back(), start.size() == 1);
+        int to = NO;
+        if (s != cen) {
+            to = s;                             // поднимаемся от s, пока не дойдём до центра
+            while (to != NO && par[to] != cen) to = par[to];
+            if (to == NO) to = par[cen];        // s в той части, откуда мы вошли
+        }
+        center.push_back(cen);
+        go.push_back(to);
+        if (to == NO) break;
+        gone[cen] = true;
+        start.push_back(to);
     }
-    int target = -1;                                    // куда надо идти на этом уровне
-    for (int i = (int)centers.size() - 1; i >= 0; i--) { // исправляем снизу вверх
-        int c = centers[i];
-        cut_[c] = false;
-        findCenter(starts[i], i == 0, parts);
-        int want = -1;
-        for (int j = 0; j < (int)parts.size(); j++)
-            if (parts[j].v == target) want = j;
-        // лампочки, которые можно менять: центр и по две в чужих частях
-        vector<pair<int, int>> cand = {{c, -1}};
-        for (int j = 0; j < (int)parts.size(); j++) {
-            int v = parts[j].v;
-            if (j != want || parts[j].size == 1) cand.push_back({v, j});
-            if (j != want)
-                for (int u : adj[v])
-                    if (u != c && !cut_[u]) {
-                        cand.push_back({u, j});
-                        break;
-                    }
-        }
-        int best = -1;
-        for (int mask = 0; mask < (1 << cand.size()); mask++) {
-            if (best != -1 && __builtin_popcount(mask) >= __builtin_popcount(best)) continue;
-            vector<Part> p = parts;
-            bool centerLamp = lamp[c];
-            for (int b = 0; b < (int)cand.size(); b++)
-                if (mask >> b & 1) {
-                    auto [v, j] = cand[b];
-                    if (j == -1) centerLamp = !centerLamp;
-                    else {
-                        p[j].odd = !p[j].odd;
-                        if (v == p[j].v) p[j].top = !p[j].top;
-                    }
-                }
-            if (choose(p, centerLamp) == want) best = mask;
-        }
-        for (int b = 0; b < (int)cand.size(); b++)
-            if (best >> b & 1) lamp[cand[b].first] = !lamp[cand[b].first];
-        target = starts[i];
+    for (int i = (int)go.size() - 1; i >= 0; i--) { // пишем подсказки снизу вверх
+        gone[center[i]] = false;
+        find(start[i], i == 0);
+        fix(go[i]);
     }
     return vector<bool>(lamp, lamp + n);
+}
+
+int SecondRun(int n, vector<pair<int, int>> edges, vector<bool> c) {
+    build(n, edges, c);
+    int start = 0;
+    bool top = true;
+    while (true) {
+        find(start, top);
+        int to = hint();
+        if (to == NO) return cen;
+        gone[cen] = true;
+        start = to;
+        top = false;
+    }
 }
