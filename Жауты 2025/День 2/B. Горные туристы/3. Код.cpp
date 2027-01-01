@@ -1,112 +1,142 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <set>
 using namespace std;
 
-const int N = 300005, GONE = -1e9;
-int n, h[N], L[N], R[N], par[N], sz[N];
-vector<int> kids[N];                    // дети, в которых сейчас кто-то стоит
-int place[N];                           // место вершины в списке у предка
+const int GONE = -1000000000;       // глубина исчезнувшей фишки
+int n, groups;
+int up[300005], h[300005];          // предок и глубина
+int fin[300005];                    // v и всё, что ниже, это номера от v до fin[v]
+set<int> kids[300005];              // дети, в которых сейчас кто-то стоит
+set<int> forks, leaves;             // развилки и листья, по возрастанию номера
 
-// Фишка — это турист с номером L[v] своей начальной вершины v.
-// Дерево отрезков хранит текущую глубину каждой фишки, у удалённых — GONE.
-int mx[1 << 20], add_[1 << 20], start_[N];
+// Дерево отрезков: текущая глубина каждой фишки, в узле хранится максимум.
+int mx[1200005], extra[1200005];
 
-void build(int t, int l, int r) {
-    if (l == r) { mx[t] = start_[l]; return; }
-    int m = (l + r) / 2;
-    build(2 * t, l, m), build(2 * t + 1, m + 1, r);
-    mx[t] = max(mx[2 * t], mx[2 * t + 1]);
-}
-void push(int t) {
-    for (int s : {2 * t, 2 * t + 1}) mx[s] += add_[t], add_[s] += add_[t];
-    add_[t] = 0;
-}
-void add(int t, int l, int r, int a, int b, int x) {    // прибавить x на [a, b]
+void add(int t, int l, int r, int a, int b, int x) {    // прибавить x фишкам с a по b
     if (b < l || r < a) return;
-    if (a <= l && r <= b) { mx[t] += x, add_[t] += x; return; }
-    push(t);
+    if (a <= l && r <= b) {
+        mx[t] += x;
+        extra[t] += x;
+        return;
+    }
     int m = (l + r) / 2;
-    add(2 * t, l, m, a, b, x), add(2 * t + 1, m + 1, r, a, b, x);
-    mx[t] = max(mx[2 * t], mx[2 * t + 1]);
+    add(2 * t, l, m, a, b, x);
+    add(2 * t + 1, m + 1, r, a, b, x);
+    mx[t] = max(mx[2 * t], mx[2 * t + 1]) + extra[t];
 }
-int first(int t, int l, int r, int a, int x) {          // первая фишка с номером >= a и глубиной >= x
-    if (r < a || mx[t] < x) return -1;
+
+// первая фишка с номером не меньше a и глубиной не меньше d
+int leftmost(int t, int l, int r, int a, int d) {
+    if (r < a || mx[t] < d) return 0;
     if (l == r) return l;
-    push(t);
-    int m = (l + r) / 2, i = first(2 * t, l, m, a, x);
-    return i != -1 ? i : first(2 * t + 1, m + 1, r, a, x);
+    int m = (l + r) / 2;
+    int x = leftmost(2 * t, l, m, a, d - extra[t]);
+    if (x == 0) x = leftmost(2 * t + 1, m + 1, r, a, d - extra[t]);
+    return x;
 }
 
-int group_[N], boss[N], groups;                         // группа фишки и СНМ групп
-int leader(int x) { return boss[x] == x ? x : boss[x] = leader(boss[x]); }
-
-void join(int keep, int gone) {                         // фишки встретились, gone исчезает
-    int a = group_[keep], b = group_[gone];
-    if (!a) group_[keep] = b;
-    else if (b && leader(a) != leader(b)) boss[leader(b)] = leader(a), groups--;
-    add(1, 0, n - 1, gone, gone, GONE);
+int standing(int v) {               // какая фишка сейчас стоит в вершине v
+    return leftmost(1, 1, n, v, h[v]);
 }
-int standing(int v) { return first(1, 0, n - 1, L[v], h[v]); }  // кто сейчас стоит в v
+
+int team[300005], boss[300005];     // группа фишки и склейка групп
+
+int leader(int g) {
+    while (boss[g] != g) {
+        boss[g] = boss[boss[g]];
+        g = boss[g];
+    }
+    return g;
+}
+
+void meet(int a, int b) {           // фишки встретились: a остаётся, b исчезает
+    if (team[a] == 0) team[a] = team[b];
+    else if (team[b] != 0) {
+        int x = leader(team[a]), y = leader(team[b]);
+        if (x != y) {
+            boss[y] = x;
+            groups--;
+        }
+    }
+    add(1, 1, n, b, b, GONE);
+}
+
+int after(set<int>& s, int v) {     // первый номер в списке после v
+    auto it = s.upper_bound(v);
+    return it == s.end() ? n + 1 : *it;
+}
+
+void event(int v) {
+    if (kids[v].empty()) return;
+    // развилки ниже v
+    for (int f = after(forks, v); f <= fin[v]; f = after(forks, f)) {
+        int keep = 0;
+        for (int c : kids[f]) {
+            int x = standing(c);
+            if (keep == 0) keep = x;            // самая левая остаётся
+            else meet(keep, x);                 // остальные исчезают
+        }
+    }
+    int me = standing(v);                   // фишка в v стоит на месте
+    for (int c : kids[v]) meet(me, standing(c));
+
+    int x = leftmost(1, 1, n, v, h[v] + 1); // кто ещё ниже, поднимаются
+    if (x != 0 && x <= fin[v]) add(1, 1, n, x, fin[v], -1);
+
+    // листья ниже v
+    for (int u = after(leaves, v); u <= fin[v]; u = after(leaves, u)) {
+        int p = up[u];
+        leaves.erase(u);
+        kids[p].erase(u);
+        if (kids[p].size() == 1) forks.erase(p);    // больше не развилка
+        if (kids[p].empty()) leaves.insert(p);      // теперь это лист
+    }
+}
+
+int p[300005], id[300005], nxt[300005], cnt[300005];
 
 int main() {
-    scanf("%d", &n);
-    for (int v = 2; v <= n; v++) {
-        scanf("%d", &par[v]);
-        h[v] = h[par[v]] + 1;
-        place[v] = kids[par[v]].size();
-        kids[par[v]].push_back(v);
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin >> n;
+    for (int i = 2; i <= n; i++) cin >> p[i];
+    for (int i = n; i >= 1; i--) {
+        cnt[i]++;
+        cnt[p[i]] += cnt[i];
     }
-    for (int v = n; v >= 1; v--) sz[v]++, sz[par[v]] += sz[v];
-    vector<int> next_(n + 1, 0), at(n);                 // порядок обхода без рекурсии
-    for (int v = 1; v <= n; v++) {
-        L[v] = (v == 1) ? 0 : next_[par[v]];
-        R[v] = L[v] + sz[v] - 1;
-        next_[v] = L[v] + 1;
-        if (v > 1) next_[par[v]] += sz[v];
-        at[L[v]] = v;
-        start_[L[v]] = h[v];
-    }
-    build(1, 0, n - 1);
-    scanf("%d", &groups);
-    for (int g = 1, k, v; g <= groups; g++) {
-        boss[g] = g;
-        for (scanf("%d", &k); k--;) scanf("%d", &v), group_[L[v]] = g;
-    }
-    set<int> leaves, forks;                             // листья и развилки занятой части, по номеру L
-    for (int v = 1; v <= n; v++) {
-        if (kids[v].empty()) leaves.insert(L[v]);
-        if (kids[v].size() >= 2) forks.insert(L[v]);
-    }
-
-    int q;
-    scanf("%d", &q);
-    while (q--) {
-        int v;
-        scanf("%d", &v);
-        if (!kids[v].empty()) {
-            // ниже v: в развилке встречаются фишки из всех её детей
-            for (auto it = forks.upper_bound(L[v]); it != forks.end() && *it <= R[v]; ++it) {
-                vector<int> t;
-                for (int c : kids[at[*it]]) t.push_back(standing(c));
-                swap(t[0], *min_element(t.begin(), t.end()));       // остаётся самая левая
-                for (size_t i = 1; i < t.size(); i++) join(t[0], t[i]);
-            }
-            // в самой v фишка стоит на месте, к ней приходят фишки детей
-            int me = standing(v);
-            for (int c : kids[v]) join(me, standing(c));
-            // остальные фишки ниже v поднимаются: это конец отрезка [L, R]
-            int i = first(1, 0, n - 1, L[v], h[v] + 1);
-            if (i != -1 && i <= R[v]) add(1, 0, n - 1, i, R[v], -1);
-            // листья ниже v опустели
-            vector<int> gone(leaves.upper_bound(L[v]), leaves.upper_bound(R[v]));
-            for (int l : gone) {
-                int u = at[l], p = par[u], last = kids[p].back();
-                leaves.erase(l);
-                kids[p][place[u]] = last, place[last] = place[u];
-                kids[p].pop_back();
-                if (kids[p].size() == 1) forks.erase(L[p]);
-                if (kids[p].empty()) leaves.insert(L[p]);
-            }
+    nxt[0] = 1;                     // новые номера: в порядке обхода в глубину
+    for (int i = 1; i <= n; i++) {
+        id[i] = nxt[p[i]];
+        nxt[p[i]] += cnt[i];
+        nxt[i] = id[i] + 1;
+        int v = id[i];
+        fin[v] = v + cnt[i] - 1;
+        if (i > 1) {
+            up[v] = id[p[i]];
+            h[v] = h[up[v]] + 1;
+            kids[up[v]].insert(v);
         }
-        printf("%d\n", groups);
+    }
+    for (int v = 1; v <= n; v++) {
+        add(1, 1, n, v, v, h[v]);
+        if (kids[v].size() >= 2) forks.insert(v);
+        if (kids[v].empty()) leaves.insert(v);
+    }
+    cin >> groups;
+    for (int g = 1, m = groups; g <= m; g++) {
+        boss[g] = g;
+        int k, x;
+        cin >> k;
+        while (k--) {
+            cin >> x;
+            team[id[x]] = g;
+        }
+    }
+    int q, v;
+    cin >> q;
+    while (q--) {
+        cin >> v;
+        event(id[v]);
+        cout << groups << "\n";
     }
 }
