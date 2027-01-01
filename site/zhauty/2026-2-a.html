@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A. Жадный массив — Жауты 2026, разбор</title>
-<meta name="description" content="Жадный алгоритм идёт по числам от больших к меньшим и берёт каждое, которое помещается в остаток. Массив жадный, если так собирается любая сумма, которую вообще можно собрать. Нужно добавить ровно…">
+<meta name="description" content="Есть массив из n ≤ 100 000 чисел, каждое не больше 100 000. Сумму собирают жадно: идут от больших чисел к маленьким и берут каждое, которое ещё помещается в остаток. Массив называется жадным, если…">
 <meta property="og:title" content="A. Жадный массив — Жауты 2026, разбор">
-<meta property="og:description" content="Жадный алгоритм идёт по числам от больших к меньшим и берёт каждое, которое помещается в остаток. Массив жадный, если так собирается любая сумма, которую вообще можно собрать. Нужно добавить ровно…">
+<meta property="og:description" content="Есть массив из n ≤ 100 000 чисел, каждое не больше 100 000. Сумму собирают жадно: идут от больших чисел к маленьким и берут каждое, которое ещё помещается в остаток. Массив называется жадным, если…">
 <meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2026-2-a.html">
 <meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2026-2-a.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,170 +34,329 @@
 <p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%202/A.%20%D0%96%D0%B0%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
 <div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
 </div>
-<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="14.3"><time>0:14</time> Условие</button></li><li><button type="button" data-at="47.2"><time>0:47</time> Сколько</button></li><li><button type="button" data-at="77.0"><time>1:17</time> Полоска</button></li><li><button type="button" data-at="113.1"><time>1:53</time> Период</button></li><li><button type="button" data-at="143.2"><time>2:23</time> Рост</button></li><li><button type="button" data-at="160.0"><time>2:40</time> Сдвиги</button></li><li><button type="button" data-at="193.1"><time>3:13</time> Уровни</button></li><li><button type="button" data-at="219.7"><time>3:39</time> Поиск t</button></li><li><button type="button" data-at="247.6"><time>4:07</time> Время</button></li><li><button type="button" data-at="273.6"><time>4:33</time> Код</button></li><li><button type="button" data-at="300.4"><time>5:00</time> Итог</button></li></ol></div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="53.6"><time>0:53</time> Когда ответов бесконечно</button></li><li><button type="button" data-at="88.6"><time>1:28</time> Полоска сумм</button></li><li><button type="button" data-at="148.4"><time>2:28</time> Почему палиндром</button></li><li><button type="button" data-at="222.5"><time>3:42</time> Проверка и период</button></li><li><button type="button" data-at="299.2"><time>4:59</time> Сколько проверок</button></li><li><button type="button" data-at="330.6"><time>5:30</time> История полоски</button></li><li><button type="button" data-at="441.0"><time>7:21</time> Ищем t</button></li><li><button type="button" data-at="504.5"><time>8:24</time> Код</button></li><li><button type="button" data-at="554.0"><time>9:14</time> Мораль</button></li></ol></div>
 </div>
 </section>
 <section class="row" id="razbor">
 <h2 class="label">Разбор</h2>
 <div class="split">
 <article class="glued">
-<p>Жадный алгоритм идёт по числам от больших к меньшим и берёт каждое, которое помещается в остаток. Массив жадный, если так собирается любая сумма, которую вообще можно собрать. Нужно добавить ровно одно число <code>t</code>, чтобы массив стал жадным: сказать, конечно ли число подходящих <code>t</code> (<code>type = 0</code>), или вывести их все (<code>type = 1</code>). n, a<sub>i</sub> ≤ 10<sup>5</sup>.</p>
+<p>Есть массив из n ≤ 100 000 чисел, каждое не больше 100 000. Сумму собирают <strong>жадно</strong>: идут от больших чисел к маленьким и берут каждое, которое ещё помещается в остаток. Массив называется жадным, если так собирается каждая сумма, которую можно набрать из его чисел.</p>
+<p>В массив добавляют ровно одно число t &gt; 0. Нужно найти все t, с которыми массив станет жадным, или сказать, что их бесконечно много. Если <code>type = 0</code>, достаточно сказать, конечно ли их количество.</p>
+<p><strong>Пример.</strong> Массив {2, 3, 4}, сумма 5. Жадность берёт 4, остаётся 1, и взять больше нечего. А собрать 5 можно: 2 + 3. Значит, массив не жадный. Добавим 1: теперь 4 + 1 = 5, и все суммы от 0 до 10 тоже собираются жадно. Здесь подходит только t = 1.</p>
 <h3 id="kogda-podkhodyashchikh-t-beskonechno-mnogo">Когда подходящих t бесконечно много</h3>
-<p>Пусть <code>t</code> больше суммы всего массива. Для сумм меньше <code>t</code> алгоритм его пропускает, для остальных обязательно берёт, и дальше работает старый массив. Значит, такое <code>t</code> подходит тогда и только тогда, когда исходный массив уже жадный.</p>
+<p>Возьмём t больше суммы всего массива. Если нужная сумма меньше t, оно не помещается. Если не меньше, жадность сразу его берёт. В обоих случаях остальное собирает старый массив. Значит, огромное t подходит, только если массив и так жадный:</p>
 <ul>
-<li>Массив жадный: подходят все достаточно большие <code>t</code>, ответ <code>infinite</code>.</li>
-<li>Массив не жадный: <code>t</code> не больше суммы массива, ответ <code>finite</code>.</li>
+<li>массив жадный: подходят все t больше его суммы, ответ <code>infinite</code>;</li>
+<li>массив не жадный: подходящие t не больше его суммы, ответ <code>finite</code>.</li>
 </ul>
-<p>Осталось научиться проверять, что массив жадный.</p>
+<p>Поэтому сначала научимся проверять, жадный ли массив.</p>
 <h3 id="poloska-summ">Полоска сумм</h3>
-<p>Добавляем числа от меньших к большим. Пусть <code>s</code> — строка из нулей и единиц длины <code>P + 1</code>, где <code>P</code> — сумма взятых чисел, и <code>s[S] = 1</code>, если сумму <code>S</code> можно собрать.</p>
-<p>Добавляем новое число <code>x</code>, не меньшее всех прежних. Если <code>S ≥ x</code>, жадность обязательно возьмёт <code>x</code>. Значит, массив остаётся жадным тогда и только тогда, когда для каждой собираемой суммы <code>S ≥ x</code> сумма <code>S − x</code> тоже собирается.</p>
-<p>Строка <code>s</code> — палиндром: если собирается <code>S</code>, то остальные числа дают <code>P − S</code>. Поэтому условие работает в обе стороны, и получается</p>
+<p>Добавляем числа от маленьких к большим и следим за полоской клеток. Клетка S закрашена, если сумму S можно собрать из уже взятых чисел. Закрашенную клетку запишем как <code>1</code>, пустую как <code>0</code>. Для {2, 2} полоска такая: <code>10101</code>, собираются 0, 2 и 4.</p>
+<p>Добавим 5. Старые суммы остаются, и к каждой можно прибавить 5. Поэтому на полоске появляется её копия, сдвинутая на 5 клеток: <code>1010110101</code>.</p>
+<p>Теперь добавим 8. Копия сдвигается на 8 и краем ложится на полоску:</p>
+<pre><code>клетка    0 1 2 3 4 5 6 7 8 9
+полоска   1 0 1 0 1 1 0 1 0 1
+копия                     1 0 1 0 1 1 0 1 0 1
+</code></pre>
+<p>Клетка 9 закрашена: 9 = 2 + 2 + 5. Но 8 самое большое число, и жадность его возьмёт. Останется 1, а единицу собрать нельзя: в копии под девятой клеткой пусто. Жадность сломалась.</p>
+<p>Отсюда правило. Новое число x самое большое, и если оно помещается в сумму S, жадность его возьмёт. Остаток S − x тоже должен собираться. Значит, там, где копия легла на полоску, под закрашенной клеткой должна быть закрашенная.</p>
+<h3 id="na-nalozhenii-dolzhno-sovpast-vse">На наложении должно совпасть всё</h3>
+<p>Пусть P это сумма всех взятых чисел. Если какие-то числа дают S, то остальные дают P − S. Поэтому полоска одинаково читается слева направо и справа налево. Такой рисунок называется <strong>палиндромом</strong>.</p>
+<p>Из-за симметрии ошибки ходят парами. Если в одной клетке наложения сверху пусто, а снизу закрашено, то в зеркальной клетке сверху закрашено, а снизу пусто. Это запрещено. Значит, на наложении полоска и копия должны совпасть полностью.</p>
+<p>И главная мысль. Сверху в наложении лежит конец полоски, а снизу её начало. Конец полоски это её отражённое начало. Выходит, мы сравниваем начало полоски с его же отражением. Они совпадут, только если этот кусок сам палиндром:</p>
 <blockquote>
-<p><strong>Число <code>x</code> можно добавить ⇔ <code>x</code> — период строки <code>s</code></strong> (сдвиг длиннее строки тоже считается периодом).</p>
+<p><strong>x подходит ⇔ кусок наложения (первые P − x + 1 клеток полоски) палиндром.</strong> Если x &gt; P, наложения нет, и x подходит всегда.</p>
 </blockquote>
-<p>После добавления строка продолжается с периодом <code>x</code> и становится длиннее на <code>x</code>.</p>
-<p><strong>Пример.</strong> Для {2, 3} строка <code>101101</code>. Число 3 подходит (период), 4 нет (<code>s[4] = 0</code>, а <code>s[0] = 1</code>), 5 подходит, всё больше 5 тоже.</p>
-<h3 id="kakie-x-periody">Какие x — периоды</h3>
-<p>Пусть <code>p</code> — наименьший период строки. По теореме Файна — Уилфа, если у строки есть периоды <code>p</code> и <code>x</code> и её длина не меньше <code>p + x</code>, то <code>НОД(p, x)</code> тоже период. Отсюда три случая:</p>
+<p>Для полоски <code>1010110101</code>, P = 9:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>Кусок наложения</th>
+<th>Справа налево</th>
+<th>Подходит?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td><code>101</code></td>
+<td><code>101</code></td>
+<td>да</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>10</code></td>
+<td><code>01</code></td>
+<td>нет</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kak-proverit-chto-kusok-palindrom">Как проверить, что кусок палиндром</h3>
+<p>Самое простое: сравнить первую клетку с последней, вторую с предпоследней и так до середины. Хотя бы одна пара разная, и это не палиндром.</p>
+<p>Но сумма бывает до 100 000 · 100 000 = 10<sup>10</sup>, столько клеток не сохранить. Зато рисунок повторяется.</p>
+<p><strong>Период.</strong> Для {2, 2, 5, 5} полоска <code>10101 10101 10101</code>: через каждые 5 клеток рисунок тот же. Поэтому полоска, сдвинутая на 5, совпадает сама с собой. Самый маленький такой сдвиг называется <strong>периодом</strong> p, здесь p = 5. Период всегда равен одному из взятых чисел, поэтому он не больше 100 000.</p>
+<p>Для нового числа x есть три случая.</p>
 <ol>
-<li><code>x &gt; P</code>: подходит всегда.</li>
-<li><code>x ≤ P</code> и <code>x</code> делится на <code>p</code>: подходит.</li>
-<li><code>x ≤ P</code> и не делится на <code>p</code>. Пусть <code>w = P − x</code>. При <code>w ≥ p</code> число не подходит. При <code>w &lt; p</code> начало строки накладывается на её конец, а конец — это отражённое начало. Значит, <code>x</code> подходит тогда и только тогда, когда префикс <code>s[0..w]</code> — палиндром.</li>
+<li><strong>x кратен p.</strong> Подходит сразу. Сдвинуть на 10 это два раза сдвинуть на 5.</li>
+<li><strong>x не кратен p, а кусок наложения длиннее p.</strong> Не подходит никогда. Пусть p = 5, и сдвиг на 7 тоже совпал. Тогда совпадёт и сдвиг на 2: семь вперёд и пять назад (или сначала назад, если впереди нет места). Но самым маленьким был 5, противоречие.</li>
+<li><strong>x не кратен p, а кусок не длиннее p.</strong> Только тут нужна настоящая проверка. В куске не больше 100 000 клеток, сравниваем их с двух концов.</li>
 </ol>
-<p><strong>Пример.</strong> Для {2, 2, 5, 5} строка <code>101011010110101</code>, <code>p = 5</code>, <code>P = 14</code>. Подходят 5 и 10 (кратны 5), 12 (кусок <code>101</code> — палиндром), 14 (кусок <code>1</code>) и всё больше 14. Число 11 не подходит: кусок <code>1010</code> не палиндром.</p>
-<h3 id="urovni">Уровни</h3>
-<p>В случае 2 период не меняется. В случае 3 новый наименьший период — это <code>x</code>. В случае 1 тоже, кроме одной ситуации: если нынешний период появился скачком (случай 1), <code>x</code> делится на <code>p</code> и <code>x ≤ P + p</code>, то число просто продолжает старый рисунок и период остаётся прежним.</p>
-<p>При смене периода <code>x &gt; p</code> и <code>x &gt; P − p</code>, то есть <code>x</code> не меньше половины длины строки. Значит, строка вырастает хотя бы в полтора раза. Все числа не больше 10<sup>5</sup>, поэтому смен периода не больше 30.</p>
-<p>Храним стек уровней: период <code>p</code> и сумма <code>P0</code>, при которой он появился. Проверка «префикс <code>s[0..w]</code> — палиндром» спускается по уровням. Вся строка с суммой <code>P</code> — палиндром, поэтому префикс <code>s[0..w]</code> — палиндром тогда и только тогда, когда <code>P − w</code> — период этой строки. Отсюда:</p>
+<p>Сколько раз случится третий случай? Если кусок оказался палиндромом, рисунок меняется, и новый период это сам x. Кусок короткий, поэтому x ≥ P − p, а ещё x &gt; p, ведь x не меньше всех прежних чисел. Значит, x не меньше половины P, и полоска вырастает хотя бы в полтора раза. Числа не больше 100 000, поэтому так бывает не больше 30 раз. Всего выходит 30 · 100 000 сравнений.</p>
+<p>Так мы узнаём, жадный ли массив, и решаем все подзадачи с <code>type = 0</code>.</p>
+<h3 id="palindrom-bez-kletok-istoriya-poloski">Палиндром без клеток: история полоски</h3>
+<p>Теперь надо найти сами числа t. Кандидатов до 100 000, и у каждого своя полоска, рисовать их все долго. Научимся проверять кусок, не глядя на клетки.</p>
+<p>Запомним <strong>историю</strong>: какой была полоска перед каждой сменой периода. Про каждую помним только два числа, сумму и период. Для {2, 2, 5, 9}:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Полоска</th>
+<th>Сумма</th>
+<th>Период</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1010110101010110101</code></td>
+<td>18</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>1010110101</code></td>
+<td>9</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>10101</code></td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Старая полоска это начало новой. Поэтому короткий кусок есть в начале каждой из них.</p>
+<p>А теперь трюк. «Кусок палиндром» и «сдвиг, при котором наложился этот кусок, совпал» это одно и то же. И неважно, какую полоску сдвигать, лишь бы наложился тот же кусок. Поэтому спрашиваем сначала самую новую полоску, а если она не даёт ответа, спускаемся к более старой.</p>
+<p>Чтобы на полоске с суммой P наложились k клеток, её сдвигают на P − (k − 1). Дальше те же три случая:</p>
 <ul>
-<li>если <code>P − w</code> делится на <code>p</code>, то это палиндром;</li>
-<li>иначе, если <code>w ≥ p</code>, то нет;</li>
-<li>иначе спускаемся на предыдущий уровень: берём строку с суммой <code>P0</code> и её период;</li>
-<li>если <code>w</code> больше суммы на новом уровне, то кусок заканчивается в промежутке из нулей, и это не палиндром.</li>
+<li>сдвиг кратен периоду этой полоски: кусок палиндром;</li>
+<li>не кратен, а кусок длиннее периода: не палиндром;</li>
+<li>не кратен, а кусок не длиннее периода: ответа пока нет, спускаемся.</li>
 </ul>
-<h3 id="poisk-t">Поиск t</h3>
-<p>Пусть <code>a<sub>i</sub></code> — первый по возрастанию элемент, на котором ломается жадность, и <code>S</code> — сумма, на которой это видно. Большие числа ничего не исправят: прибавим их все к <code>S</code>, алгоритм сначала возьмёт именно их и снова останется с суммой <code>S</code>. Поэтому <code>t ≥ a<sub>i</sub></code> не подходит, и <code>t &lt; a<sub>i</sub> ≤ 10<sup>5</sup></code>.</p>
-<p>Для каждого <code>t</code> от 1 до <code>a<sub>i</sub> − 1</code>:</p>
+<p><strong>x = 16</strong>, накладываются 3 клетки:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Полоска</th>
+<th>Сдвиг</th>
+<th>Период</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>сумма 18</td>
+<td>16</td>
+<td>9</td>
+<td>не кратно, 3 клетки короче 9, спускаемся</td>
+</tr>
+<tr>
+<td>сумма 9</td>
+<td>9 − 2 = 7</td>
+<td>5</td>
+<td>не кратно, 3 клетки короче 5, спускаемся</td>
+</tr>
+<tr>
+<td>сумма 4</td>
+<td>4 − 2 = 2</td>
+<td>2</td>
+<td>кратно: палиндром, 16 подходит</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>x = 15</strong>, накладываются 4 клетки:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Полоска</th>
+<th>Сдвиг</th>
+<th>Период</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>сумма 18</td>
+<td>15</td>
+<td>9</td>
+<td>не кратно, 4 клетки короче 9, спускаемся</td>
+</tr>
+<tr>
+<td>сумма 9</td>
+<td>9 − 3 = 6</td>
+<td>5</td>
+<td>не кратно, 4 клетки короче 5, спускаемся</td>
+</tr>
+<tr>
+<td>сумма 4</td>
+<td>4 − 3 = 1</td>
+<td>2</td>
+<td>не кратно, а 4 клетки длиннее 2: не палиндром, 15 не подходит</td>
+</tr>
+</tbody>
+</table></div>
+<p>Мы не сравнили ни одной клетки. Полосок в истории не больше 30, поэтому спуск короткий.</p>
+<p>Может случиться, что кусок не помещается в старую полоску. Тогда он кончается в пустом промежутке между ней и её копией. Первая клетка закрашена всегда (сумма 0 собирается), а последняя пустая, поэтому это не палиндром.</p>
+<p><strong>Тонкость.</strong> Число больше всей суммы обычно становится новым периодом. Но иногда оно просто продолжает старый рисунок: {2} и 4 дают <code>101</code>, пустую клетку и снова <code>101</code>, то есть <code>1010101</code>, и период остаётся 2. Так бывает, если нынешний период сам был больше всей прежней суммы, x кратен p и x ≤ P + p.</p>
+<h3 id="ishchem-t">Ищем t</h3>
+<p>Добавляем числа по возрастанию, пока какое-то число b не сломает жадность. Дальше массив уже ничего не спасёт: к плохой сумме можно прибавить все числа после b, жадность сначала возьмёт их и останется с той же плохой суммой.</p>
+<p>Если t ≥ b, то к моменту добавления b полоска та же самая, и b снова всё ломает. Значит, t &lt; b, и кандидатов меньше 100 000. Для каждого:</p>
 <ol>
-<li>берём сохранённое состояние после всех чисел, не больших <code>t</code>;</li>
-<li>добавляем <code>t</code>;</li>
-<li>добавляем остальные элементы, каждое значение проверяем один раз (одинаковые числа всегда подходят);</li>
-<li>как только сумма достигла 2·10<sup>5</sup>, годятся только числа, кратные <code>p</code>, поэтому достаточно проверить, что <code>p</code> делит НОД оставшихся элементов.</li>
+<li>берём полоску из чисел, которые не больше t, она уже посчитана;</li>
+<li>добавляем t, потом остальные числа по возрастанию;</li>
+<li>когда сумма дошла до 200 000, останавливаемся. Дальше x ≤ 100 000, поэтому наложение длиннее 100 000 клеток, то есть длиннее периода. Подходят только числа, кратные периоду. Хватит одной проверки: делится ли на период НОД всех оставшихся чисел.</li>
 </ol>
-<h3 id="slozhnost">Сложность</h3>
-<p>До суммы 2·10<sup>5</sup> разных чисел больше <code>t</code> поместится не больше <code>2·10<sup>5</sup> / t</code>. В сумме по всем <code>t</code> это не больше 2,5·10<sup>6</sup> шагов, каждый со спуском не больше чем по 30 уровням. Самые большие тесты считаются за сотые доли секунды.</p>
-<p>Решение сверено с проверкой по определению больше чем на 12 000 маленьких массивов.</p>
+<p>Для {2, 3, 4} ломается 4, кандидаты 1, 2 и 3:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>Добавляем</th>
+<th>Итог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1, 2, 3, 4</td>
+<td>ничего не сломалось, подходит</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2, 2, 3</td>
+<td>сломалось на 3: полоска <code>10101</code>, кусок <code>10</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>2, 3, 3, 4</td>
+<td>сломалось на 4: полоска <code>101101101</code>, кусок <code>10110</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Почему это быстро? Каждое добавленное число больше t, поэтому до суммы 200 000 их меньше, чем 200 000 / t. По всем t вместе это меньше 2 500 000 добавлений.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>n ≤ 10, a<sub>i</sub> ≤ 40, 9 баллов.</strong> Сумма не больше 400. Перебираем t, собираем все суммы и проверяем жадность по определению.</li>
+<li><strong>type = 0, n ≤ 100, сумма не больше 100 000, 15 баллов.</strong> Полоску храним целиком и сравниваем наложение по клеткам.</li>
+<li><strong>type = 0, 20 баллов.</strong> Помним период, а по клеткам сравниваем только короткие куски.</li>
+<li><strong>n, a<sub>i</sub> ≤ 10 000, 20 баллов.</strong> Перебираем t и для каждого рисуем полоску до суммы 20 000. Клетки храним битами, по 64 в одном числе.</li>
+<li><strong>a<sub>i</sub> ≤ 50 000, 20 баллов.</strong> То же самое, но по клеткам сравниваем только короткие куски, остальное решает период.</li>
+<li><strong>Без ограничений, 16 баллов.</strong> История вместо клеток.</li>
+</ol>
+<h3 id="kod-i-slozhnost">Код и сложность</h3>
+<p><code>palindrome(k, P, w)</code> отвечает, палиндром ли клетки от 0 до w. Здесь P это сумма полоски, а k номер последней записи в её истории. <code>add</code> добавляет число и делает новую запись, если период сменился.</p>
+<p>Сортировка занимает O(n log n), дальше меньше 2 500 000 добавлений и на каждое не больше 30 шагов спуска. Самые большие тесты считаются за 0,02 секунды при ограничении 2,5 секунды.</p>
+<p>Решение сошлось с проверкой по определению на 7800 маленьких массивах.</p>
 </article>
-<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#kogda-podkhodyashchikh-t-beskonechno-mnogo">Когда подходящих t бесконечно много</a></li><li><a href="#poloska-summ">Полоска сумм</a></li><li><a href="#kakie-x-periody">Какие x — периоды</a></li><li><a href="#urovni">Уровни</a></li><li><a href="#poisk-t">Поиск t</a></li><li><a href="#slozhnost">Сложность</a></li></ol></nav>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#kogda-podkhodyashchikh-t-beskonechno-mnogo">Когда подходящих t бесконечно много</a></li><li><a href="#poloska-summ">Полоска сумм</a></li><li><a href="#na-nalozhenii-dolzhno-sovpast-vse">На наложении должно совпасть всё</a></li><li><a href="#kak-proverit-chto-kusok-palindrom">Как проверить, что кусок палиндром</a></li><li><a href="#palindrom-bez-kletok-istoriya-poloski">Палиндром без клеток: история полоски</a></li><li><a href="#ishchem-t">Ищем t</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#kod-i-slozhnost">Код и сложность</a></li></ol></nav>
 </div>
 </section>
 <section class="row" id="kod">
 <h2 class="label">Код</h2>
 <div class="glued code">
 <button type="button" class="copy">Скопировать</button>
-<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;algorithm&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;iostream&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
 <span><i class="k">using</i> <i class="k">namespace</i> std;</span>
 <span></span>
-<span><i class="k">const</i> <i class="t">int</i> M = <i class="n">100000</i>;       <i class="c">// наибольшее значение элемента</i></span>
+<span><i class="c">// Клетка S полоски закрашена, если сумму S можно собрать из взятых чисел.</i></span>
+<span><i class="c">// Сами клетки не храним. Про полоску помним сумму P и номер k последней записи истории.</i></span>
+<span><i class="c">// Запись: период per появился, когда сумма полоски была sum, а до неё шла запись prv.</i></span>
+<span><i class="t">int</i> per[<i class="n">105</i>], prv[<i class="n">105</i>];</span>
+<span><i class="t">long</i> <i class="t">long</i> sum[<i class="n">105</i>];</span>
+<span><i class="t">bool</i> jump[<i class="n">105</i>];                  <i class="c">// это число было больше всей прежней суммы</i></span>
+<span><i class="t">int</i> cnt = <i class="n">0</i>;                        <i class="c">// сколько записей, нумеруем с единицы</i></span>
 <span></span>
-<span><i class="c">// Строка s длины P + 1: s[S] = 1, если сумму S можно собрать из взятых чисел.</i></span>
-<span><i class="c">// Новое число x (не меньше прежних) подходит &lt;=&gt; x — период строки s.</i></span>
-<span><i class="c">// Уровень хранит наименьший период p и сумму P0, при которой он появился.</i></span>
-<span><i class="k">struct</i> Level {</span>
-<span>    <i class="t">int</i> p;</span>
-<span>    <i class="t">long</i> <i class="t">long</i> P0;</span>
-<span>    <i class="t">bool</i> jump;              <i class="c">// число p было больше всей прежней суммы</i></span>
-<span>    <i class="t">int</i> prev;</span>
-<span>};</span>
-<span>vector&lt;Level&gt; lev;</span>
-<span></span>
-<span><i class="k">struct</i> State { <i class="t">int</i> top; <i class="t">long</i> <i class="t">long</i> P; };</span>
-<span></span>
-<span><i class="c">// префикс [0..w] строки состояния — палиндром?</i></span>
-<span><i class="t">bool</i> <i class="f">palindrome</i>(State s, <i class="t">long</i> <i class="t">long</i> w) {</span>
-<span>    <i class="k">while</i> (w &lt;= s.P) {</span>
-<span>        <i class="k">if</i> (w == s.P) <i class="k">return</i> true;                      <i class="c">// вся строка — палиндром</i></span>
-<span>        <i class="k">const</i> Level&amp; L = lev[s.top];</span>
-<span>        <i class="k">if</i> ((s.P - w) % L.p == <i class="n">0</i>) <i class="k">return</i> true;</span>
-<span>        <i class="k">if</i> (w &gt;= L.p) <i class="k">return</i> false;</span>
-<span>        s = {L.prev, L.P0};</span>
+<span><i class="c">// палиндром ли начало полоски, клетки от 0 до w</i></span>
+<span><i class="t">bool</i> <i class="f">palindrome</i>(<i class="t">int</i> k, <i class="t">long</i> <i class="t">long</i> P, <i class="t">long</i> <i class="t">long</i> w) {</span>
+<span>    <i class="k">while</i> (w &lt;= P) {</span>
+<span>        <i class="k">if</i> (w == P) <i class="k">return</i> true;                <i class="c">// вся полоска симметрична</i></span>
+<span>        <i class="k">if</i> ((P - w) % per[k] == <i class="n">0</i>) <i class="k">return</i> true; <i class="c">// сдвиг кратен периоду</i></span>
+<span>        <i class="k">if</i> (w &gt;= per[k]) <i class="k">return</i> false;          <i class="c">// кусок длиннее периода</i></span>
+<span>        P = sum[k];                             <i class="c">// берём полоску постарше</i></span>
+<span>        k = prv[k];</span>
 <span>    }</span>
-<span>    <i class="k">return</i> false;</span>
+<span>    <i class="k">return</i> false;                               <i class="c">// кончился на пустой клетке</i></span>
 <span>}</span>
 <span></span>
-<span><i class="t">bool</i> <i class="f">add</i>(State&amp; s, <i class="t">int</i> x) {</span>
-<span>    <i class="k">if</i> (x &gt; s.P) {</span>
-<span>        <i class="t">bool</i> same = false;                              <i class="c">// x продолжает старый период?</i></span>
-<span>        <i class="k">if</i> (s.top != <i class="n">-1</i>) {</span>
-<span>            <i class="k">const</i> Level&amp; L = lev[s.top];</span>
-<span>            same = L.jump &amp;&amp; x % L.p == <i class="n">0</i> &amp;&amp; x &lt;= s.P + L.p;</span>
-<span>        }</span>
-<span>        <i class="k">if</i> (!same) {</span>
-<span>            lev.push_back({x, s.P, true, s.top});</span>
-<span>            s.top = lev.size() - <i class="n">1</i>;</span>
-<span>        }</span>
-<span>    } <i class="k">else</i> <i class="k">if</i> (x % lev[s.top].p != <i class="n">0</i>) {</span>
-<span>        <i class="t">long</i> <i class="t">long</i> w = s.P - x;                          <i class="c">// [0..w] — палиндром?</i></span>
-<span>        <i class="k">if</i> (w &gt;= lev[s.top].p || !palindrome(s, w)) <i class="k">return</i> false;</span>
-<span>        lev.push_back({x, s.P, false, s.top});</span>
-<span>        s.top = lev.size() - <i class="n">1</i>;</span>
+<span><i class="c">// добавить x, не меньшее всех взятых; false, если жадность ломается</i></span>
+<span><i class="t">bool</i> <i class="f">add</i>(<i class="t">int</i>&amp; k, <i class="t">long</i> <i class="t">long</i>&amp; P, <i class="t">int</i> x) {</span>
+<span>    <i class="t">bool</i> change;                                <i class="c">// меняется ли период</i></span>
+<span>    <i class="k">if</i> (x &lt;= P) {</span>
+<span>        <i class="k">if</i> (!palindrome(k, P, P - x)) <i class="k">return</i> false;</span>
+<span>        change = x % per[k] != <i class="n">0</i>;</span>
+<span>    } <i class="k">else</i> {                                    <i class="c">// x за концом полоски</i></span>
+<span>        change = k == <i class="n">0</i> || !jump[k] || x % per[k] != <i class="n">0</i> || x &gt; P + per[k];</span>
 <span>    }</span>
-<span>    s.P += x;</span>
+<span>    <i class="k">if</i> (change) {</span>
+<span>        cnt++;</span>
+<span>        per[cnt] = x;</span>
+<span>        sum[cnt] = P;</span>
+<span>        prv[cnt] = k;</span>
+<span>        jump[cnt] = x &gt; P;</span>
+<span>        k = cnt;</span>
+<span>    }</span>
+<span>    P += x;</span>
 <span>    <i class="k">return</i> true;</span>
 <span>}</span>
 <span></span>
-<span><i class="t">int</i> <i class="f">main</i>() {</span>
-<span>    <i class="t">int</i> n, type;</span>
-<span>    scanf(<i class="s">&quot;</i><i class="s">%d %d</i><i class="s">&quot;</i>, &amp;n, &amp;type);</span>
-<span>    vector&lt;<i class="t">int</i>&gt; a(n);</span>
-<span>    <i class="k">for</i> (<i class="t">int</i>&amp; x : a) scanf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">&quot;</i>, &amp;x);</span>
-<span>    sort(a.begin(), a.end());</span>
+<span><i class="t">int</i> n, type;</span>
+<span><i class="t">int</i> a[<i class="n">100005</i>];</span>
+<span><i class="t">int</i> kk[<i class="n">100005</i>];                     <i class="c">// состояние после i меньших чисел: последняя запись</i></span>
+<span><i class="t">long</i> <i class="t">long</i> pp[<i class="n">100005</i>];               <i class="c">// и сумма</i></span>
+<span><i class="t">int</i> g[<i class="n">100005</i>];                      <i class="c">// НОД чисел с i-го до последнего</i></span>
 <span></span>
-<span>    vector&lt;State&gt; st = {{<i class="n">-1</i>, <i class="n">0</i>}};                       <i class="c">// st[j] — состояние после j меньших чисел</i></span>
-<span>    <i class="t">int</i> bad = <i class="n">-1</i>;</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n &amp;&amp; bad == <i class="n">-1</i>; i++) {</span>
-<span>        State s = st.back();</span>
-<span>        <i class="k">if</i> (add(s, a[i])) st.push_back(s);</span>
-<span>        <i class="k">else</i> bad = i;</span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    cin &gt;&gt; n &gt;&gt; type;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) cin &gt;&gt; a[i];</span>
+<span>    sort(a + <i class="n">1</i>, a + n + <i class="n">1</i>);</span>
+<span></span>
+<span>    <i class="t">int</i> bad = <i class="n">0</i>;                    <i class="c">// первое число, на котором жадность ломается</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n &amp;&amp; bad == <i class="n">0</i>; i++) {</span>
+<span>        kk[i] = kk[i - <i class="n">1</i>];</span>
+<span>        pp[i] = pp[i - <i class="n">1</i>];</span>
+<span>        <i class="k">if</i> (!add(kk[i], pp[i], a[i])) bad = i;</span>
 <span>    }</span>
-<span>    <i class="k">if</i> (bad == <i class="n">-1</i>) {</span>
-<span>        puts(<i class="s">&quot;</i><i class="s">infinite</i><i class="s">&quot;</i>);</span>
+<span>    <i class="k">if</i> (bad == <i class="n">0</i>) {</span>
+<span>        cout &lt;&lt; <i class="s">&quot;</i><i class="s">infinite</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
 <span>        <i class="k">return</i> <i class="n">0</i>;</span>
 <span>    }</span>
-<span>    puts(<i class="s">&quot;</i><i class="s">finite</i><i class="s">&quot;</i>);</span>
+<span>    cout &lt;&lt; <i class="s">&quot;</i><i class="s">finite</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
 <span>    <i class="k">if</i> (type == <i class="n">0</i>) <i class="k">return</i> <i class="n">0</i>;</span>
 <span></span>
-<span>    vector&lt;<i class="t">int</i>&gt; val, cnt, g;                            <i class="c">// разные значения, количества, НОД суффикса</i></span>
-<span>    <i class="k">for</i> (<i class="t">int</i> x : a) {</span>
-<span>        <i class="k">if</i> (val.empty() || val.back() != x) val.push_back(x), cnt.push_back(<i class="n">0</i>);</span>
-<span>        cnt.back()++;</span>
-<span>    }</span>
-<span>    <i class="t">int</i> m = val.size();</span>
-<span>    g.assign(m + <i class="n">1</i>, <i class="n">0</i>);</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = m - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) g[i] = __gcd(g[i + <i class="n">1</i>], val[i]);</span>
-<span></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = n; i &gt;= <i class="n">1</i>; i--) g[i] = __gcd(g[i + <i class="n">1</i>], a[i]);</span>
 <span>    vector&lt;<i class="t">int</i>&gt; ans;</span>
-<span>    <i class="t">size_t</i> base = lev.size();</span>
-<span>    <i class="t">int</i> k = <i class="n">0</i>, taken = <i class="n">0</i>;                               <i class="c">// val[0..k-1] &lt;= t, всего taken чисел</i></span>
+<span>    <i class="t">int</i> start = cnt, j = <i class="n">0</i>;                     <i class="c">// j чисел не больше t</i></span>
 <span>    <i class="k">for</i> (<i class="t">int</i> t = <i class="n">1</i>; t &lt; a[bad]; t++) {</span>
-<span>        <i class="k">while</i> (val[k] &lt;= t) taken += cnt[k++];</span>
-<span>        State s = st[taken];</span>
-<span>        <i class="t">bool</i> ok = add(s, t);</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> i = k; ok &amp;&amp; i &lt; m; i++) {</span>
-<span>            <i class="k">if</i> (s.P &gt;= <i class="n">2</i> * M) {                         <i class="c">// дальше годятся только кратные p</i></span>
-<span>                ok = g[i] % lev[s.top].p == <i class="n">0</i>;</span>
+<span>        <i class="k">while</i> (a[j + <i class="n">1</i>] &lt;= t) j++;</span>
+<span>        <i class="t">int</i> k = kk[j];</span>
+<span>        <i class="t">long</i> <i class="t">long</i> P = pp[j];</span>
+<span>        <i class="t">bool</i> ok = add(k, P, t);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = j + <i class="n">1</i>; i &lt;= n &amp;&amp; ok; i++) {</span>
+<span>            <i class="k">if</i> (P &gt;= <i class="n">200000</i>) {                  <i class="c">// дальше только кратные периоду</i></span>
+<span>                ok = g[i] % per[k] == <i class="n">0</i>;</span>
 <span>                <i class="k">break</i>;</span>
 <span>            }</span>
-<span>            ok = add(s, val[i]);</span>
-<span>            s.P += (<i class="t">long</i> <i class="t">long</i>)(cnt[i] - <i class="n">1</i>) * val[i];</span>
+<span>            ok = add(k, P, a[i]);</span>
 <span>        }</span>
 <span>        <i class="k">if</i> (ok) ans.push_back(t);</span>
-<span>        lev.resize(base);</span>
+<span>        cnt = start;                            <i class="c">// забываем записи этого t</i></span>
 <span>    }</span>
-<span>    printf(<i class="s">&quot;</i><i class="s">%d</i><i class="s">\n</i><i class="s">&quot;</i>, (<i class="t">int</i>)ans.size());</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> t : ans) printf(<i class="s">&quot;</i><i class="s">%d </i><i class="s">&quot;</i>, t);</span>
-<span>    puts(<i class="s">&quot;</i><i class="s">&quot;</i>);</span>
+<span>    cout &lt;&lt; ans.size() &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> t : ans) cout &lt;&lt; t &lt;&lt; <i class="s">&quot;</i> <i class="s">&quot;</i>;</span>
+<span>    cout &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
 <span>}</span></code></pre>
 </div>
 </section>

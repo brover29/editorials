@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C. Лампочки — Жауты 2026, разбор</title>
-<meta name="description" content="Дано дерево с нечётным числом вершин n ≤ 2·10⁵, степени не больше 3, в каждой вершине лампочка. Первый запуск знает секретную вершину s и может изменить несколько лампочек. Затем вершины…">
+<meta name="description" content="Есть деревня: n домов, дороги между ними и никаких кругов, то есть дерево. Число n нечётное и не больше 200 000, у каждого дома не больше трёх дорог. В каждом доме лампочка, она горит или не…">
 <meta property="og:title" content="C. Лампочки — Жауты 2026, разбор">
-<meta property="og:description" content="Дано дерево с нечётным числом вершин n ≤ 2·10⁵, степени не больше 3, в каждой вершине лампочка. Первый запуск знает секретную вершину s и может изменить несколько лампочек. Затем вершины…">
+<meta property="og:description" content="Есть деревня: n домов, дороги между ними и никаких кругов, то есть дерево. Число n нечётное и не больше 200 000, у каждого дома не больше трёх дорог. В каждом доме лампочка, она горит или не…">
 <meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2026-2-c.html">
 <meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2026-2-c.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,276 +34,357 @@
 <p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202026/%D0%94%D0%B5%D0%BD%D1%8C%202/C.%20%D0%9B%D0%B0%D0%BC%D0%BF%D0%BE%D1%87%D0%BA%D0%B8/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
 <div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
 </div>
-<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="12.1"><time>0:12</time> Условие</button></li><li><button type="button" data-at="44.1"><time>0:44</time> Центр</button></li><li><button type="button" data-at="76.1"><time>1:16</time> Уровни</button></li><li><button type="button" data-at="100.9"><time>1:40</time> Два бита</button></li><li><button type="button" data-at="143.7"><time>2:23</time> Порядок</button></li><li><button type="button" data-at="162.1"><time>2:42</time> Близнецы</button></li><li><button type="button" data-at="202.8"><time>3:22</time> Тройка</button></li><li><button type="button" data-at="228.4"><time>3:48</time> Код</button></li><li><button type="button" data-at="253.6"><time>4:13</time> Итог</button></li></ol></div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="48.3"><time>0:48</time> Центр дерева</button></li><li><button type="button" data-at="88.3"><time>1:28</time> Спуск</button></li><li><button type="button" data-at="143.8"><time>2:23</time> Флажки</button></li><li><button type="button" data-at="237.0"><time>3:57</time> Спуск по лампочкам</button></li><li><button type="button" data-at="297.2"><time>4:57</time> Ставим указатели</button></li><li><button type="button" data-at="355.8"><time>5:55</time> Одинаковые части</button></li><li><button type="button" data-at="414.3"><time>6:54</time> Код</button></li><li><button type="button" data-at="455.8"><time>7:35</time> Мораль</button></li></ol></div>
 </div>
 </section>
 <section class="row" id="razbor">
 <h2 class="label">Разбор</h2>
 <div class="split">
 <article class="glued">
-<p>Дано дерево с нечётным числом вершин n ≤ 2·10<sup>5</sup>, степени не больше 3, в каждой вершине лампочка. Первый запуск знает секретную вершину <code>s</code> и может изменить несколько лампочек. Затем вершины перенумеровывают, и второй запуск должен по дереву и лампочкам назвать новый номер <code>s</code>. На полный балл нужно не больше 18 изменений.</p>
+<p>Есть деревня: n домов, дороги между ними и никаких кругов, то есть дерево. Число n нечётное и не больше 200 000, у каждого дома не больше трёх дорог. В каждом доме лампочка, она горит или не горит. Один дом секретный.</p>
+<p>Программу запускают два раза. Первый запуск знает секретный дом и может переключить несколько лампочек. Потом номера домов перемешивают. Второй запуск видит только дерево и лампочки и должен назвать секретный дом. Чем меньше лампочек переключили, тем больше баллов. На 100 баллов можно не больше 18.</p>
 <h3 id="orientir-kotoryy-ne-zavisit-ot-nomerov">Ориентир, который не зависит от номеров</h3>
-<p>Центр дерева (центроид) — вершина, после удаления которой каждая часть содержит не больше половины вершин. При нечётном n он единственный, поэтому оба запуска найдут одну и ту же вершину.</p>
-<p>Вокруг центра не больше трёх частей. Нужно передать один из четырёх ответов: «<code>s</code> — это центр» или «<code>s</code> в части 1, 2 или 3». Потом заходим в нужную часть и повторяем то же самое. Если в части два центра, берём ближний к месту входа.</p>
-<p>Размер каждый раз уменьшается хотя бы вдвое: 199 999 → 99 999 → … → 3 → 1. Уровней, где есть выбор, не больше 17. Значит, на каждом уровне хочется менять одну лампочку.</p>
-<h3 id="kak-peredat-chetyre-otveta-odnoy-lampochkoy">Как передать четыре ответа одной лампочкой</h3>
-<p>Обозначим через <strong>κ</strong> чётность числа горящих лампочек среди центра и его соседей в текущей части дерева.</p>
-<h4 id="vse-chasti-raznye">Все части разные</h4>
-<p>Упорядочим части по убыванию размера (при равенстве первой идёт часть, через которую мы вошли). Считаем два бита:</p>
-<ul>
-<li><code>hi</code> — чётность числа горящих лампочек во всех частях;</li>
-<li><code>lo = κ ⊕ (чётность горящих во второй части)</code>.</li>
-</ul>
+<p>Номера перемешали, поэтому опираться можно только на форму дерева. Возьмём <strong>центр</strong>: такой дом, что если его убрать, в каждом оставшемся куске будет не больше половины домов.</p>
+<p>Каждый такой кусок назовём <strong>частью</strong>. По условию у дома не больше трёх дорог, поэтому и частей вокруг центра не больше трёх.</p>
+<p>Оба запуска найдут один и тот же центр. Два центра бывают, только если дерево делится на две одинаковые половины, а n нечётное.</p>
+<h3 id="spusk">Спуск</h3>
+<p>Представьте, что в центре висит <strong>указатель</strong>. Он говорит, где секретный дом: прямо здесь или в одной из частей. Частей не больше трёх и ещё сам центр, поэтому ответов всего четыре.</p>
+<p>Тогда второй запуск работает так:</p>
+<ol>
+<li>находит центр и читает указатель;</li>
+<li>если указатель говорит «здесь», это и есть секретный дом;</li>
+<li>иначе убирает центр и все части, кроме нужной, и повторяет то же самое в оставшемся куске.</li>
+</ol>
+<p>Каждый раз остаётся не больше половины домов. Число 199 999 можно делить пополам не больше 17 раз, потом останется один дом. Значит, указателей не больше 17. Переключить можно 18 лампочек, то есть на один указатель есть одна лампочка.</p>
+<p>Внутри куска центров бывает два, если домов в нём чётное количество. Тогда берём тот, что ближе к дому, через который вошли. Этот дом у обоих запусков один и тот же.</p>
+<h3 id="ukazatel-iz-odnoy-lampochki">Указатель из одной лампочки</h3>
+<p>Остальные лампочки горят как попало, и рассчитывать на них нельзя. Поможет чётность: одна переключённая лампочка всегда меняет «чётно горит» на «нечётно» и обратно.</p>
+<p>Возьмём две части и дадим им <strong>флажки</strong>, красный и синий.</p>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>hi</th>
-<th>lo</th>
-<th>ответ</th>
+<th>Красный флажок</th>
+<th>Синий флажок</th>
+<th>Куда идём</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0</td>
-<td>0</td>
-<td>центр</td>
+<td>поднят</td>
+<td>опущен</td>
+<td>в красную часть</td>
 </tr>
 <tr>
-<td>0</td>
-<td>1</td>
-<td>часть 1</td>
+<td>опущен</td>
+<td>поднят</td>
+<td>в синюю часть</td>
 </tr>
 <tr>
-<td>1</td>
-<td>0</td>
-<td>часть 2 (если её нет, центр)</td>
+<td>опущен</td>
+<td>опущен</td>
+<td>в третью часть</td>
 </tr>
 <tr>
-<td>1</td>
-<td>1</td>
-<td>часть 3 (если её нет, часть 1)</td>
+<td>поднят</td>
+<td>поднят</td>
+<td>остаёмся в центре</td>
 </tr>
 </tbody>
 </table></div>
-<p>Какие биты меняет одна лампочка:</p>
+<p>Флажок поднят, если горит <strong>нечётное</strong> число лампочек его цвета. Осталось раскрасить дома.</p>
+<p>Хочется покрасить красную часть в красный, а синюю в синий. Но тут есть подвох. Если секретный дом в красной части, её лампочки трогать нельзя: в них записаны следующие указатели. Красный флажок тогда нечем поднять.</p>
+<p>Поэтому схитрим. Назовём <strong>ближним</strong> дом, который соединён с центром.</p>
+<ul>
+<li>Ближние дома двух частей меняются цветами: в красной части ближний дом синий, а в синей красный.</li>
+<li>Остальные дома красной части красные, остальные дома синей синие.</li>
+<li>Центр сразу двух цветов: его лампочка переключает оба флажка.</li>
+<li>Дома третьей части не закрашены.</li>
+</ul>
+<p>Теперь одной лампочки всегда хватает. Пусть нужно идти в красную часть, то есть поднят должен быть только красный флажок.</p>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>лампочка</th>
-<th>(hi, lo)</th>
+<th>Сейчас поднят</th>
+<th>Что переключаем</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>центр</td>
-<td>(0, 1)</td>
+<td>и красный, и синий</td>
+<td>дальний дом синей части, синий опустится</td>
 </tr>
 <tr>
-<td>сосед центра в частях 1 и 3</td>
-<td>(1, 1)</td>
+<td>ни один</td>
+<td>ближний дом синей части, он красный, красный поднимется</td>
 </tr>
 <tr>
-<td>другая вершина в частях 1 и 3</td>
-<td>(1, 0)</td>
-</tr>
-<tr>
-<td>сосед центра в части 2</td>
-<td>(1, 0)</td>
-</tr>
-<tr>
-<td>другая вершина в части 2</td>
-<td>(1, 1)</td>
+<td>только синий</td>
+<td>центр, поменяются оба</td>
 </tr>
 </tbody>
 </table></div>
-<p>Есть лампочки всех трёх видов, поэтому любой ответ получается не больше чем одним изменением. Поправка со второй частью нужна, чтобы трёх видов хватало и на крошечных частях.</p>
-<h4 id="dve-chasti-odinakovogo-razmera">Две части одинакового размера</h4>
-<p>Их нельзя назвать первой и второй. Пусть <code>P<sub>1</sub></code> и <code>P<sub>2</sub></code> — чётности числа горящих лампочек в них.</p>
+<p>Все эти лампочки снаружи красной части. Для синей части всё так же. А если надо остаться в центре или пойти в третью часть, то ближние дома меняют флажки по одному, а центр сразу оба.</p>
+<h3 id="spusk-na-primere">Спуск на примере</h3>
+<p>В деревне 21 дом. Дороги: 0–⁠1, 1–⁠2, 2–⁠3, 3–⁠4, 3–⁠5, 2–⁠6, 6–⁠7, 6–⁠8, 0–⁠9, 9–⁠10, 9–⁠11, 10–⁠12, 10–⁠13, 11–⁠14, 11–⁠15, 0–⁠16, 16–⁠17, 16–⁠18, 17–⁠19, 17–⁠20. Горят лампочки 1, 2, 3, 5, 6, 9, 13, 17, 20. Номера нужны только для рассказа, программа на них не смотрит.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Осталось домов</th>
+<th>Центр</th>
+<th>Части</th>
+<th>Красных горит</th>
+<th>Синих горит</th>
+<th>Куда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>0</td>
+<td>8, 7 и 5 домов, флажки у двух больших</td>
+<td>2, 3, 5, 6, 9 — пять, поднят</td>
+<td>1, 13 — две, опущен</td>
+<td>в красную часть, дома 1–⁠8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>3, 3 и 1 дом, флажки у одинаковых</td>
+<td>2, 3 — две, опущен</td>
+<td>2, 5, 6 — три, поднят</td>
+<td>в синюю часть, дома 3–⁠5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>по одному дому, 5 и 4</td>
+<td>3 — одна, поднят</td>
+<td>3, 5 — две, опущен</td>
+<td>в красную часть, дом 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остался один дом, пятый. Это и есть секретный.</p>
+<h3 id="ukazateli-stavim-snizu-vverkh">Указатели ставим снизу вверх</h3>
+<p>Первый запуск знает секретный дом, поэтому сначала просто спускается к нему и запоминает все центры по дороге.</p>
+<p>Если писать указатели сверху вниз, всё сломается. Лампочка внутри красной части красная и для верхнего центра. Переключим её ради нижнего указателя, и верхний флажок тоже перевернётся.</p>
+<p>Поэтому пишем <strong>снизу вверх</strong>. На каждом центре переключаем лампочку снаружи нужной части, а внутри ничего не трогаем, и все нижние указатели остаются целыми.</p>
+<p>Та же деревня до подсказок: горели 1, 2, 5, 9, 13, 14, 17, 20, секретный дом 5.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Центр</th>
+<th>Подняты</th>
+<th>Нужен</th>
+<th>Переключаем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>только синий</td>
+<td>только красный</td>
+<td>сам центр 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ни один</td>
+<td>только синий</td>
+<td>6, ближний дом красной части</td>
+</tr>
+<tr>
+<td>0</td>
+<td>оба</td>
+<td>только красный</td>
+<td>14, дальний дом синей части</td>
+</tr>
+</tbody>
+</table></div>
+<p>Три указателя, три лампочки.</p>
+<h3 id="kakim-chastyam-davat-flazhki">Каким частям давать флажки</h3>
 <ul>
-<li><code>P<sub>1</sub> ≠ P<sub>2</sub></code>: идём в одну из них. При κ = 0 в ту, где горит нечётное число, при κ = 1 в другую.</li>
-<li><code>P<sub>1</sub> = P<sub>2</sub> = P</code>: если κ ⊕ P = 0, идём в третью часть (если её нет, остаёмся в центре), иначе остаёмся в центре.</li>
+<li><strong>Две части одинаковые.</strong> Флажки им. Отличить их друг от друга нельзя, но это и не нужно: если красная и синяя поменяются местами, флажок всё равно поднимется над той же частью.</li>
+<li><strong>Все части разные.</strong> Флажки двум самым большим. Размеры от номеров не зависят, поэтому оба запуска выберут одинаково.</li>
+<li><strong>Все три одинаковые, но это не верхний центр.</strong> Третьей считаем ту, через которую вошли.</li>
+<li><strong>Частей только две, и они разные.</strong> Если оба флажка опущены, идём в большую. Без этого правила одной лампочки не хватило бы, когда в синей части всего один дом и дальнего синего дома нет.</li>
 </ul>
-<p>Одного изменения снова хватает:</p>
-<ul>
-<li>чётности такие, как нужно, но κ не то: меняем центр;</li>
-<li>чётности равны, а нужна одна из двух: меняем лампочку в соседней части. Ближняя к центру вершина меняет и чётность, и κ, дальняя только чётность, выбираем нужное. Если обе части из одной вершины, подойдёт либо одна, либо другая;</li>
-<li>нужен центр или третья часть, а чётности разные: меняем ближнюю вершину одной из двух частей. Два варианта дают разные значения κ ⊕ P.</li>
-</ul>
-<h4 id="tri-odinakovye-chasti">Три одинаковые части</h4>
-<p>Такое бывает только на первом уровне: ниже одна из частей отмечена, через неё мы вошли. Для каждой части смотрим на пару (лампочка у соседа центра, чётность горящих). Если у одной части пара отличается, а у двух других совпадает, идём в неё, иначе остаёмся в центре. Здесь хватает двух изменений: если пары в двух чужих частях разные, делаем их одинаковыми, а если одинаковы все три пары, меняем в обеих чужих частях ближнюю к центру вершину. Чтобы остаться в центре, хватает и одного.</p>
-<p>Зато в каждой части не больше 66 666 вершин, и уровней внутри не больше 16. Всего 2 + 16 = 18.</p>
-<h3 id="v-kakom-poryadke-menyat">В каком порядке менять</h3>
-<p>Лампочки внутри выбранной части трогать нельзя: там записаны указания для следующих уровней. Поэтому сначала находим весь путь по центрам до <code>s</code> (он не зависит от лампочек), а потом идём <strong>снизу вверх</strong> и на каждом уровне меняем лампочки только снаружи выбранной части. Если выбранная часть состоит из одной вершины, её лампочку тоже можно менять.</p>
-<p>В коде на каждом уровне перебираются наборы из центра и не больше чем двух лампочек в каждой чужой части, и берётся самый маленький подходящий набор.</p>
-<h3 id="itog">Итог</h3>
-<ul>
-<li>Изменений не больше 17, а если на первом уровне три одинаковые части, то не больше 18.</li>
-<li>Время O(n) на запуск: размеры частей убывают вдвое.</li>
-</ul>
-<p>Проверка: все деревья до 11 вершин (до 9 вершин со всеми раскрасками и секретными вершинами, для 11 случайная треть), а также пути, гусеницы, бинарные, случайные и симметричные деревья с n = 199 999. Худший результат в тестах — 17 изменений, самый долгий запуск меньше 0,1 с.</p>
+<p>Ещё одно послабление: если в нужной части один дом, его лампочку переключать можно. Указателей внутри неё нет.</p>
+<h3 id="tri-odinakovye-chasti-belaya-vorona">Три одинаковые части: белая ворона</h3>
+<p>В самом верху все три части могут быть одинаковыми, и отличить их нечем. Тогда смотрим, чётно или нечётно горит в каждой. Если одна не такая, как две другие, идём в неё. Если все одинаковые, остаёмся в центре.</p>
+<p>Чтобы нужная часть стала белой вороной, иногда приходится переключить две лампочки, по одной в каждой чужой части. Зато в каждой из трёх частей не больше 66 666 домов, и указателей ниже не больше 16. Всего 2 + 16 = 18.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<ol>
+<li><strong>У каждого дома не больше двух дорог, не больше 20 изменений, 21 балл.</strong> Деревня это цепочка, у центра две части. Хватает флажков, белая ворона не нужна.</li>
+<li><strong>Без ограничений, до 79 баллов.</strong> Баллы зависят от числа изменений. Если тратить на указатель две лампочки, выйдет не больше 34, это 47 баллов. Для всех 79 нужно не больше 18.</li>
+</ol>
+<h3 id="kod-i-slozhnost">Код и сложность</h3>
+<p><code>find</code> находит центр и выбирает, каким частям дать флажки. <code>hint</code> читает указатель. <code>SecondRun</code> повторяет их, пока указатель не скажет остаться.</p>
+<p>Чтобы поставить указатель, <code>fix</code> пробует переключить по одной лампочке и смотрит, куда он теперь ведёт. Пробовать надо только центр и по два дома в каждой чужой части, ближний и дальний. Для белой вороны пробует ещё и пары.</p>
+<p>Куски каждый раз уменьшаются вдвое, поэтому весь запуск занимает O(n). На 199 999 домах он длится не больше 0,1 секунды при ограничении 3 секунды.</p>
+<p>Проверка: все деревья до 9 домов со всеми лампочками и секретными домами, деревья из 11 домов (случайная треть вариантов), 400 000 случайных деревьев до 43 домов и большие деревья на 199 999 домов, в том числе симметричные. Обычный указатель ни разу не потребовал больше одной лампочки, а белая ворона больше двух. Худший результат 16 изменений.</p>
 </article>
-<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#orientir-kotoryy-ne-zavisit-ot-nomerov">Ориентир, который не зависит от номеров</a></li><li><a href="#kak-peredat-chetyre-otveta-odnoy-lampochkoy">Как передать четыре ответа одной лампочкой</a></li><li><a href="#v-kakom-poryadke-menyat">В каком порядке менять</a></li><li><a href="#itog">Итог</a></li></ol></nav>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#orientir-kotoryy-ne-zavisit-ot-nomerov">Ориентир, который не зависит от номеров</a></li><li><a href="#spusk">Спуск</a></li><li><a href="#ukazatel-iz-odnoy-lampochki">Указатель из одной лампочки</a></li><li><a href="#spusk-na-primere">Спуск на примере</a></li><li><a href="#ukazateli-stavim-snizu-vverkh">Указатели ставим снизу вверх</a></li><li><a href="#kakim-chastyam-davat-flazhki">Каким частям давать флажки</a></li><li><a href="#tri-odinakovye-chasti-belaya-vorona">Три одинаковые части: белая ворона</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#kod-i-slozhnost">Код и сложность</a></li></ol></nav>
 </div>
 </section>
 <section class="row" id="kod">
 <h2 class="label">Код</h2>
 <div class="glued code">
 <button type="button" class="copy">Скопировать</button>
-<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;bits/stdc++.h&gt;</i></span>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;algorithm&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;utility&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
 <span><i class="k">using</i> <i class="k">namespace</i> std;</span>
 <span></span>
-<span>vector&lt;<i class="t">int</i>&gt; adj[<i class="n">200005</i>];</span>
-<span><i class="t">bool</i> cut_[<i class="n">200005</i>];                  <i class="c">// уже пройденные центры</i></span>
-<span><i class="t">bool</i> lamp[<i class="n">200005</i>];</span>
-<span><i class="t">int</i> par_[<i class="n">200005</i>], sz[<i class="n">200005</i>];</span>
-<span><i class="t">bool</i> odd_[<i class="n">200005</i>];                  <i class="c">// нечётно ли число горящих лампочек в поддереве</i></span>
+<span><i class="k">const</i> <i class="t">int</i> NO = <i class="n">200001</i>;              <i class="c">// «такой части нет»: дом без дорог и без света</i></span>
+<span>vector&lt;<i class="t">int</i>&gt; g[<i class="n">200005</i>];</span>
+<span><i class="t">bool</i> lamp[<i class="n">200005</i>];                  <i class="c">// горит ли лампочка</i></span>
+<span><i class="t">bool</i> gone[<i class="n">200005</i>];                  <i class="c">// дом уже отрезан</i></span>
+<span><i class="t">int</i> par[<i class="n">200005</i>], sz[<i class="n">200005</i>];</span>
+<span><i class="t">int</i> cen;                            <i class="c">// центр текущего куска</i></span>
+<span><i class="t">int</i> A, B, C;                        <i class="c">// соседи центра: красная часть, синяя и третья</i></span>
+<span><i class="t">bool</i> crow;                          <i class="c">// все три части одинаковые, и это самый верх</i></span>
+<span><i class="t">bool</i> bigger;                        <i class="c">// частей две, и красная больше синей</i></span>
 <span></span>
-<span><i class="k">struct</i> Part {                       <i class="c">// часть дерева рядом с центром</i></span>
-<span>    <i class="t">int</i> v, size;                    <i class="c">// соседняя с центром вершина и размер части</i></span>
-<span>    <i class="t">bool</i> up;                        <i class="c">// через эту часть мы вошли</i></span>
-<span>    <i class="t">bool</i> odd, top;                  <i class="c">// чётность горящих и лампочка вершины v</i></span>
-<span>};</span>
-<span></span>
-<span><i class="c">// Центр части, в которой лежит start. Из двух центров берём ближний к start.</i></span>
-<span><i class="t">int</i> <i class="f">findCenter</i>(<i class="t">int</i> start, <i class="t">bool</i> first, vector&lt;Part&gt;&amp; parts) {</span>
-<span>    vector&lt;<i class="t">int</i>&gt; order = {start};</span>
-<span>    par_[start] = <i class="n">-1</i>;</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)order.size(); i++)</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> u : adj[order[i]])</span>
-<span>            <i class="k">if</i> (u != par_[order[i]] &amp;&amp; !cut_[u]) par_[u] = order[i], order.push_back(u);</span>
-<span>    <i class="t">int</i> total = order.size();</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> v : order) sz[v] = <i class="n">1</i>, odd_[v] = lamp[v];</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = total - <i class="n">1</i>; i &gt; <i class="n">0</i>; i--) {</span>
-<span>        <i class="t">int</i> v = order[i], p = par_[v];</span>
-<span>        sz[p] += sz[v];</span>
-<span>        odd_[p] = odd_[p] ^ odd_[v];</span>
-<span>    }</span>
-<span>    <i class="t">int</i> c = start;</span>
-<span>    <i class="k">for</i> (<i class="t">bool</i> moved = true; moved;) {</span>
-<span>        moved = false;</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> u : adj[c])</span>
-<span>            <i class="k">if</i> (u != par_[c] &amp;&amp; !cut_[u] &amp;&amp; <i class="n">2</i> * sz[u] &gt; total) {</span>
-<span>                c = u;</span>
-<span>                moved = true;</span>
-<span>                <i class="k">break</i>;</span>
+<span><i class="c">// Найти центр куска, в который вошли через дом start, и выбрать флажки.</i></span>
+<span><i class="t">void</i> <i class="f">find</i>(<i class="t">int</i> start, <i class="t">bool</i> top) {</span>
+<span>    vector&lt;<i class="t">int</i>&gt; q = {start};</span>
+<span>    par[start] = NO;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)q.size(); i++) {</span>
+<span>        sz[q[i]] = <i class="n">1</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> u : g[q[i]])</span>
+<span>            <i class="k">if</i> (u != par[q[i]] &amp;&amp; !gone[u]) {</span>
+<span>                par[u] = q[i];</span>
+<span>                q.push_back(u);</span>
 <span>            }</span>
 <span>    }</span>
-<span>    parts.clear();</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> u : adj[c]) {</span>
-<span>        <i class="k">if</i> (cut_[u]) <i class="k">continue</i>;</span>
-<span>        <i class="k">if</i> (u == par_[c])</span>
-<span>            parts.push_back({u, total - sz[c], !first, <i class="t">bool</i>(odd_[start] ^ odd_[c]), lamp[u]});</span>
-<span>        <i class="k">else</i></span>
-<span>            parts.push_back({u, sz[u], false, odd_[u], lamp[u]});</span>
+<span>    <i class="t">int</i> all = q.size();</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = all - <i class="n">1</i>; i &gt; <i class="n">0</i>; i--) sz[par[q[i]]] += sz[q[i]];</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v : q)</span>
+<span>        <i class="k">if</i> (<i class="n">2</i> * sz[v] &gt; all) cen = v;           <i class="c">// самый нижний такой дом и есть центр</i></span>
+<span></span>
+<span>    vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; p;                   <i class="c">// размер части и её ближний к центру дом</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g[cen])</span>
+<span>        <i class="k">if</i> (!gone[u]) p.push_back({u == par[cen] ? all - sz[cen] : sz[u], u});</span>
+<span>    <i class="k">while</i> (p.size() &lt; <i class="n">3</i>) p.push_back({<i class="n">0</i>, NO});</span>
+<span>    sort(p.rbegin(), p.rend());</span>
+<span>    A = p[<i class="n">0</i>].second;</span>
+<span>    B = p[<i class="n">1</i>].second;</span>
+<span>    C = p[<i class="n">2</i>].second;</span>
+<span>    <i class="k">if</i> (p[<i class="n">1</i>].first == p[<i class="n">2</i>].first) swap(A, C);   <i class="c">// флажки даём одинаковым частям</i></span>
+<span>    bigger = C == NO &amp;&amp; p[<i class="n">0</i>].first &gt; p[<i class="n">1</i>].first;</span>
+<span>    crow = top &amp;&amp; p[<i class="n">0</i>].first == p[<i class="n">2</i>].first;</span>
+<span>    <i class="k">if</i> (!top &amp;&amp; p[<i class="n">0</i>].first == p[<i class="n">2</i>].first) {     <i class="c">// третья та, откуда мы вошли</i></span>
+<span>        <i class="k">if</i> (A == par[cen]) swap(A, C);</span>
+<span>        <i class="k">if</i> (B == par[cen]) swap(B, C);</span>
 <span>    }</span>
-<span>    sort(parts.begin(), parts.end(), [](<i class="k">const</i> Part&amp; a, <i class="k">const</i> Part&amp; b) {</span>
-<span>        <i class="k">return</i> a.size != b.size ? a.size &gt; b.size : a.up &gt; b.up;</span>
-<span>    });</span>
-<span>    <i class="k">return</i> c;</span>
 <span>}</span>
 <span></span>
-<span><i class="c">// Куда идти из центра: номер части или -1 (секретный дом — сам центр)</i></span>
-<span><i class="t">int</i> <i class="f">choose</i>(<i class="k">const</i> vector&lt;Part&gt;&amp; p, <i class="t">bool</i> centerLamp) {</span>
-<span>    <i class="t">int</i> k = p.size();</span>
-<span>    <i class="k">if</i> (k == <i class="n">0</i>) <i class="k">return</i> <i class="n">-1</i>;</span>
-<span>    <i class="k">auto</i> same = [&amp;](<i class="t">int</i> i, <i class="t">int</i> j) { <i class="k">return</i> p[i].size == p[j].size &amp;&amp; p[i].up == p[j].up; };</span>
-<span>    <i class="k">if</i> (k == <i class="n">3</i> &amp;&amp; same(<i class="n">0</i>, <i class="n">1</i>) &amp;&amp; same(<i class="n">1</i>, <i class="n">2</i>)) {           <i class="c">// три одинаковые: ищем непохожую на две другие</i></span>
-<span>        <i class="k">auto</i> eq = [&amp;](<i class="t">int</i> i, <i class="t">int</i> j) { <i class="k">return</i> p[i].odd == p[j].odd &amp;&amp; p[i].top == p[j].top; };</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {</span>
-<span>            <i class="t">int</i> a = (i + <i class="n">1</i>) % <i class="n">3</i>, b = (i + <i class="n">2</i>) % <i class="n">3</i>;</span>
-<span>            <i class="k">if</i> (eq(a, b) &amp;&amp; !eq(i, a)) <i class="k">return</i> i;</span>
-<span>        }</span>
-<span>        <i class="k">return</i> <i class="n">-1</i>;</span>
+<span><i class="c">// сколько лампочек горит в части, которая начинается с дома u</i></span>
+<span><i class="t">int</i> <i class="f">lit</i>(<i class="t">int</i> u) {</span>
+<span>    <i class="t">int</i> res = <i class="n">0</i>;</span>
+<span>    vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; q = {{u, cen}};</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)q.size(); i++) {</span>
+<span>        <i class="t">int</i> v = q[i].first, from = q[i].second;</span>
+<span>        res += lamp[v];</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> w : g[v])</span>
+<span>            <i class="k">if</i> (w != from &amp;&amp; !gone[w]) q.push_back({w, v});</span>
 <span>    }</span>
-<span>    <i class="t">bool</i> star = centerLamp;                             <i class="c">// чётность центра и его соседей</i></span>
-<span>    <i class="k">for</i> (<i class="k">const</i> Part&amp; q : p) star ^= q.top;</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i + <i class="n">1</i> &lt; k; i++)</span>
-<span>        <i class="k">if</i> (same(i, i + <i class="n">1</i>)) {                           <i class="c">// две одинаковые части</i></span>
-<span>            <i class="k">if</i> (p[i].odd != p[i + <i class="n">1</i>].odd) <i class="k">return</i> p[i].odd != star ? i : i + <i class="n">1</i>;</span>
-<span>            <i class="t">int</i> other = (k == <i class="n">3</i>) ? <i class="n">3</i> - i - (i + <i class="n">1</i>) : <i class="n">-1</i>;</span>
-<span>            <i class="k">return</i> star == p[i].odd ? other : <i class="n">-1</i>;</span>
+<span>    <i class="k">return</i> res;</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// Прочитать подсказку: в какую часть идти. NO значит «остаёмся в центре».</i></span>
+<span><i class="t">int</i> <i class="f">hint</i>() {</span>
+<span>    <i class="t">int</i> a = lit(A), b = lit(B), c = lit(C);</span>
+<span>    <i class="k">if</i> (crow) {                                 <i class="c">// белая ворона</i></span>
+<span>        <i class="k">if</i> (a % <i class="n">2</i> == b % <i class="n">2</i> &amp;&amp; b % <i class="n">2</i> == c % <i class="n">2</i>) <i class="k">return</i> NO;</span>
+<span>        <i class="k">if</i> (a % <i class="n">2</i> == b % <i class="n">2</i>) <i class="k">return</i> C;</span>
+<span>        <i class="k">if</i> (a % <i class="n">2</i> == c % <i class="n">2</i>) <i class="k">return</i> B;</span>
+<span>        <i class="k">return</i> A;</span>
+<span>    }</span>
+<span>    <i class="t">int</i> red = a - lamp[A] + lamp[B] + lamp[cen];</span>
+<span>    <i class="t">int</i> blue = b - lamp[B] + lamp[A] + lamp[cen];</span>
+<span>    <i class="k">if</i> (red % <i class="n">2</i> == <i class="n">1</i> &amp;&amp; blue % <i class="n">2</i> == <i class="n">1</i>) <i class="k">return</i> NO;</span>
+<span>    <i class="k">if</i> (red % <i class="n">2</i> == <i class="n">1</i>) <i class="k">return</i> A;</span>
+<span>    <i class="k">if</i> (blue % <i class="n">2</i> == <i class="n">1</i>) <i class="k">return</i> B;</span>
+<span>    <i class="k">return</i> bigger ? A : C;</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// Поменять как можно меньше лампочек вне нужной части, чтобы подсказка вела в to.</i></span>
+<span><i class="t">void</i> <i class="f">fix</i>(<i class="t">int</i> to) {</span>
+<span>    <i class="k">if</i> (hint() == to) <i class="k">return</i>;</span>
+<span>    vector&lt;<i class="t">int</i>&gt; can = {cen};                    <i class="c">// кого можно менять</i></span>
+<span>    <i class="k">for</i> (<i class="t">int</i> u : g[cen]) {</span>
+<span>        <i class="k">if</i> (gone[u]) <i class="k">continue</i>;</span>
+<span>        <i class="t">int</i> deep = NO;                          <i class="c">// ещё дом той же части</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> w : g[u])</span>
+<span>            <i class="k">if</i> (w != cen &amp;&amp; !gone[w]) deep = w;</span>
+<span>        <i class="k">if</i> (u != to || deep == NO) can.push_back(u);</span>
+<span>        <i class="k">if</i> (u != to &amp;&amp; deep != NO) can.push_back(deep);</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x : can) {                         <i class="c">// обычно хватает одной</i></span>
+<span>        lamp[x] = !lamp[x];</span>
+<span>        <i class="k">if</i> (hint() == to) <i class="k">return</i>;</span>
+<span>        lamp[x] = !lamp[x];</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> x : can)                           <i class="c">// для белой вороны бывает нужно две</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> y : can) {</span>
+<span>            lamp[x] = !lamp[x];</span>
+<span>            lamp[y] = !lamp[y];</span>
+<span>            <i class="k">if</i> (hint() == to) <i class="k">return</i>;</span>
+<span>            lamp[x] = !lamp[x];</span>
+<span>            lamp[y] = !lamp[y];</span>
 <span>        }</span>
-<span>    <i class="t">bool</i> hi = false, lo = star;                         <i class="c">// все части разные</i></span>
-<span>    <i class="k">for</i> (<i class="k">const</i> Part&amp; q : p) hi ^= q.odd;</span>
-<span>    <i class="k">if</i> (k &gt; <i class="n">1</i>) lo ^= p[<i class="n">1</i>].odd;</span>
-<span>    <i class="k">if</i> (!hi) <i class="k">return</i> lo ? <i class="n">0</i> : <i class="n">-1</i>;</span>
-<span>    <i class="k">if</i> (!lo) <i class="k">return</i> k &gt; <i class="n">1</i> ? <i class="n">1</i> : <i class="n">-1</i>;</span>
-<span>    <i class="k">return</i> k &gt; <i class="n">2</i> ? <i class="n">2</i> : <i class="n">0</i>;</span>
 <span>}</span>
 <span></span>
-<span><i class="t">void</i> <i class="f">build</i>(<i class="t">int</i> n, <i class="k">const</i> vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt;&amp; edges, <i class="k">const</i> vector&lt;<i class="t">bool</i>&gt;&amp; a) {</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) adj[i].clear(), cut_[i] = false, lamp[i] = a[i];</span>
-<span>    <i class="k">for</i> (<i class="k">auto</i> [u, v] : edges) adj[u].push_back(v), adj[v].push_back(u);</span>
-<span>}</span>
-<span></span>
-<span><i class="t">int</i> <i class="f">SecondRun</i>(<i class="t">int</i> n, vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; edges, vector&lt;<i class="t">bool</i>&gt; c) {</span>
-<span>    build(n, edges, c);</span>
-<span>    <i class="t">int</i> start = <i class="n">0</i>;</span>
-<span>    vector&lt;Part&gt; parts;</span>
-<span>    <i class="k">for</i> (<i class="t">bool</i> first = true;; first = false) {</span>
-<span>        <i class="t">int</i> center = findCenter(start, first, parts);</span>
-<span>        <i class="t">int</i> go = choose(parts, lamp[center]);</span>
-<span>        <i class="k">if</i> (go == <i class="n">-1</i>) <i class="k">return</i> center;</span>
-<span>        cut_[center] = true;</span>
-<span>        start = parts[go].v;</span>
+<span><i class="t">void</i> <i class="f">build</i>(<i class="t">int</i> n, vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt;&amp; edges, vector&lt;<i class="t">bool</i>&gt;&amp; a) {</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; n; i++) {</span>
+<span>        g[i].clear();</span>
+<span>        gone[i] = false;</span>
+<span>        lamp[i] = a[i];</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="k">auto</i>&amp; e : edges) {</span>
+<span>        g[e.first].push_back(e.second);</span>
+<span>        g[e.second].push_back(e.first);</span>
 <span>    }</span>
 <span>}</span>
 <span></span>
 <span>vector&lt;<i class="t">bool</i>&gt; FirstRun(<i class="t">int</i> n, vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; edges, vector&lt;<i class="t">bool</i>&gt; a, <i class="t">int</i> s) {</span>
 <span>    build(n, edges, a);</span>
-<span>    vector&lt;Part&gt; parts;</span>
-<span>    vector&lt;<i class="t">int</i>&gt; starts, centers;</span>
-<span>    <i class="k">for</i> (<i class="t">int</i> start = <i class="n">0</i>;;) {                             <i class="c">// путь по центрам до s</i></span>
-<span>        <i class="t">int</i> c = findCenter(start, starts.empty(), parts);</span>
-<span>        starts.push_back(start);</span>
-<span>        centers.push_back(c);</span>
-<span>        <i class="k">if</i> (c == s) <i class="k">break</i>;</span>
-<span>        cut_[c] = true;</span>
-<span>        <i class="t">int</i> v = s;                                      <i class="c">// поднимаемся от s до центра</i></span>
-<span>        <i class="k">while</i> (v != <i class="n">-1</i> &amp;&amp; par_[v] != c) v = par_[v];</span>
-<span>        start = (v != <i class="n">-1</i>) ? v : par_[c];</span>
+<span>    vector&lt;<i class="t">int</i>&gt; start = {<i class="n">0</i>}, center, go;        <i class="c">// для каждого уровня: вход, центр, куда идти</i></span>
+<span>    <i class="k">while</i> (true) {                              <i class="c">// спускаемся к секретному дому</i></span>
+<span>        find(start.back(), start.size() == <i class="n">1</i>);</span>
+<span>        <i class="t">int</i> to = NO;</span>
+<span>        <i class="k">if</i> (s != cen) {</span>
+<span>            to = s;                             <i class="c">// поднимаемся от s, пока не дойдём до центра</i></span>
+<span>            <i class="k">while</i> (to != NO &amp;&amp; par[to] != cen) to = par[to];</span>
+<span>            <i class="k">if</i> (to == NO) to = par[cen];        <i class="c">// s в той части, откуда мы вошли</i></span>
+<span>        }</span>
+<span>        center.push_back(cen);</span>
+<span>        go.push_back(to);</span>
+<span>        <i class="k">if</i> (to == NO) <i class="k">break</i>;</span>
+<span>        gone[cen] = true;</span>
+<span>        start.push_back(to);</span>
 <span>    }</span>
-<span>    <i class="t">int</i> target = <i class="n">-1</i>;                                    <i class="c">// куда надо идти на этом уровне</i></span>
-<span>    <i class="k">for</i> (<i class="t">int</i> i = (<i class="t">int</i>)centers.size() - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) { <i class="c">// исправляем снизу вверх</i></span>
-<span>        <i class="t">int</i> c = centers[i];</span>
-<span>        cut_[c] = false;</span>
-<span>        findCenter(starts[i], i == <i class="n">0</i>, parts);</span>
-<span>        <i class="t">int</i> want = <i class="n">-1</i>;</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; (<i class="t">int</i>)parts.size(); j++)</span>
-<span>            <i class="k">if</i> (parts[j].v == target) want = j;</span>
-<span>        <i class="c">// лампочки, которые можно менять: центр и по две в чужих частях</i></span>
-<span>        vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; cand = {{c, <i class="n">-1</i>}};</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> j = <i class="n">0</i>; j &lt; (<i class="t">int</i>)parts.size(); j++) {</span>
-<span>            <i class="t">int</i> v = parts[j].v;</span>
-<span>            <i class="k">if</i> (j != want || parts[j].size == <i class="n">1</i>) cand.push_back({v, j});</span>
-<span>            <i class="k">if</i> (j != want)</span>
-<span>                <i class="k">for</i> (<i class="t">int</i> u : adj[v])</span>
-<span>                    <i class="k">if</i> (u != c &amp;&amp; !cut_[u]) {</span>
-<span>                        cand.push_back({u, j});</span>
-<span>                        <i class="k">break</i>;</span>
-<span>                    }</span>
-<span>        }</span>
-<span>        <i class="t">int</i> best = <i class="n">-1</i>;</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> mask = <i class="n">0</i>; mask &lt; (<i class="n">1</i> &lt;&lt; cand.size()); mask++) {</span>
-<span>            <i class="k">if</i> (best != <i class="n">-1</i> &amp;&amp; __builtin_popcount(mask) &gt;= __builtin_popcount(best)) <i class="k">continue</i>;</span>
-<span>            vector&lt;Part&gt; p = parts;</span>
-<span>            <i class="t">bool</i> centerLamp = lamp[c];</span>
-<span>            <i class="k">for</i> (<i class="t">int</i> b = <i class="n">0</i>; b &lt; (<i class="t">int</i>)cand.size(); b++)</span>
-<span>                <i class="k">if</i> (mask &gt;&gt; b &amp; <i class="n">1</i>) {</span>
-<span>                    <i class="k">auto</i> [v, j] = cand[b];</span>
-<span>                    <i class="k">if</i> (j == <i class="n">-1</i>) centerLamp = !centerLamp;</span>
-<span>                    <i class="k">else</i> {</span>
-<span>                        p[j].odd = !p[j].odd;</span>
-<span>                        <i class="k">if</i> (v == p[j].v) p[j].top = !p[j].top;</span>
-<span>                    }</span>
-<span>                }</span>
-<span>            <i class="k">if</i> (choose(p, centerLamp) == want) best = mask;</span>
-<span>        }</span>
-<span>        <i class="k">for</i> (<i class="t">int</i> b = <i class="n">0</i>; b &lt; (<i class="t">int</i>)cand.size(); b++)</span>
-<span>            <i class="k">if</i> (best &gt;&gt; b &amp; <i class="n">1</i>) lamp[cand[b].first] = !lamp[cand[b].first];</span>
-<span>        target = starts[i];</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = (<i class="t">int</i>)go.size() - <i class="n">1</i>; i &gt;= <i class="n">0</i>; i--) { <i class="c">// пишем подсказки снизу вверх</i></span>
+<span>        gone[center[i]] = false;</span>
+<span>        find(start[i], i == <i class="n">0</i>);</span>
+<span>        fix(go[i]);</span>
 <span>    }</span>
 <span>    <i class="k">return</i> vector&lt;<i class="t">bool</i>&gt;(lamp, lamp + n);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> SecondRun(<i class="t">int</i> n, vector&lt;pair&lt;<i class="t">int</i>, <i class="t">int</i>&gt;&gt; edges, vector&lt;<i class="t">bool</i>&gt; c) {</span>
+<span>    build(n, edges, c);</span>
+<span>    <i class="t">int</i> start = <i class="n">0</i>;</span>
+<span>    <i class="t">bool</i> top = true;</span>
+<span>    <i class="k">while</i> (true) {</span>
+<span>        find(start, top);</span>
+<span>        <i class="t">int</i> to = hint();</span>
+<span>        <i class="k">if</i> (to == NO) <i class="k">return</i> cen;</span>
+<span>        gone[cen] = true;</span>
+<span>        start = to;</span>
+<span>        top = false;</span>
+<span>    }</span>
 <span>}</span></code></pre>
 </div>
 </section>
