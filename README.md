@@ -59,3 +59,11 @@
 - [A. Атомы](Жауты%202023/День%202/A.%20Атомы) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-a.html)
 - [B. Игра на дереве](Жауты%202023/День%202/B.%20Игра%20на%20дереве) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-b.html)
 - [C. Исследователи](Жауты%202023/День%202/C.%20Исследователи) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2023-2-c.html)
+
+## Жауты 2022
+
+**День 2**
+
+- [A. Улицы Каскелена](Жауты%202022/День%202/A.%20Улицы%20Каскелена) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2022-2-a.html)
+- [B. Трудности градостроительства](Жауты%202022/День%202/B.%20Трудности%20градостроительства) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2022-2-b.html)
+- [C. Зелёная линия](Жауты%202022/День%202/C.%20Зелёная%20линия) · [на сайте](https://brover29.github.io/editorials/site/zhauty/2022-2-c.html)
