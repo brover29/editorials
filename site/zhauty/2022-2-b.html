@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Трудности градостроительства — Жауты 2022, разбор</title>
+<meta name="description" content="В городе n ≤ 100 000 перекрёстков, из каждого в каждый ведёт только один путь. То есть город это дерево. На каждом перекрёстке один дом. Нужно открыть две школы, и из каждого дома идут в ту,…">
+<meta property="og:title" content="B. Трудности градостроительства — Жауты 2022, разбор">
+<meta property="og:description" content="В городе n ≤ 100 000 перекрёстков, из каждого в каждый ведёт только один путь. То есть город это дерево. На каждом перекрёстке один дом. Нужно открыть две школы, и из каждого дома идут в ту,…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2022-2-b.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2022-2-b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">B</span><div>
+<h1><span class="sr">B. </span>Трудности градостроительства</h1>
+<p><a href="../../#zhauty-2022">Жауты 2022</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202022/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%A2%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%B3%D1%80%D0%B0%D0%B4%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2022-2-b.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2022-2-b.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202022/%D0%94%D0%B5%D0%BD%D1%8C%202/B.%20%D0%A2%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%B3%D1%80%D0%B0%D0%B4%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="60.0"><time>1:00</time> Разрез</button></li><li><button type="button" data-at="120.0"><time>2:00</time> Лучшее место в части</button></li><li><button type="button" data-at="164.9"><time>2:44</time> Сколько экономим</button></li><li><button type="button" data-at="224.4"><time>3:44</time> Прыжки к центру</button></li><li><button type="button" data-at="290.3"><time>4:50</time> Три расстояния</button></li><li><button type="button" data-at="347.0"><time>5:47</time> Раздаём предложения</button></li><li><button type="button" data-at="447.9"><time>7:27</time> Код</button></li><li><button type="button" data-at="475.4"><time>7:55</time> Мораль</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>В городе n ≤ 100 000 перекрёстков, из каждого в каждый ведёт только один путь. То есть город это дерево. На каждом перекрёстке один дом. Нужно открыть две школы, и из каждого дома идут в ту, которая ближе. <strong>Неудобство города</strong> это сумма расстояний от всех домов до ближайшей школы. Его нужно сделать как можно меньше. Задания бывают трёх видов:</p>
+<ol>
+<li>обе школы выбираем сами, нужен самый маленький ответ;</li>
+<li>первая школа уже в вершине 1, выбираем только вторую;</li>
+<li>для каждого места первой школы нужен ответ с лучшей второй.</li>
+</ol>
+<p>В одном тесте может быть несколько городов, сумма n по ним тоже не больше 100 000. Третье задание самое общее: минимум его ответов это ответ для первого, а ответ вершины 1 это ответ для второго. Поэтому решаем третье.</p>
+<p><strong>Пример</strong> на весь разбор:</p>
+<pre><code>  2                                10
+   \                              /
+3 - 1 - 5 - 6 - 7 - 8 ---------- 9 - 11
+   /        |       |             \ \
+  4         15      14            12 13
+</code></pre>
+<p>Улицы: 1–⁠2, 1–⁠3, 1–⁠4, 1–⁠5, 5–⁠6, 6–⁠15, 6–⁠7, 7–⁠8, 8–⁠14, 8–⁠9, 9–⁠10, 9–⁠11, 9–⁠12, 9–⁠13. Если школы в вершинах 1 и 9, неудобство 18.</p>
+<h3 id="razrez">Разрез</h3>
+<p>Пусть первая школа в вершине 1, а вторая в вершине 9. Дома слева идут в первую, дома справа во вторую. Между ними есть улица, где всё меняется: 6–⁠7. Если её разрезать, дерево распадётся на две части, и у каждой будет своя школа.</p>
+<p>А если разрезать не там, например 8–⁠9? Тогда дома 7, 8 и 14 пойдут в дальнюю школу, и сумма станет только больше: 25 вместо 18. Поэтому можно перебрать <strong>все разрезы</strong> и взять самую маленькую сумму. Неправильный разрез ответ не испортит.</p>
+<p>Когда разрез выбран, вторая школа отвечает только за свою часть. Ей нужно лучшее место в этой части, и от первой школы оно не зависит.</p>
+<h3 id="luchshee-mesto-tsentr-chasti">Лучшее место: центр части</h3>
+<p>Найдём его для части за улицей 6–⁠7, в ней 8 домов. Поставим школу сразу за разрезом, в вершину 7, и будем сдвигать на одну улицу. Домам впереди становится на 1 ближе, домам позади на 1 дальше.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Школа</th>
+<th>Впереди</th>
+<th>Позади</th>
+<th>Сумма</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td></td>
+<td></td>
+<td>17</td>
+</tr>
+<tr>
+<td>7 → 8</td>
+<td>7</td>
+<td>1</td>
+<td>17 − 7 + 1 = 11</td>
+</tr>
+<tr>
+<td>8 → 9</td>
+<td>5</td>
+<td>3</td>
+<td>11 − 5 + 3 = <strong>9</strong></td>
+</tr>
+<tr>
+<td>9 → 10</td>
+<td>1</td>
+<td>7</td>
+<td>9 − 1 + 7 = 15, хуже</td>
+</tr>
+</tbody>
+</table></div>
+<p>Правило простое: шагаем туда, где больше половины домов части. Если такой стороны нет, мы на лучшем месте. Назовём его <strong>центром</strong> части. В книгах эту вершину называют центроидом.</p>
+<h3 id="otvet-dlya-odnogo-mesta-pervoy-shkoly">Ответ для одного места первой школы</h3>
+<p>Сначала пусть второй школы нет и все идут в вершину 1. Сумма 50. Теперь разрежем улицу и посчитаем экономию:</p>
+<ul>
+<li>ставим вторую школу сразу за разрезом: каждый дом за ним экономит путь от первой школы до конца улицы;</li>
+<li>переносим её в центр части, и это ещё экономия.</li>
+</ul>
+<blockquote>
+<p>экономия = домов за улицей · расстояние до её конца + перенос в центр</p>
+</blockquote>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Улица</th>
+<th>1–⁠5</th>
+<th>5–⁠6</th>
+<th>6–⁠7</th>
+<th>7–⁠8</th>
+<th>8–⁠9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Домов за улицей</td>
+<td>11</td>
+<td>10</td>
+<td>8</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Идти до её конца</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Произведение</td>
+<td>11</td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Перенос в центр</td>
+<td>17</td>
+<td>10</td>
+<td>8</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Экономия</strong></td>
+<td>28</td>
+<td>30</td>
+<td><strong>32</strong></td>
+<td>31</td>
+<td>25</td>
+</tr>
+</tbody>
+</table></div>
+<p>Самая большая экономия 32, ответ 50 − 32 = 18. Для одного места первой школы это один обход дерева.</p>
+<h3 id="pryzhki-k-tsentru">Прыжки к центру</h3>
+<p>Каждую улицу рассмотрим в обе стороны, это 2(n − 1) улиц со стрелкой. Для каждой нужен центр части за ней. Мы всегда шагаем в самую тяжёлую сторону, но шагов может быть почти n.</p>
+<p>Поэтому для каждой улицы запомним самую тяжёлую улицу за ней. Потом посчитаем, где мы окажемся через 2, 4, 8, … шагов и сколько домов сложим по пути. К центру идём прыжками от больших к маленьким, пока впереди больше половины домов.</p>
+<p>За улицей 1–⁠5 стоит 11 домов, дальше по тяжёлым улицам 10, 8, 7, 5:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Прыжок</th>
+<th>Впереди</th>
+<th>Больше половины от 11?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>нет</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>да, прыгаем</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>да, прыгаем</td>
+</tr>
+</tbody>
+</table></div>
+<p>Три шага, центр в вершине 8. Если на шаге впереди k домов из s, сумма уменьшается на k − (s − k) = 2k − s. Поэтому перенос экономит 2 · (10 + 8 + 7) − 3 · 11 = 17, и сумма размеров по пути всё решает.</p>
+<p>Теперь у каждой улицы есть три числа: s домов за ней, len шагов до центра и win, экономия переноса. Для первых двух заданий этого хватает: в первом режем каждую улицу и ставим обе школы в центры своих частей.</p>
+<h3 id="tri-rasstoyaniya">Три расстояния</h3>
+<p>Мест для первой школы 100 000, улиц тоже, все пары не перебрать. Но каждой улице подходят не все места.</p>
+<p>Посмотрим на правильный разрез. Дом слева от него идёт в первую школу, значит, до неё ему не дальше, чем до второй. Дом справа идёт во вторую, значит, до неё ему не дальше, чем до первой. Поэтому обе школы почти на одном расстоянии от разреза, <strong>разница не больше 1</strong>.</p>
+<p>До центра за улицей 6–⁠7 от её конца 2 шага. Значит, эта улица полезна только тем местам, которые от вершины 6 на расстоянии 1, 2 или 3. Она делает три предложения (расстояния от первой школы):</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>До вершины 6</th>
+<th>До вершины 7</th>
+<th>Какие места</th>
+<th>Экономия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>5, 15</td>
+<td>8 · 2 + 8 = 24</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>8 · 3 + 8 = 32</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>2, 3, 4</td>
+<td>8 · 4 + 8 = 40</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="razdaem-predlozheniya">Раздаём предложения</h3>
+<p>Осталось каждому месту найти лучшее предложение. Возьмём центр всего дерева, это вершина 7: в каждую сторону от неё не больше половины домов. Посмотрим на пути, которые проходят через неё.</p>
+<p>За улицей 6–⁠5 стоит 5 домов, центр в вершине 1, перенос экономит 3. Если от вершины 6 до первой школы 2 шага, то до вершины 5 уже 3, и экономия 5 · 3 + 3 = 18. Один шаг уйдёт на дорогу от 6 до центра 7, остаётся ещё один. Значит, это предложение для всех, кто в одном шаге от центра. Пишем 18 в <strong>ячейку 1</strong>. Так делает каждая улица, которая ведёт от центра, и в ячейке остаётся самое большое число:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Шагов от центра</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Лучшее из левой ветки</td>
+<td>13</td>
+<td>18</td>
+<td>25</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Лучшее из правой ветки</td>
+<td>10</td>
+<td>17</td>
+<td>24</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Потом каждая вершина смотрит в ячейку со своим расстоянием. Вершина 8 в одном шаге от центра, она берёт 18. Без второй школы у неё было 38, ответ 38 − 18 = 20.</p>
+<p><strong>Ловушка.</strong> Вершина 6 тоже в одном шаге от центра, но 18 предложила улица из её же ветки. Путь между ними не проходит через центр, и расстояние там другое. Поэтому в ячейке храним два лучших предложения <strong>из разных веток</strong>. Вершина 6 берёт чужое, 17, и её ответ 38 − 17 = 21.</p>
+<p>Все пути через центр учтены. Убираем его, дерево распадается на части, и в каждой части повторяем то же самое. Часть каждый раз хотя бы вдвое меньше, поэтому для 100 000 вершин хватает 17 слоёв. Этот приём называют центроидной декомпозицией.</p>
+<p>Ответы для всех мест первой школы в нашем дереве:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Вершина</th>
+<th>1</th>
+<th>2, 3, 4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10–⁠13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ответ</td>
+<td>18</td>
+<td>23</td>
+<td>19</td>
+<td>21</td>
+<td>24</td>
+<td>20</td>
+<td>18</td>
+<td>24</td>
+<td>26</td>
+<td>27</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="podzadachi">Подзадачи</h3>
+<p>Здесь S это сумма n по всем городам.</p>
+<ol>
+<li><strong>S ≤ 500, 7 баллов.</strong> Для каждой пары школ честно складываем расстояния.</li>
+<li><strong>Дерево это цепочка 1–⁠2–…–n, третье задание, 6 баллов.</strong> Тот же разрез, а центр части это её середина.</li>
+<li><strong>S ≤ 4000, 15 баллов.</strong> Обход из каждого места первой школы.</li>
+<li><strong>Второе задание, 11 баллов.</strong> Один обход и центры частей.</li>
+<li><strong>Первое задание, 22 балла.</strong> Режем каждую улицу, обе школы в центрах.</li>
+<li><strong>S ≤ 30 000, 21 балл.</strong> Предложения можно раздавать и медленнее, за O(n log<sup>2</sup> n).</li>
+<li><strong>Без ограничений, 18 баллов.</strong> Три расстояния и ячейки, O(n log n).</li>
+</ol>
+<h3 id="kod-i-slozhnost">Код и сложность</h3>
+<p><code>walk</code> обходит часть и считает размеры. <code>centers</code> находит для каждой улицы центр части за ней прыжками. <code>offer</code> кладёт предложение в ячейку, <code>split</code> раздаёт предложения вокруг центра и переходит к остальным частям.</p>
+<p>Время и память O(n log n). Самые большие тесты идут за 0,22 секунды при ограничении 1,5 секунды.</p>
+<p>Решение сошлось с перебором всех пар школ на 14 400 случайных деревьях.</p>
+<p>Идея с разрезом и тремя расстояниями взята из <a href="https://qoj.ac/files/tutorials/IZhO2022/IZhO-draft.pdf">авторского разбора</a>.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#razrez">Разрез</a></li><li><a href="#luchshee-mesto-tsentr-chasti">Лучшее место: центр части</a></li><li><a href="#otvet-dlya-odnogo-mesta-pervoy-shkoly">Ответ для одного места первой школы</a></li><li><a href="#pryzhki-k-tsentru">Прыжки к центру</a></li><li><a href="#tri-rasstoyaniya">Три расстояния</a></li><li><a href="#razdaem-predlozheniya">Раздаём предложения</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#kod-i-slozhnost">Код и сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;algorithm&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;iostream&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="k">const</i> <i class="t">int</i> N = <i class="n">100005</i>;</span>
+<span><i class="t">int</i> n, p;</span>
+<span>vector&lt;<i class="t">int</i>&gt; g[N];            <i class="c">// улицы из вершины, улица e и e ^ 1 это туда и обратно</i></span>
+<span><i class="t">int</i> to[<i class="n">2</i> * N];               <i class="c">// куда ведёт улица e</i></span>
+<span></span>
+<span>vector&lt;<i class="t">int</i>&gt; part;            <i class="c">// вершины части в порядке обхода</i></span>
+<span><i class="t">int</i> up[N], dep[N], branch[N], cnt[N];</span>
+<span><i class="t">bool</i> dead[N];                <i class="c">// вершина уже удалена</i></span>
+<span></span>
+<span><i class="t">int</i> sz[<i class="n">2</i> * N];               <i class="c">// сколько домов за улицей e</i></span>
+<span><i class="t">int</i> nxt[<i class="n">17</i>][<i class="n">2</i> * N];          <i class="c">// куда придём за 2^k шагов в тяжёлую сторону</i></span>
+<span><i class="t">long</i> <i class="t">long</i> sum[<i class="n">17</i>][<i class="n">2</i> * N];    <i class="c">// сумма sz на этих шагах</i></span>
+<span><i class="t">int</i> len[<i class="n">2</i> * N];              <i class="c">// сколько шагов от to[e] до центра части</i></span>
+<span><i class="t">long</i> <i class="t">long</i> win[<i class="n">2</i> * N];        <i class="c">// сколько экономят эти шаги</i></span>
+<span><i class="t">long</i> <i class="t">long</i> all[N], ans[N];</span>
+<span></span>
+<span><i class="c">// обход части из вершины root</i></span>
+<span><i class="t">void</i> <i class="f">walk</i>(<i class="t">int</i> root) {</span>
+<span>    part = {root};</span>
+<span>    up[root] = dep[root] = branch[root] = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = <i class="n">0</i>; i &lt; (<i class="t">int</i>)part.size(); i++) {</span>
+<span>        <i class="t">int</i> v = part[i];</span>
+<span>        cnt[v] = <i class="n">1</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e : g[v]) {</span>
+<span>            <i class="t">int</i> u = to[e];</span>
+<span>            <i class="k">if</i> (u == up[v] || dead[u]) <i class="k">continue</i>;</span>
+<span>            up[u] = v;</span>
+<span>            dep[u] = dep[v] + <i class="n">1</i>;</span>
+<span>            branch[u] = (v == root ? u : branch[v]);</span>
+<span>            part.push_back(u);</span>
+<span>        }</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> i = (<i class="t">int</i>)part.size() - <i class="n">1</i>; i &gt; <i class="n">0</i>; i--)</span>
+<span>        cnt[up[part[i]]] += cnt[part[i]];</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// для каждой улицы e: лучшее место для школы в части за ней</i></span>
+<span><i class="t">void</i> <i class="f">centers</i>() {</span>
+<span>    <i class="t">int</i> none = <i class="n">2</i> * n - <i class="n">2</i>;    <i class="c">// номер «дальше идти некуда»</i></span>
+<span>    sz[none] = <i class="n">0</i>;</span>
+<span>    nxt[<i class="n">0</i>][none] = none;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) {</span>
+<span>        <i class="t">int</i> x = none, y = none;                  <i class="c">// две самые тяжёлые улицы</i></span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e : g[v]) {</span>
+<span>            <i class="k">if</i> (sz[e] &gt; sz[x]) y = x, x = e;</span>
+<span>            <i class="k">else</i> <i class="k">if</i> (sz[e] &gt; sz[y]) y = e;</span>
+<span>        }</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e : g[v]) nxt[<i class="n">0</i>][e ^ <i class="n">1</i>] = (e == x ? y : x);</span>
+<span>    }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e = <i class="n">0</i>; e &lt;= none; e++) sum[<i class="n">0</i>][e] = sz[nxt[<i class="n">0</i>][e]];</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> k = <i class="n">1</i>; k &lt; <i class="n">17</i>; k++)</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e = <i class="n">0</i>; e &lt;= none; e++) {</span>
+<span>            <i class="t">int</i> mid = nxt[k - <i class="n">1</i>][e];</span>
+<span>            nxt[k][e] = nxt[k - <i class="n">1</i>][mid];</span>
+<span>            sum[k][e] = sum[k - <i class="n">1</i>][e] + sum[k - <i class="n">1</i>][mid];</span>
+<span>        }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e = <i class="n">0</i>; e &lt; none; e++) {</span>
+<span>        <i class="t">int</i> f = e;</span>
+<span>        len[e] = win[e] = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> k = <i class="n">16</i>; k &gt;= <i class="n">0</i>; k--)</span>
+<span>            <i class="k">if</i> (<i class="n">2</i> * sz[nxt[k][f]] &gt; sz[e]) {     <i class="c">// там больше половины</i></span>
+<span>                len[e] += <i class="n">1</i> &lt;&lt; k;</span>
+<span>                win[e] += <i class="n">2</i> * sum[k][f] - ((<i class="t">long</i> <i class="t">long</i>)sz[e] &lt;&lt; k);</span>
+<span>                f = nxt[k][f];</span>
+<span>            }</span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> deep;                      <i class="c">// самая большая глубина в части</i></span>
+<span><i class="t">long</i> <i class="t">long</i> best[N], other[N];   <i class="c">// лучшая экономия и лучшая из другой ветки</i></span>
+<span><i class="t">int</i> who[N];                    <i class="c">// из какой ветки best</i></span>
+<span></span>
+<span><i class="c">// предложение x для всех на глубине d, пришло из ветки b</i></span>
+<span><i class="t">void</i> <i class="f">offer</i>(<i class="t">int</i> d, <i class="t">int</i> b, <i class="t">long</i> <i class="t">long</i> x) {</span>
+<span>    <i class="k">if</i> (d &lt; <i class="n">0</i> || d &gt; deep) <i class="k">return</i>;</span>
+<span>    <i class="k">if</i> (b != who[d] &amp;&amp; x &gt; best[d]) {</span>
+<span>        other[d] = best[d];</span>
+<span>        best[d] = x;</span>
+<span>        who[d] = b;</span>
+<span>    } <i class="k">else</i> <i class="k">if</i> (b == who[d]) {</span>
+<span>        best[d] = max(best[d], x);</span>
+<span>    } <i class="k">else</i> {</span>
+<span>        other[d] = max(other[d], x);</span>
+<span>    }</span>
+<span>}</span>
+<span></span>
+<span><i class="t">void</i> <i class="f">split</i>(<i class="t">int</i> c) {</span>
+<span>    walk(c);</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> v : part)</span>
+<span>        <i class="k">if</i> (<i class="n">2</i> * cnt[v] &gt;= (<i class="t">int</i>)part.size()) c = v;     <i class="c">// центр части</i></span>
+<span>    walk(c);</span>
+<span>    deep = dep[part.back()];</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> d = <i class="n">0</i>; d &lt;= deep; d++) best[d] = other[d] = who[d] = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> y : part)</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e : g[y]) {</span>
+<span>            <i class="k">if</i> (to[e] == up[y]) <i class="k">continue</i>;              <i class="c">// ведёт к центру</i></span>
+<span>            <i class="t">int</i> b = (y == c ? to[e] : branch[y]);</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> d = max(<i class="n">0</i>, len[e] - <i class="n">1</i>); d &lt;= len[e] + <i class="n">1</i>; d++)</span>
+<span>                offer(d - dep[y], b, win[e] + (d + <i class="n">1L</i>L) * sz[e]);</span>
+<span>        }</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> a : part) {</span>
+<span>        <i class="t">int</i> d = dep[a];</span>
+<span>        <i class="t">long</i> <i class="t">long</i> x = (who[d] == branch[a] ? other[d] : best[d]);</span>
+<span>        ans[a] = min(ans[a], all[a] - x);</span>
+<span>    }</span>
+<span>    dead[c] = true;</span>
+<span>    <i class="k">for</i> (<i class="t">int</i> e : g[c])</span>
+<span>        <i class="k">if</i> (!dead[to[e]]) split(to[e]);</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    <i class="t">int</i> t;</span>
+<span>    cin &gt;&gt; t;</span>
+<span>    <i class="k">while</i> (t--) {</span>
+<span>        cin &gt;&gt; n &gt;&gt; p;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) g[v].clear(), dead[v] = false;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> e = <i class="n">0</i>; e &lt; <i class="n">2</i> * n - <i class="n">2</i>; e += <i class="n">2</i>) {</span>
+<span>            cin &gt;&gt; to[e + <i class="n">1</i>] &gt;&gt; to[e];</span>
+<span>            g[to[e + <i class="n">1</i>]].push_back(e);</span>
+<span>            g[to[e]].push_back(e + <i class="n">1</i>);</span>
+<span>        }</span>
+<span>        walk(<i class="n">1</i>);</span>
+<span>        all[<i class="n">1</i>] = <i class="n">0</i>;</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> v : part) all[<i class="n">1</i>] += dep[v];</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> v : part) {</span>
+<span>            <i class="k">if</i> (v != <i class="n">1</i>) all[v] = all[up[v]] + n - <i class="n">2</i> * cnt[v];</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> e : g[v]) sz[e] = (to[e] == up[v] ? n - cnt[v] : cnt[to[e]]);</span>
+<span>        }</span>
+<span>        centers();</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) ans[v] = all[v];</span>
+<span>        split(<i class="n">1</i>);</span>
+<span>        <i class="k">if</i> (p == <i class="n">1</i>) cout &lt;&lt; *min_element(ans + <i class="n">1</i>, ans + n + <i class="n">1</i>) &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
+<span>        <i class="k">if</i> (p == <i class="n">2</i>) cout &lt;&lt; ans[<i class="n">1</i>] &lt;&lt; <i class="s">&quot;</i><i class="s">\n</i><i class="s">&quot;</i>;</span>
+<span>        <i class="k">if</i> (p == <i class="n">3</i>)</span>
+<span>            <i class="k">for</i> (<i class="t">int</i> v = <i class="n">1</i>; v &lt;= n; v++) cout &lt;&lt; ans[v] &lt;&lt; <i class="s">&quot;</i> <i class="s">\n</i><i class="s">&quot;</i>[v == n];</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2022-2-a.html"><span>Предыдущая</span><b>A. Улицы Каскелена</b></a><a class="next" href="../../site/zhauty/2022-2-c.html"><span>Следующая</span><b>C. Зелёная линия</b></a></div></nav>
+</main>
+</body>
+</html>

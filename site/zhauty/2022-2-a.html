@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Улицы Каскелена — Жауты 2022, разбор</title>
+<meta name="description" content="В городе n ≤ 300 000 горизонтальных улиц и столько же вертикальных. На каждой одностороннее движение: горизонтальная ведёт вправо или влево, вертикальная вниз или вверх. Происходит до 300 000…">
+<meta property="og:title" content="A. Улицы Каскелена — Жауты 2022, разбор">
+<meta property="og:description" content="В городе n ≤ 300 000 горизонтальных улиц и столько же вертикальных. На каждой одностороннее движение: горизонтальная ведёт вправо или влево, вертикальная вниз или вверх. Происходит до 300 000…">
+<meta property="og:url" content="https://brover29.github.io/editorials/site/zhauty/2022-2-a.html">
+<meta property="og:image" content="https://brover29.github.io/editorials/site/covers/zhauty-2022-2-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#A9CFB6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2382B796' d='M3 6h26v23H3z'/%3E%3Cpath fill='%23fff' d='M3 11h26v18H3zM6 3h10v9H6z'/%3E%3Cpath fill='%23E0505C' d='M10 11h2v18h-2z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../site/fonts/shantell-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/style.css?71737ec6">
+<script>document.documentElement.className = 'js'</script>
+<script src="../../site/site.js?bf174306" defer></script>
+</head>
+<body class="task">
+<header class="cover"><a href="../../">Разборы олимпиадных задач</a></header>
+<nav class="dividers" aria-label="Олимпиады"><a href="../../#zhauty" aria-current=true>Жауты</a></nav>
+<main class="sheet">
+<nav class="flags" aria-label="На этой странице"><div><a href="#video">Видео</a><a href="#razbor">Разбор</a><a href="#kod">Код</a></div></nav>
+<header class="row title"><span class="letter" aria-hidden="true">A</span><div>
+<h1><span class="sr">A. </span>Улицы Каскелена</h1>
+<p><a href="../../#zhauty-2022">Жауты 2022</a>, день 2</p>
+</div></header>
+<section class="row" id="video" aria-label="Видео">
+<span></span>
+<div class="split">
+<div>
+<video controls playsinline preload="metadata" src="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202022/%D0%94%D0%B5%D0%BD%D1%8C%202/A.%20%D0%A3%D0%BB%D0%B8%D1%86%D1%8B%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4" poster="../../site/covers/zhauty-2022-2-a.jpg"><track kind="subtitles" srclang="ru" label="Русские" src="../../site/subs/zhauty-2022-2-a.vtt"></video>
+<p class="fail" hidden>Видео не загрузилось. <a href="../../%D0%96%D0%B0%D1%83%D1%82%D1%8B%202022/%D0%94%D0%B5%D0%BD%D1%8C%202/A.%20%D0%A3%D0%BB%D0%B8%D1%86%D1%8B%20%D0%9A%D0%B0%D1%81%D0%BA%D0%B5%D0%BB%D0%B5%D0%BD%D0%B0/1.%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80.mp4">Открой файл напрямую</a>.</p>
+<div class="speed" role="group" aria-label="Скорость">Скорость <button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1,25×</button><button type="button" data-speed="1.5">1,5×</button><button type="button" data-speed="2">2×</button></div>
+</div>
+<div class="side chapters"><h2>Главы</h2><ol><li><button type="button" data-at="0"><time>0:00</time> Условие</button></li><li><button type="button" data-at="53.2"><time>0:53</time> Обход всей карты</button></li><li><button type="button" data-at="99.0"><time>1:39</time> Зоны и лишние улицы</button></li><li><button type="button" data-at="174.6"><time>2:54</time> Маленькая карта</button></li><li><button type="button" data-at="221.1"><time>3:41</time> Что оставить: суммы</button></li><li><button type="button" data-at="300.2"><time>5:00</time> Код</button></li><li><button type="button" data-at="333.1"><time>5:33</time> Мораль</button></li></ol></div>
+</div>
+</section>
+<section class="row" id="razbor">
+<h2 class="label">Разбор</h2>
+<div class="split">
+<article class="glued">
+<p>В городе n ≤ 300 000 горизонтальных улиц и столько же вертикальных. На каждой одностороннее движение: горизонтальная ведёт вправо или влево, вертикальная вниз или вверх. Происходит до 300 000 событий трёх видов:</p>
+<ol>
+<li>спрашивают, можно ли доехать от перекрёстка (r1, c1) до перекрёстка (r2, c2);</li>
+<li>горизонтальная улица меняет направление на обратное;</li>
+<li>вертикальная улица меняет направление на обратное.</li>
+</ol>
+<p>В одном тесте может быть несколько городов, но сумма n и сумма событий по всем городам тоже не больше 300 000.</p>
+<p><strong>Пример.</strong> Четыре на четыре улицы:</p>
+<pre><code>              1  2  3  4
+              ↑  ↓  ↓  ↑
+улица 1  ←    +  +  +  +
+улица 2  →    +  +  +  +
+улица 3  →    +  +  +  +
+улица 4  ←    +  +  +  +
+</code></pre>
+<ul>
+<li>От (1, 4) до (3, 1) доехать можно: влево по улице 1, вниз по вертикальной 3, влево по улице 4, вверх по вертикальной 1.</li>
+<li>От (1, 4) до (4, 4) нельзя: нижняя улица и правая улица обе ведут от этого угла.</li>
+<li>Развернули вертикальную улицу 4. Теперь просто едем по ней вниз, можно.</li>
+</ul>
+<h3 id="obkhod-vsey-karty">Обход всей карты</h3>
+<p>Перекрёсток это вершина графа. Из неё не больше двух стрелок: одна по горизонтальной улице, другая по вертикальной. Обход отвечает на вопрос, но перекрёстков n<sup>2</sup>. При n = 80 их 6400, и можно заранее обойти карту от каждого. При n = 300 000 их 90 000 000 000, не успеть даже один обход.</p>
+<p>Зато улиц много, а видов мало. Вертикальные бывают только вниз и вверх, горизонтальные только вправо и влево. Покажем, что почти все улицы лишние.</p>
+<h3 id="zony">Зоны</h3>
+<p>Возьмём карту двенадцать на двенадцать:</p>
+<pre><code>вертикальные     1  2  3  4  5  6  7  8  9 10 11 12
+                 ↑  ↓  ↑  ↓  ↑  ↑  ↑  ↓  ↑  ↑  ↓  ↓
+
+горизонтальные   1  2  3  4  5  6  7  8  9 10 11 12
+                 →  ←  →  ←  →  ←  ←  →  →  ←  →  ←
+</code></pre>
+<p>Едем от (4, 6) до (9, 10). Через эти точки проходят вертикальные улицы 6 и 10. Остальные вертикальные распались на три <strong>зоны</strong>: слева 1–⁠5, между ними 7–⁠9, справа 11–⁠12.</p>
+<p>Пусть путь заехал в левую зону по горизонтальной улице 4, покрутился внутри и выехал по улице 9, она ниже:</p>
+<p>(4, 6) → (4, 4) → (7, 4) → (7, 2) → (11, 2) → (11, 3) → (9, 3) → (9, 10)</p>
+<p>Что отсюда следует?</p>
+<ul>
+<li>Путь спустился с улицы 4 на улицу 9. Значит, внутри зоны он хотя бы раз ехал вниз, и <strong>в зоне есть улица вниз</strong>.</li>
+<li>Улица 4 идёт через весь город. Поэтому она пересекает в зоне всё, и эту улицу вниз тоже. Улица 9 пересекает её по той же причине.</li>
+</ul>
+<p>Тогда крутиться незачем. Весь заезд заменяет один поворот на улицу вниз: (4, 6) → (4, 2) → (9, 2) → (9, 10). Улица 4 из той же зоны тоже подошла бы: (4, 6) → (4, 4) → (9, 4) → (9, 10).</p>
+<p>Если путь выехал выше, чем заехал, хватит одной улицы вверх. Если выехал по той же улице, он просто проехал зону насквозь. В средней и в правой зоне всё так же: улица, по которой заехали, идёт насквозь и пересекает там всё.</p>
+<blockquote>
+<p><strong>В каждой зоне достаточно оставить одну улицу вниз и одну вверх, причём любые.</strong></p>
+</blockquote>
+<p>Теперь то же самое с горизонтальными. Улицы 4 и 9 делят остальные на три зоны: сверху, между ними и снизу. В каждой оставляем одну вправо и одну влево.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Вертикальные</th>
+<th>Слева, 1–⁠5</th>
+<th>Улица 6</th>
+<th>Между, 7–⁠9</th>
+<th>Улица 10</th>
+<th>Справа, 11–⁠12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>вниз</td>
+<td>4</td>
+<td></td>
+<td>8</td>
+<td></td>
+<td>11</td>
+</tr>
+<tr>
+<td>вверх</td>
+<td>3</td>
+<td>6</td>
+<td>7</td>
+<td>10</td>
+<td>нет</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Горизонтальные</th>
+<th>Сверху, 1–⁠3</th>
+<th>Улица 4</th>
+<th>Между, 5–⁠8</th>
+<th>Улица 9</th>
+<th>Снизу, 10–⁠12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>вправо</td>
+<td>1</td>
+<td></td>
+<td>5</td>
+<td>9</td>
+<td>11</td>
+</tr>
+<tr>
+<td>влево</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td></td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Осталось 8 · 7 = 56 перекрёстков. А в любом городе останется не больше 2 + 3 · 2 = 8 вертикальных и 8 горизонтальных улиц, это 64 перекрёстка. На такой карте обход мгновенный.</p>
+<h3 id="chto-ostavit">Что оставить</h3>
+<p>Номера оставленных улиц не нужны. Нужно знать только, есть ли в зоне улица вниз и есть ли улица вверх. Даже порядок этих двух неважен: за один заезд нужна только одна из них.</p>
+<p>Напишем 1, если улица ведёт вниз или вправо, и 0, если вверх или влево. Сложим числа в зоне:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Зона</th>
+<th>Числа</th>
+<th>Сумма</th>
+<th>Улиц</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>слева</td>
+<td>0 1 0 1 0</td>
+<td>2</td>
+<td>5</td>
+<td>2 &gt; 0, вниз есть; 2 &lt; 5, вверх есть</td>
+</tr>
+<tr>
+<td>между</td>
+<td>0 1 0</td>
+<td>1</td>
+<td>3</td>
+<td>1 &gt; 0, вниз есть; 1 &lt; 3, вверх есть</td>
+</tr>
+<tr>
+<td>справа</td>
+<td>1 1</td>
+<td>2</td>
+<td>2</td>
+<td>2 &gt; 0, вниз есть; 2 = 2, вверх нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пока разворотов нет, хватает префиксных сумм: сумма зоны это сумма до её конца минус сумма до её начала.</p>
+<p>Разворот меняет одно число. Для этого есть дерево Фенвика: числа разбиты на блоки длиной 1, 2, 4, 8 и так далее, на каждом числе кончается свой блок, и в нём хранится сумма. Первые 11 чисел это блок из восьми, блок из двух и ещё одно число, всего три сложения. Если меняется пятое число, меняются тоже только три блока. Для 300 000 улиц это меньше двадцати шагов на действие.</p>
+<h3 id="podzadachi">Подзадачи</h3>
+<p>Здесь S это сумма n по всем городам, T это сумма событий.</p>
+<ol>
+<li><strong>S ≤ 10, T ≤ 10 000, разворотов нет, 12 баллов.</strong> Обход карты на каждый вопрос.</li>
+<li><strong>S ≤ 80, T ≤ 200 000, разворотов нет, 15 баллов.</strong> Заранее обходим карту от каждого перекрёстка.</li>
+<li><strong>Все горизонтальные улицы ведут в одну сторону, разворачивают только вертикальные, 14 баллов.</strong> Пусть все ведут вправо. Тогда нужно c1 ≤ c2, а если r1 ≠ r2, то ещё хотя бы одна вертикальная улица нужного направления от c1 до c2.</li>
+<li><strong>S, T ≤ 1000, разворотов нет, 16 баллов.</strong> 64 перекрёстка, а улицы для них ищем простым проходом.</li>
+<li><strong>S, T ≤ 50 000, разворотов нет, 22 балла.</strong> Префиксные суммы.</li>
+<li><strong>Без ограничений, 21 балл.</strong> Дерево Фенвика.</li>
+</ol>
+<h3 id="kod-i-slozhnost">Код и сложность</h3>
+<p><code>zone</code> смотрит на одну зону и кладёт в список одну или две улицы. <code>pick</code> собирает весь список: зона, улица из вопроса, средняя зона, вторая улица, зона. <code>dfs</code> обходит маленькую карту.</p>
+<p>Время O(log n) на разворот и O(64 + log n) на вопрос. Самые большие тесты идут за 0,25 секунды при ограничении 2 секунды.</p>
+<p>Решение сошлось с обходом всей карты на всех картах до 6 на 6 и на выборке карт до 12 на 12, для всех пар перекрёстков. Это больше 12 000 000 вопросов.</p>
+<p>Карта из 64 перекрёстков есть и в <a href="https://qoj.ac/files/tutorials/IZhO2022/IZhO-draft.pdf">авторском разборе</a>.</p>
+</article>
+<nav class="side parts" aria-label="Разделы разбора"><h2>В разборе</h2><ol><li><a href="#obkhod-vsey-karty">Обход всей карты</a></li><li><a href="#zony">Зоны</a></li><li><a href="#chto-ostavit">Что оставить</a></li><li><a href="#podzadachi">Подзадачи</a></li><li><a href="#kod-i-slozhnost">Код и сложность</a></li></ol></nav>
+</div>
+</section>
+<section class="row" id="kod">
+<h2 class="label">Код</h2>
+<div class="glued code">
+<button type="button" class="copy">Скопировать</button>
+<pre tabindex="0" aria-label="Код на C++"><code><span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;algorithm&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;iostream&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;string&gt;</i></span>
+<span><i class="p">#</i><i class="p">include</i> <i class="s">&lt;vector&gt;</i></span>
+<span><i class="k">using</i> <i class="k">namespace</i> std;</span>
+<span></span>
+<span><i class="t">int</i> n, q;</span>
+<span><i class="t">int</i> a[<i class="n">300005</i>], b[<i class="n">300005</i>];      <i class="c">// 1: улица ведёт на восток (a) или на юг (b)</i></span>
+<span><i class="t">int</i> fa[<i class="n">300005</i>], fb[<i class="n">300005</i>];    <i class="c">// деревья Фенвика: сколько таких улиц</i></span>
+<span></span>
+<span><i class="t">void</i> <i class="f">add</i>(<i class="t">int</i>* f, <i class="t">int</i> i, <i class="t">int</i> x) {</span>
+<span>    <i class="k">for</i> (; i &lt;= n; i += i &amp; -i) f[i] += x;</span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">sum</i>(<i class="t">int</i>* f, <i class="t">int</i> i) {</span>
+<span>    <i class="t">int</i> s = <i class="n">0</i>;</span>
+<span>    <i class="k">for</i> (; i &gt; <i class="n">0</i>; i -= i &amp; -i) s += f[i];</span>
+<span>    <i class="k">return</i> s;</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// зона: улицы от l до r. Оставляем по одной каждого вида</i></span>
+<span><i class="t">void</i> <i class="f">zone</i>(vector&lt;<i class="t">int</i>&gt;&amp; v, <i class="t">int</i>* f, <i class="t">int</i> l, <i class="t">int</i> r) {</span>
+<span>    <i class="t">int</i> ones = sum(f, r) - sum(f, l - <i class="n">1</i>);</span>
+<span>    <i class="k">if</i> (ones &gt; <i class="n">0</i>) v.push_back(<i class="n">1</i>);</span>
+<span>    <i class="k">if</i> (ones &lt; r - l + <i class="n">1</i>) v.push_back(<i class="n">0</i>);</span>
+<span>}</span>
+<span></span>
+<span><i class="c">// направления оставленных улиц; x и y превращаются в номера в этом списке</i></span>
+<span>vector&lt;<i class="t">int</i>&gt; pick(<i class="t">int</i>* d, <i class="t">int</i>* f, <i class="t">int</i>&amp; x, <i class="t">int</i>&amp; y) {</span>
+<span>    <i class="t">int</i> l = min(x, y), r = max(x, y);</span>
+<span>    <i class="t">bool</i> swapped = x &gt; y;</span>
+<span>    vector&lt;<i class="t">int</i>&gt; v;</span>
+<span>    zone(v, f, <i class="n">1</i>, l - <i class="n">1</i>);</span>
+<span>    x = v.size();</span>
+<span>    v.push_back(d[l]);</span>
+<span>    <i class="k">if</i> (l &lt; r) {</span>
+<span>        zone(v, f, l + <i class="n">1</i>, r - <i class="n">1</i>);</span>
+<span>        v.push_back(d[r]);</span>
+<span>    }</span>
+<span>    y = (<i class="t">int</i>)v.size() - <i class="n">1</i>;</span>
+<span>    zone(v, f, r + <i class="n">1</i>, n);</span>
+<span>    <i class="k">if</i> (swapped) swap(x, y);</span>
+<span>    <i class="k">return</i> v;</span>
+<span>}</span>
+<span></span>
+<span>vector&lt;<i class="t">int</i>&gt; r, c;</span>
+<span><i class="t">bool</i> seen[<i class="n">8</i>][<i class="n">8</i>];</span>
+<span></span>
+<span><i class="c">// обход маленькой карты, не больше 8 на 8</i></span>
+<span><i class="t">void</i> <i class="f">dfs</i>(<i class="t">int</i> i, <i class="t">int</i> j) {</span>
+<span>    <i class="t">int</i> h = r.size(), w = c.size();</span>
+<span>    <i class="k">if</i> (i &lt; <i class="n">0</i> || j &lt; <i class="n">0</i> || i == h || j == w || seen[i][j]) <i class="k">return</i>;</span>
+<span>    seen[i][j] = true;</span>
+<span>    dfs(i, r[i] ? j + <i class="n">1</i> : j - <i class="n">1</i>);    <i class="c">// по горизонтальной улице</i></span>
+<span>    dfs(c[j] ? i + <i class="n">1</i> : i - <i class="n">1</i>, j);    <i class="c">// по вертикальной улице</i></span>
+<span>}</span>
+<span></span>
+<span><i class="t">int</i> <i class="f">main</i>() {</span>
+<span>    ios::sync_with_stdio(false);</span>
+<span>    cin.tie(<i class="n">0</i>);</span>
+<span>    <i class="t">int</i> t;</span>
+<span>    cin &gt;&gt; t;</span>
+<span>    <i class="k">while</i> (t--) {</span>
+<span>        string s, z;</span>
+<span>        cin &gt;&gt; n &gt;&gt; q &gt;&gt; s &gt;&gt; z;</span>
+<span>        fill(fa, fa + n + <i class="n">1</i>, <i class="n">0</i>);</span>
+<span>        fill(fb, fb + n + <i class="n">1</i>, <i class="n">0</i>);</span>
+<span>        <i class="k">for</i> (<i class="t">int</i> i = <i class="n">1</i>; i &lt;= n; i++) {</span>
+<span>            a[i] = (s[i - <i class="n">1</i>] == <i class="s">&#x27;</i><i class="s">R</i><i class="s">&#x27;</i>);</span>
+<span>            b[i] = (z[i - <i class="n">1</i>] == <i class="s">&#x27;</i><i class="s">D</i><i class="s">&#x27;</i>);</span>
+<span>            add(fa, i, a[i]);</span>
+<span>            add(fb, i, b[i]);</span>
+<span>        }</span>
+<span>        <i class="k">while</i> (q--) {</span>
+<span>            <i class="t">int</i> type, r1, c1, r2, c2;</span>
+<span>            cin &gt;&gt; type &gt;&gt; r1;</span>
+<span>            <i class="k">if</i> (type == <i class="n">2</i>) {</span>
+<span>                add(fa, r1, <i class="n">1</i> - <i class="n">2</i> * a[r1]);</span>
+<span>                a[r1] = <i class="n">1</i> - a[r1];</span>
+<span>            } <i class="k">else</i> <i class="k">if</i> (type == <i class="n">3</i>) {</span>
+<span>                add(fb, r1, <i class="n">1</i> - <i class="n">2</i> * b[r1]);</span>
+<span>                b[r1] = <i class="n">1</i> - b[r1];</span>
+<span>            } <i class="k">else</i> {</span>
+<span>                cin &gt;&gt; c1 &gt;&gt; r2 &gt;&gt; c2;</span>
+<span>                r = pick(a, fa, r1, r2);</span>
+<span>                c = pick(b, fb, c1, c2);</span>
+<span>                fill(&amp;seen[<i class="n">0</i>][<i class="n">0</i>], &amp;seen[<i class="n">0</i>][<i class="n">0</i>] + <i class="n">64</i>, false);</span>
+<span>                dfs(r1, c1);</span>
+<span>                cout &lt;&lt; (seen[r2][c2] ? <i class="s">&quot;</i><i class="s">YES</i><i class="s">\n</i><i class="s">&quot;</i> : <i class="s">&quot;</i><i class="s">NO</i><i class="s">\n</i><i class="s">&quot;</i>);</span>
+<span>            }</span>
+<span>        }</span>
+<span>    }</span>
+<span>}</span></code></pre>
+</div>
+</section>
+<nav class="row turn" aria-label="Соседние задачи"><span></span><div><a class="prev" href="../../site/zhauty/2023-2-c.html"><span>Предыдущая: Жауты 2023, день 2</span><b>C. Исследователи</b></a><a class="next" href="../../site/zhauty/2022-2-b.html"><span>Следующая</span><b>B. Трудности градостроительства</b></a></div></nav>
+</main>
+</body>
+</html>
